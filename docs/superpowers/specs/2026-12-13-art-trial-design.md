@@ -1,7 +1,7 @@
 # Đợt 3: Thử art (bảng thông báo project, Hero, khu phố chợ, xe)
 
 - **Ngày:** 2026-12-13
-- **Trạng thái:** chờ chủ dự án duyệt
+- **Trạng thái:** đã duyệt (2026-12-13)
 - **Thuộc lộ trình:** đợt 3 trong D26 ([decisions.md](../../decisions.md))
 - **Nhánh:** `feat/island-art-trial`
 - **Tài liệu liên quan:** [CLAUDE.md](../../../CLAUDE.md), [decisions.md](../../decisions.md) (D1, D5, D20–D28), [portfolio-brief.md](../../portfolio-brief.md) mục 3.2, 5, 6, 7, [design.md](../../design.md), [assets.md](../../assets.md), [performance-a11y.md](../../performance-a11y.md), spec đợt 2 [2026-12-13-vertical-island-greybox-design.md](2026-12-13-vertical-island-greybox-design.md). Nếu spec này mâu thuẫn với `decisions.md` hay CLAUDE.md mà không nằm trong mục 13 (các quyết định mới), báo chủ dự án trước khi làm.
