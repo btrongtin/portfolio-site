@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "journey": "Hành trình",
+    "contact": "Liên hệ",
+    "ariaLabel": "Điều hướng chính"
+  },
+  "locale": {
+    "switchTo": "English",
+    "ariaLabel": "Chuyển sang tiếng Anh"
+  },
+  "theme": {
+    "toNight": "Chuyển sang ban đêm",
+    "toDay": "Chuyển sang ban ngày"
+  },
+  "hero": {
+    "greeting": "Xin chào, mình là",
+    "name": "Tín",
+    "role": "Frontend Engineer · {years}+ năm kinh nghiệm",
+    "summary": "Mình xây dựng ứng dụng web production với React, Next.js và TypeScript: từ hệ thống B2B nhiều module do mình một tay làm frontend, SDK onboarding dùng cho hơn 20 khách hàng, tới nền tảng chống gian lận xử lý hơn 30 triệu giao dịch mỗi tháng. Cuộn xuống để cùng mình đi qua hành trình ở ba công ty.",
+    "cta": {
+      "cv": "Xem CV",
+      "contact": "Liên hệ"
+    }
+  },
+  "journey": {
+    "title": "Hành trình",
+    "intro": "Ba chặng đã qua, một chặng đang chờ. Chọn một điểm dừng để xem chi tiết.",
+    "next": {
+      "title": "Sẵn sàng cho chặng đường mới",
+      "body": "Mình đang tìm cơ hội Frontend / Fullstack tiếp theo. Cùng trò chuyện nhé!",
+      "cta": "Liên hệ →"
+    }
+  },
+  "company": {
+    "role": "Vai trò",
+    "period": "Thời gian",
+    "stack": "Công nghệ",
+    "projects": "Dự án",
+    "present": "nay"
+  },
+  "project": {
+    "contribution": "Phần mình làm",
+    "impact": "Kết quả",
+    "view": "Xem dự án",
+    "illustration": "Ảnh minh họa"
+  },
+  "foreword": {
+    "title": "Lời tựa",
+    "body": "Mình là một người học không ngừng. Trong thời đại AI, công cụ thay đổi từng tháng: hôm nay mình viết spec trước, để Claude Code và Cursor cùng làm, rồi tự kiểm chứng từng thay đổi. Công cụ sẽ còn đổi nữa, nhưng điều mình giữ lại là sự tò mò, thói quen tự kiểm chứng và mong muốn làm ra những sản phẩm mà người dùng thật sự thấy dễ chịu. Ở chặng tiếp theo, mình muốn đồng hành cùng một đội ngũ cũng nghĩ như vậy."
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "body": "Mình luôn sẵn lòng trò chuyện về cơ hội mới, những dự án thú vị, hay đơn giản là chuyện frontend.",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {year} Tín"
+  },
+  "meta": {
+    "title": "Tín · Frontend Engineer",
+    "description": "Portfolio của Tín, Frontend Engineer hơn 4 năm kinh nghiệm với React, Next.js và TypeScript."
+  },
+  "a11y": {
+    "skipToContent": "Bỏ qua tới nội dung",
+    "opensInNewTab": "(mở tab mới)"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang này",
+    "back": "Về trang chủ"
+  }
+}

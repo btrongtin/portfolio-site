@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "journey": "Journey",
+    "contact": "Contact",
+    "ariaLabel": "Main navigation"
+  },
+  "locale": {
+    "switchTo": "Tiếng Việt",
+    "ariaLabel": "Switch to Vietnamese"
+  },
+  "theme": {
+    "toNight": "Switch to night",
+    "toDay": "Switch to day"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Tín",
+    "role": "Frontend Engineer · {years}+ years of experience",
+    "summary": "I build production web apps with React, Next.js and TypeScript: from a multi-module B2B platform where I was the sole frontend engineer, to an onboarding SDK used by 20+ clients, to an anti-fraud platform processing 30M+ transactions a month. Scroll down and ride along through my journey across three companies.",
+    "cta": {
+      "cv": "View CV",
+      "contact": "Contact me"
+    }
+  },
+  "journey": {
+    "title": "The journey",
+    "intro": "Three stops so far, one still ahead. Pick a stop to see the details.",
+    "next": {
+      "title": "Ready for the next leg",
+      "body": "Open to my next Frontend / Fullstack role. Let's talk!",
+      "cta": "Contact me →"
+    }
+  },
+  "company": {
+    "role": "Role",
+    "period": "Period",
+    "stack": "Tech stack",
+    "projects": "Projects",
+    "present": "Present"
+  },
+  "project": {
+    "contribution": "What I did",
+    "impact": "Impact",
+    "view": "View project",
+    "illustration": "Illustration"
+  },
+  "foreword": {
+    "title": "Foreword",
+    "body": "I'm a continuous learner. In the age of AI, tools change every month: today I write the spec first, build alongside Claude Code and Cursor, and verify every change myself. The tools will keep changing, but what I hold on to is curiosity, the habit of verifying things for myself, and the drive to build products people genuinely enjoy using. For the next leg, I'd love to ride with a team that thinks the same way."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "body": "Always happy to chat about new opportunities, interesting projects, or just frontend things.",
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {year} Tín"
+  },
+  "meta": {
+    "title": "Tín · Frontend Engineer",
+    "description": "Portfolio of Tín, a Frontend Engineer with 4+ years of experience in React, Next.js and TypeScript."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "opensInNewTab": "(opens in new tab)"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}
