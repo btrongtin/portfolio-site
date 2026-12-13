@@ -187,7 +187,7 @@
 
 - Xe đậu trước cửa quay về phía cửa: trái trên desktop, **phải trên mobile** (plan ghi trái cho cả hai; chủ dự án đã duyệt sửa).
 - Lớp đường và xe nằm **trên** tranh Hero và nhà (spec §6.4 ghi ngược lại; làm theo spec thì xe bị tranh che). Theo plan.
-- Tên điểm dừng bản đồ ẩn theo độ rộng của bản đồ (< 28rem) thay vì mốc `md`, vì card desktop hẹp làm chữ đè nhau. *Chờ chủ dự án duyệt.*
+- Tên điểm dừng bản đồ ẩn theo độ rộng của bản đồ (< 28rem) thay vì mốc `md`, vì card desktop hẹp làm chữ đè nhau. *Chủ dự án đã duyệt (2026-12-13).*
 - Vòng rAF dùng chiều cao trang đã lưu thay vì đọc `scrollHeight` mỗi frame (spec cấm đọc layout trong rAF).
 - Script đo hiệu năng chạy bằng Chromium có GPU và không dùng lại server đang chạy.
 - **Lý do:** giữ đúng ý spec khi số liệu hoặc cách làm trong plan không đạt được.
