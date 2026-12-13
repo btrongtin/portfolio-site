@@ -24,9 +24,10 @@ test("samplePath: endpoints, monotonic y and s, uniform step", () => {
     expect(s[i].y).toBeGreaterThanOrEqual(s[i - 1].y)
     expect(s[i].s).toBeGreaterThan(s[i - 1].s)
     if (i < s.length - 1) {
-      expect(
-        Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y)
-      ).toBeCloseTo(3, 0)
+      expect(Math.hypot(s[i].x - s[i - 1].x, s[i].y - s[i - 1].y)).toBeCloseTo(
+        3,
+        0
+      )
     }
   }
 })

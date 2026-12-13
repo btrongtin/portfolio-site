@@ -11,10 +11,7 @@ export function expandRect(r: Rect, by: number): Rect {
 
 export function rectsIntersect(a: Rect, b: Rect): boolean {
   return (
-    a.left < b.right &&
-    b.left < a.right &&
-    a.top < b.bottom &&
-    b.top < a.bottom
+    a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom
   )
 }
 

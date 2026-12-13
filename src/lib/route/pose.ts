@@ -21,9 +21,6 @@ export function bikePose(
   const facing: Facing =
     Math.abs(dx) > BIKE.facingThreshold ? (dx > 0 ? 1 : -1) : prevFacing
   const slope = (Math.atan2(dy, dx * facing) * 180) / Math.PI
-  const tiltDeg = Math.min(
-    Math.max(slope, -BIKE.maxTiltDeg),
-    BIKE.maxTiltDeg
-  )
+  const tiltDeg = Math.min(Math.max(slope, -BIKE.maxTiltDeg), BIKE.maxTiltDeg)
   return { x, y, facing, tiltDeg }
 }

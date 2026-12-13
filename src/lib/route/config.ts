@@ -61,16 +61,14 @@ export const LAMPS = {
   every: { desktop: 300, mobile: 260 },
   sideGap: 10,
   tailStop: 120,
+  clearance: 4,
 }
 
 export const DECOR: {
   areaPerItem: Record<Layout, number>
   maxPerZone: number
   margin: number
-  sizes: Record<
-    Layout,
-    { tree: [number, number]; building: [number, number] }
-  >
+  sizes: Record<Layout, { tree: [number, number]; building: [number, number] }>
 } = {
   areaPerItem: { desktop: 26000, mobile: 15000 },
   maxPerZone: 46,
