@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime nhìn từ trên cao. Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường viền quanh khung nội dung, theo tiến độ cuộn.
+Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime dọc, nhìn từ trên cao. Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường uốn lượn từ Hero xuống tới ngôi nhà cuối trang, theo tiến độ cuộn (D20).
 
 **Ưu tiên số một:** nhà tuyển dụng đọc được thông tin trong ~30 giây. Hiệu ứng phải nhẹ và không được làm chậm trang. Khi phải chọn giữa nội dung/hiệu năng và hiệu ứng, chọn nội dung/hiệu năng.
 
@@ -12,17 +12,17 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 |---|---|
 | [docs/portfolio-brief.md](docs/portfolio-brief.md) | Tầm nhìn sản phẩm, cấu trúc trang, spec animation A1–A13, danh sách asset |
 | [docs/decisions.md](docs/decisions.md) | Các quyết định đã chốt. **Được ưu tiên hơn brief khi có mâu thuẫn** |
-| `docs/design.md` *(chưa tạo, đầu P1)* | Trước khi sửa bất cứ thứ gì thuộc UI: token, typography, kính mờ, motion |
-| `docs/superpowers/specs/*.md` *(chưa có)* | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
-| `docs/superpowers/plans/*.md` *(chưa có)* | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
-| `docs/content-guide.md` *(chưa tạo, P0)* | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
+| [docs/design.md](docs/design.md) | Trước khi sửa bất cứ thứ gì thuộc UI: token, typography, kính mờ, motion |
+| `docs/superpowers/specs/*.md` | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
+| `docs/superpowers/plans/*.md` | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
+| [docs/content-guide.md](docs/content-guide.md) | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
 | `docs/assets.md` *(chưa tạo, P2)* | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép |
 | `docs/performance-a11y.md` *(chưa tạo, P1)* | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
 
 ## Trạng thái hiện tại
 
-- Chưa có code. Giai đoạn kế tiếp là **P0 (nội dung)** và **P1 (greybox)**, xem mục 8 trong brief.
-- Trong P1 phải kiểm chứng cơ chế xe chạy theo scroll trên nền placeholder, ở cả bố cục ngang và dọc, **trước khi** đầu tư làm art.
+- Đợt 1 (nền móng) xong. Concept đã đổi sang **đảo dọc** (D20), giữ code đợt 1 (D21). Lộ trình mới ở D26.
+- Kế tiếp: **đợt 2, greybox đảo dọc**: kiểm chứng đường và xe chạy theo cuộn trên nền placeholder, ở cả desktop và mobile, **trước khi** đầu tư làm art.
 
 ## Stack
 
@@ -39,14 +39,20 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 
 ## Lệnh
 
-*Cập nhật sau khi scaffold project.*
+Node 24, npm.
 
 ```
-# dev:   (chưa có)
-# build: (chưa có)
-# test:  (chưa có)
-# lint:  (chưa có)
+npm run dev        # server dev, http://localhost:3000
+npm run build      # build production
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # unit test (Vitest)
+npm run test:e2e   # e2e (Playwright), tự build và chạy bản production ở cổng 3000
+npm run format     # Prettier
 ```
+
+- Đặt `ENABLE_STYLEGUIDE=1` lúc build để bật trang nội bộ `/[locale]/styleguide`.
+- `test:e2e` dùng lại server đang chạy sẵn ở cổng 3000: tắt `npm run dev` trước khi chạy.
 
 ## Luật bắt buộc
 
@@ -81,14 +87,16 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 - Lắng nghe scroll ở chế độ passive. Gom việc cập nhật vào một vòng rAF, không đọc layout bên trong handler scroll.
 - Hiệu ứng scroll-driven bằng CSS phải có fallback: trình duyệt không hỗ trợ thì nội dung vẫn hiện bình thường.
 - Ngân sách: LCP < 2,5s trên 4G; ảnh nền ban đầu ≤ ~400KB mỗi bố cục; JS ≤ ~100KB gzip (D5).
-- Ảnh đi qua `next/image`. Ảnh nền đúng theme tải trước, ảnh của theme còn lại tải lazy.
+- Ảnh đi qua `next/image`, trừ texture nền lặp lại của các khu (CSS `background-image`, D25). Ảnh đúng theme tải trước, ảnh của theme còn lại và ảnh các khu bên dưới tải lazy.
 
 ### Xe và đường
 
-- Con đường do code vẽ (SVG), không nằm trong tranh (D1). Path tính theo kích thước khung thật và tính lại khi resize.
-- Trang cuộn bằng window. Tiến độ `p = scrollY / (scrollHeight − innerHeight)` (D2).
-- Xe chạy 1,5 vòng theo chiều kim đồng hồ. Mốc: 0% ở bãi biển (cạnh trên, ~40% từ trái) → ~34% qua nhà → ~66% qua bãi biển → 100% về nhà (cạnh dưới, ~60% từ trái).
-- Phần toán (từ tiến độ ra vị trí, hướng, góc nghiêng) viết thành **hàm thuần, tách khỏi DOM và có unit test**.
+- Con đường do code vẽ (SVG), **không bao giờ nằm trong tranh** (D1, D20). Đường tính từ vị trí thật của các card và tính lại khi kích thước thay đổi.
+- Card nội dung xếp so le trái/phải. Đường chạy ở khoảng trống bên cạnh card, băng qua khe giữa hai card, **không được đè lên card hay chữ**.
+- Trang cuộn bằng window. Tiến độ `p = scrollY / (scrollHeight − innerHeight)` (D2), ánh xạ sang độ cao trên đường.
+- Mốc: `p = 0` xe đậu trong tranh Hero (~58% chiều ngang, gần mép dưới Hero); `p = 1` xe đậu trước cửa ngôi nhà ở góc dưới trái.
+- Xe nhìn ngang (D23): lật theo hướng chạy, nghiêng tối đa ±30°.
+- Phần toán (dựng đường, từ tiến độ ra vị trí, hướng, góc nghiêng, cách đặt đồ trang trí) viết thành **hàm thuần, tách khỏi DOM và có unit test**.
 
 ### Accessibility
 
