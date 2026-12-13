@@ -2,6 +2,8 @@ import { use } from "react"
 import { useTranslations } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
+import { ThemeToggle } from "@/components/layout/theme-toggle"
+
 export default function Page({
   params,
 }: {
@@ -14,6 +16,7 @@ export default function Page({
   return (
     <main id="main">
       <h1>{t("name")}</h1>
+      <ThemeToggle />
     </main>
   )
 }

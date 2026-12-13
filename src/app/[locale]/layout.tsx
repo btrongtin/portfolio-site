@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
 import { routing } from "@/i18n/routing"
+import { themeInitScript } from "@/lib/theme"
 
 import "../globals.css"
 
@@ -40,6 +41,10 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} suppressHydrationWarning className="antialiased">
+      <head>
+        {/* Sets the theme before the first paint; needs no JS bundle. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
