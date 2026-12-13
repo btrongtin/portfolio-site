@@ -11,7 +11,7 @@
 
 **Tech Stack:** giữ nguyên đợt 1 (Next.js 16.5.x, React 19.x, Tailwind 4.x, next-intl 4.17.x, Vitest 5.x, Playwright 1.66.x, Node 24, npm). **Không thêm dependency nào.**
 
-**Trạng thái:** chờ duyệt
+**Trạng thái:** đã duyệt (2026-12-13)
 
 **Spec:** [docs/superpowers/specs/2026-12-13-vertical-island-greybox-design.md](../specs/2026-12-13-vertical-island-greybox-design.md). **Đọc spec trước khi làm.** Plan này dẫn số mục của spec (ví dụ "spec §6.2") thay vì chép lại; số liệu cụ thể của spec có trong spec.
 
