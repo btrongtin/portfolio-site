@@ -15,7 +15,7 @@
   "hero": {
     "greeting": "Xin chào, mình là",
     "name": "Tín",
-    "role": "Frontend Engineer · {years}+ năm kinh nghiệm",
+    "role": "Frontend Engineer, {years}+ năm kinh nghiệm",
     "summary": "Mình xây dựng ứng dụng web production với React, Next.js và TypeScript: từ hệ thống B2B nhiều module do mình một tay làm frontend, SDK onboarding dùng cho hơn 20 khách hàng, tới nền tảng chống gian lận xử lý hơn 30 triệu giao dịch mỗi tháng. Cuộn xuống để cùng mình đi qua hành trình ở ba công ty.",
     "cta": {
       "cv": "Xem CV",
@@ -24,11 +24,10 @@
   },
   "journey": {
     "title": "Hành trình",
-    "intro": "Ba chặng đã qua, một chặng đang chờ. Chọn một điểm dừng để xem chi tiết.",
+    "intro": "Ba chặng đã qua, một chặng đang chờ. Chọn một vùng đất để xem chi tiết.",
     "next": {
       "title": "Sẵn sàng cho chặng đường mới",
-      "body": "Mình đang tìm cơ hội Frontend / Fullstack tiếp theo. Cùng trò chuyện nhé!",
-      "cta": "Liên hệ →"
+      "body": "Mình đang tìm cơ hội Frontend / Fullstack tiếp theo. Cùng trò chuyện nhé!"
     }
   },
   "company": {
@@ -59,7 +58,7 @@
     "copyright": "© {year} Tín"
   },
   "meta": {
-    "title": "Tín · Frontend Engineer",
+    "title": "Tín, Frontend Engineer",
     "description": "Portfolio của Tín, Frontend Engineer hơn 4 năm kinh nghiệm với React, Next.js và TypeScript."
   },
   "a11y": {
@@ -69,5 +68,13 @@
   "notFound": {
     "title": "Không tìm thấy trang này",
     "back": "Về trang chủ"
+  },
+  "zones": {
+    "park": "Công viên: bản đồ hành trình",
+    "market": "Chặng 1: Phố chợ",
+    "fun": "Chặng 2: Khu vui chơi",
+    "city": "Chặng 3: Thành phố",
+    "build": "Công trường: chặng tiếp theo",
+    "home": "Về nhà"
   }
 }

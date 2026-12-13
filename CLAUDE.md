@@ -16,13 +16,13 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 | `docs/superpowers/specs/*.md` | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
 | `docs/superpowers/plans/*.md` | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
 | [docs/content-guide.md](docs/content-guide.md) | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
-| `docs/assets.md` *(chưa tạo, P2)* | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép |
-| `docs/performance-a11y.md` *(chưa tạo, P1)* | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
+| [docs/assets.md](docs/assets.md) | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép; kích thước vùng cụm cảnh |
+| [docs/performance-a11y.md](docs/performance-a11y.md) | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
 
 ## Trạng thái hiện tại
 
 - Đợt 1 (nền móng) xong. Concept đã đổi sang **đảo dọc** (D20), giữ code đợt 1 (D21). Lộ trình mới ở D26.
-- Kế tiếp: **đợt 2, greybox đảo dọc**: kiểm chứng đường và xe chạy theo cuộn trên nền placeholder, ở cả desktop và mobile, **trước khi** đầu tư làm art.
+- Đợt 2 (greybox đảo dọc) xong. Kế tiếp: **đợt 3, thử art**.
 
 ## Stack
 
@@ -59,6 +59,7 @@ npm run format     # Prettier
 ### Nội dung và i18n
 
 - **Không có chữ nằm trong ảnh asset.** Mọi chữ hiển thị đi qua `next-intl`, có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`.
+- Không dùng dấu chấm giữa (U+00B7) để nối các phần chữ; dùng dấu phẩy, dấu hai chấm hoặc tách dòng (D28).
 - Nội dung (công ty, project, link CV, email, mạng xã hội) nằm trong file cấu hình/dữ liệu có kiểu TypeScript, **không hard-code trong component**.
 - Dữ liệu mock gắn cờ `isMock`. Trong giai đoạn dev chưa chặn. Cơ chế chặn khi deploy production sẽ thêm trước khi ra mắt (D9).
 - Project private chỉ dùng ảnh minh họa ở mức khái niệm, gắn nhãn *illustration*, không lộ UI hay flow thật (NDA).

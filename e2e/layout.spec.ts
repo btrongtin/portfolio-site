@@ -4,11 +4,9 @@ import { expect, test, type Page } from "@playwright/test"
 import vi from "../messages/vi.json" with { type: "json" }
 
 const VIEWPORTS = [
-  { name: "mobile", size: { width: 390, height: 844 }, road: 26 },
-  { name: "desktop", size: { width: 1440, height: 900 }, road: 56 },
+  { name: "mobile", size: { width: 390, height: 844 }, road: 24 },
+  { name: "desktop", size: { width: 1440, height: 900 }, road: 36 },
 ]
-
-const DECORATIVE = ["L0", "L1", "L3"]
 
 const banner = (page: Page) => page.getByRole("banner")
 
@@ -26,44 +24,29 @@ for (const { name, size, road } of VIEWPORTS) {
       expect(value).toBe(`${road}px`)
     })
 
-    test("layers are decorative", async ({ page }) => {
+    test("header floats", async ({ page }) => {
       await page.goto("/vi")
-      for (const layer of DECORATIVE) {
-        const element = page.locator(`[data-layer="${layer}"]`)
-        await expect(element).toHaveAttribute("aria-hidden", "true")
-        await expect(element).toHaveCSS("pointer-events", "none")
+      const expectFloating = async () => {
+        const box = (await banner(page).boundingBox())!
+        expect(Math.abs(box.x - 12)).toBeLessThanOrEqual(1)
+        expect(Math.abs(box.y - 12)).toBeLessThanOrEqual(1)
+        expect(Math.abs(box.width - (size.width - 24))).toBeLessThanOrEqual(1)
       }
-    })
-
-    test("L3 is masked", async ({ page }) => {
-      await page.goto("/vi")
-      const composite = await page
-        .locator('[data-layer="L3"]')
-        .evaluate((element) => {
-          const style = getComputedStyle(element)
-          return (
-            style.getPropertyValue("mask-composite") ||
-            style.getPropertyValue("-webkit-mask-composite")
-          )
-        })
-      expect(composite).toContain("exclude")
-    })
-
-    test("header inside frame", async ({ page }) => {
-      await page.goto("/vi")
-      const box = (await banner(page).boundingBox())!
-      expect(box.y).toBeGreaterThanOrEqual(road)
-      expect(box.x).toBeGreaterThanOrEqual(road)
-    })
-
-    test("header sticks", async ({ page }) => {
-      await page.goto("/vi")
+      await expectFloating()
       await page.evaluate(() =>
         window.scrollTo({ top: 2000, behavior: "instant" })
       )
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
-      const box = (await banner(page).boundingBox())!
-      expect(Math.abs(box.y - road)).toBeLessThanOrEqual(1)
+      await expectFloating()
+    })
+
+    test("footer sits on the sea below the island", async ({ page }) => {
+      await page.goto("/vi")
+      const footer = page.locator("footer")
+      await expect(footer).toContainText(`© ${new Date().getFullYear()} Tín`)
+      const main = (await page.locator("main").boundingBox())!
+      const box = (await footer.boundingBox())!
+      expect(box.y).toBeGreaterThanOrEqual(main.y + main.height - 1)
     })
 
     test("skip link", async ({ page }) => {

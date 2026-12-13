@@ -11,7 +11,7 @@ export function SiteHeader() {
   const t = useTranslations("nav")
 
   return (
-    <header className="site-header sticky top-road z-10 flex h-header items-center gap-4 rounded-t-frame border-b border-glass-border px-frame">
+    <header className="site-header fixed inset-x-header-inset top-header-inset z-40 flex h-header items-center gap-4 rounded-xl border border-glass-border px-4 shadow-md md:px-6">
       <a href="#hero" className="rounded-md text-lg font-bold">
         {profile.displayName}
       </a>

@@ -16,7 +16,7 @@ Ngày khai báo ở `:root`, đêm ở `.dark`. Component chỉ dùng tên token
 
 | Token | Vai trò | Ngày | Đêm |
 |---|---|---|---|
-| `--background` | Nền trang dưới L0 | `oklch(0.97 0.015 220)` | `oklch(0.19 0.045 275)` |
+| `--background` | Nền component shadcn (nền trang là `--sea`) | `oklch(0.97 0.015 220)` | `oklch(0.19 0.045 275)` |
 | `--foreground` | Chữ chính | `oklch(0.26 0.05 255)` | `oklch(0.95 0.015 85)` |
 | `--muted-foreground` | Chữ phụ | `oklch(0.42 0.045 250)` | `oklch(0.8 0.03 265)` |
 | `--card` | Nền card (không blur) | `oklch(0.995 0.004 90 / 0.86)` | `oklch(0.28 0.045 275 / 0.82)` |
@@ -26,13 +26,24 @@ Ngày khai báo ở `:root`, đêm ở `.dark`. Component chỉ dùng tên token
 | `--muted` | Khối placeholder, hover | `oklch(0.93 0.025 220)` | `oklch(0.33 0.045 275)` |
 | `--border` | Đường kẻ | `oklch(0.45 0.06 240 / 0.28)` | `oklch(0.95 0.02 85 / 0.14)` |
 | `--ring` | Vòng focus | `oklch(0.45 0.13 250)` | `oklch(0.82 0.13 75)` |
-| `--scene-bg` | Nền placeholder L0/L3 | gradient trời → biển | gradient trời đêm, chân trời ấm |
+
+Token của đảo (giá trị ở `globals.css`, đều là `oklch`):
+
+| Token | Vai trò |
+|---|---|
+| `--sea`, `--sea-foam`, `--coast` | Biển, chấm bọt và vòng bọt, viền cát quanh đảo |
+| `--zone-beach`, `-park`, `-market`, `-fun`, `-city`, `-build`, `-home` | Màu placeholder từng khu |
+| `--road-surface`, `--road-edge`, `--road-line` | Mặt đường, lề, vạch giữa |
+| `--lamp`, `--lamp-glow`, `--window-light` | Đèn đường, quầng sáng ban đêm, cửa sổ |
+| `--decor-tree`, `--decor-building`, `--vignette-placeholder` | Trang trí placeholder |
+| `--smoke`, `--bike-body`, `--bike-tire`, `--bike-rider`, `--bike-skin` | Khói và sprite xe |
+| `--card-shadow` | Bóng của card và điểm dừng bản đồ |
 
 Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo cùng tông; `--chart-*` và `--sidebar-*` giữ mặc định, chưa dùng.
 
-**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên kính, header và card ở cả hai theme; vòng focus đạt 3:1. Giá trị hiện tại thấp nhất là 5.4:1 (`--primary` trên kính, ngày).
+**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên card, Hero, header và biển ở cả hai theme; vòng focus đạt 3:1. Giá trị thấp nhất: ngày 5,01:1, đêm 4,81:1 (chữ phụ ở Hero trên `--zone-park`).
 
-> axe không tính được lớp kính (phần tử anh em nằm cố định phía sau), nó so chữ với `--background`. Khi đổi màu, phải tự tính tương phản sau khi chồng `--glass-bg` lên điểm xấu nhất của `--scene-bg`.
+> axe không tính được lớp kính, nó so chữ với `--background`. Khi đổi màu, phải tự tính tương phản sau khi chồng `--glass-bg` lên màu khu xấu nhất.
 
 ## 3. Typography **(font tạm, chốt ở P3)**
 
@@ -50,9 +61,9 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 - Đoạn văn dài giới hạn khoảng 70 ký tự (`max-w-prose`).
 - Nhãn viết thường hoặc hoa đầu câu, không viết hoa giãn chữ.
 
-## 4. Kính mờ
+**Nối các phần chữ:** không dùng dấu chấm giữa (U+00B7). Dùng dấu phẩy, dấu hai chấm, hoặc tách dòng (D28).
 
-> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
+## 4. Kính mờ
 
 | Token | Ngày | Đêm |
 |---|---|---|
@@ -63,25 +74,26 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 | `--header-bg` | `oklch(0.99 0.008 220 / 0.9)` | `oklch(0.24 0.045 275 / 0.9)` |
 | `--header-bg-fallback` | cùng màu, alpha `0.98` | cùng màu, alpha `0.98` |
 
-- **Chỉ có 2 lớp `backdrop-filter`: L1 và header.** Không blur card hay section.
+- `backdrop-filter` chỉ dùng cho **header và card nội dung** (D25). Đã đo ở đợt 2: giữ blur ([performance-a11y.md](performance-a11y.md)).
 - Trình duyệt không hỗ trợ `backdrop-filter` dùng các token `-fallback` (`@supports`).
 
 ## 5. Khoảng cách, bo góc, bóng
 
-> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
-
-| Token | Giá trị | Class |
+| Token | Giá trị (mobile; từ `48rem`) | Class |
 |---|---|---|
-| `--road-width` | `26px`; từ `48rem`: `56px` | `top-road`, `left-road` |
-| `--frame-radius` | `1.5rem` | `rounded-t-frame` |
-| `--frame-padding` | `clamp(1.5rem, 4vw, 3rem)` | `p-frame`, `px-frame` |
+| `--road-width` | `24px`; `36px` | `top-road` |
+| `--road-gutter` | `3.5rem` (dải cho đường trên mobile) | `w-road-gutter` |
+| `--sea-top` | `5.5rem`; `6.875rem` | `pt-sea-top` |
+| `--island-inset` | `0.625rem`; `clamp(0px, 4vw, 4rem)` | |
+| `--island-radius` | bo góc đảo, bản desktop lớn hơn | |
+| `--header-inset` | `0.75rem` | `top-header-inset`, `inset-x-header-inset` |
 | `--header-height` | `4rem` | `h-header` |
 | `--content-max-width` | `72rem` | `max-w-content` |
 | `--radius` | `0.875rem` | `rounded-lg`, `rounded-xl`, … |
 
-- `--frame-padding` luôn `>= --frame-radius`, để nội dung không đi vào vùng góc bo (lỗ của L3 là chữ nhật góc vuông).
 - Khoảng cách trong component dùng thang spacing của Tailwind, không dùng giá trị tùy ý.
-- Bóng: chỉ dùng thang `shadow-*` có sẵn, mức nhẹ. Phần tử đang ẩn ngoài màn hình không được có bóng.
+- Toạ độ tính bằng JS (đèn, cây, cụm cảnh, xe) được dùng inline style số.
+- Bóng: thang `shadow-*` hoặc `--card-shadow`, mức nhẹ.
 
 ## 6. Motion
 
@@ -94,37 +106,29 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 
 - Chỉ animate `transform` và `opacity`.
 - `scroll-behavior: smooth` tắt khi `prefers-reduced-motion: reduce`.
-- Hiệu ứng theo bảng A1–A13 trong [brief](portfolio-brief.md); cột "Reduced motion" là bắt buộc. Đợt 1 chưa có hiệu ứng nào trong bảng.
+- Hiệu ứng theo bảng A1–A13 trong [brief](portfolio-brief.md); cột "Reduced motion" là bắt buộc. Đợt 2 đã có A2 (cây đung đưa), A3 (cây rung), A5 (đèn nhấp nháy đêm), A8 (khói pô) và xe chạy theo cuộn.
 - Vòng focus hiện ngay, không transition.
 
-## 7. Bố cục 4 lớp
+## 7. Bố cục đảo
 
-> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
+`body` là biển. `main[data-island]` là hòn đảo, gồm các khu `[data-zone]` theo thứ tự `beach, park, market, fun, city, build, home`; `footer` nằm trên biển bên dưới.
 
-| Lớp | Định vị | z | Nội dung |
-|---|---|---|---|
-| L0 `[data-layer="L0"]` | `fixed`, `inset: 0` | 0 | `<SceneBackground />` |
-| L1 `[data-layer="L1"]` | `fixed`, `inset: var(--road-width)` | 0 (sau L0 trong DOM) | Tấm kính: nền, blur, viền, bo góc |
-| L2 `.content-shell` | `relative`, `padding: var(--road-width)` | 10 | Header dính + `main` + `footer`, cuộn bằng window |
-| L3 `[data-layer="L3"]` | `fixed`, `inset: 0` | 20 | Vẽ lại `<SceneBackground />`, mask còn dải viền. Đợt 2 vẽ đường và xe ở đây |
+| Lớp trong đảo, từ dưới lên | z |
+|---|---|
+| Nền khu, tranh Hero, nhà | không đặt (khu `relative`, không `z-index`) |
+| `.island-overlay`: cụm cảnh → đường → đèn, cây, nhà nhỏ → khói → xe | 1 |
+| `.island-card`, khối chữ Hero | 2 |
 
-L0, L1, L3 đều `aria-hidden` và `pointer-events: none`. Skip link nằm ở z 30.
+Header `fixed` z 40 (ngoài đảo), skip link z 50. `html` có `scroll-padding-top` bằng inset + header + `1rem`.
 
-```css
-[data-layer="L3"] {
-  padding: var(--road-width);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-```
+**Đọc layout** chỉ ở hai chỗ, đều ngoài handler cuộn và vòng rAF của xe (mỗi frame chỉ đọc thêm `window.scrollY`): [`measure.ts`](../src/components/island/measure.ts) (khi mount, khi font tải xong, khi `ResizeObserver` báo) và phần lưu `scrollHeight`/`innerHeight` trong [`ride.ts`](../src/components/island/ride.ts). Toán đường nằm trong [`src/lib/route/`](../src/lib/route), không đụng DOM.
 
-Header nằm trong khung, `sticky` ở `top: var(--road-width)`. `html` có `scroll-padding-top` bằng viền + header + `1rem`, áp cho cả anchor lẫn focus bằng bàn phím.
+Các khối đường cần biết mang `data-route` (`card` + `data-side`, `hero-text`, `hero-art`, `house`). Card mới phải có các thuộc tính này.
 
 ## 8. Component patterns
 
-> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
-
-- **Slot Map:** cả khối là một `<a>`; tên, vai trò, thời gian. Hover chỉ đổi nhẹ nền/viền. Focus dùng `--ring`.
+- **`IslandCard`:** card kính mờ so le, `side="left" | "right"`, chip nhãn khu ở đầu. Desktop rộng `min(44rem, 58%)`, mobile chừa `--road-gutter`.
+- **Điểm dừng bản đồ (`.map-node`):** cả viên là một `<a>`; huy hiệu số, tên, thời gian. Khi bản đồ hẹp hơn `28rem` chỉ hiện huy hiệu, chữ thành `sr-only` và có danh sách chú thích bên dưới. Hover/focus đổi viền `--primary`, `scale(1.06)`.
 - **Card project:** shadcn `Card`; `h3`, mô tả, "Phần mình làm", "Kết quả" (nhấn mạnh hơn), chip stack. Project private có khối `aspect-video` nền token với nhãn *Ảnh minh họa*.
 - **Chip stack:** shadcn `Badge`, cho phép xuống dòng.
 - **Nút:** shadcn `Button`. Link trông như nút dùng `<a className={buttonVariants(...)}>`.

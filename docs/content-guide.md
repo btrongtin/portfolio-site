@@ -6,7 +6,7 @@
 
 | File | Chứa gì |
 |---|---|
-| [`messages/vi.json`](../messages/vi.json), [`messages/en.json`](../messages/en.json) | Chữ giao diện và copy: header, Hero, Map (gồm slot "?"), nhãn section, Lời tựa, Liên hệ, metadata, 404 |
+| [`messages/vi.json`](../messages/vi.json), [`messages/en.json`](../messages/en.json) | Chữ giao diện và copy: header, Hero, bản đồ Hành trình (gồm điểm dừng "?"), nhãn section, Lời tựa, Liên hệ, metadata, 404 |
 | [`src/content/profile.ts`](../src/content/profile.ts) | Thông tin cá nhân: tên hiển thị, số năm kinh nghiệm, link CV, email, GitHub, LinkedIn |
 | [`src/content/companies.ts`](../src/content/companies.ts) | 3 công ty và project của từng công ty |
 | [`src/content/types.ts`](../src/content/types.ts) | Kiểu dữ liệu của hai file trên |
@@ -28,11 +28,11 @@ Hai file messages phải có cùng bộ key (`src/i18n/messages.test.ts` kiểm 
 | `role` | Vai trò (`Localized`) |
 | `start`, `end` | `'YYYY-MM'`. `end: null` là đang làm, hiển thị "nay" / "Present" |
 | `stack` | Danh sách công nghệ, hiện thành chip |
-| `mapSlot` | `bottom-left` \| `bottom-right` \| `top-right`. Mỗi slot chỉ dùng một lần; trên trái dành cho "?" |
+| `mapSlot` | `bottom-left` \| `bottom-right` \| `top-right`. Vị trí điểm dừng trên bản đồ kiểu game. Mỗi slot chỉ dùng một lần; trên trái dành cho "?" |
 | `projects` | 2–4 project |
 | `isMock` | Xem mục 5 |
 
-Mảng `companies` xếp từ cũ đến mới; thứ tự này cũng là thứ tự bàn phím đi qua Map.
+Mảng `companies` xếp từ cũ đến mới; thứ tự này cũng là thứ tự bàn phím đi qua bản đồ.
 
 ### Project
 

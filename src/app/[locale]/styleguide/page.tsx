@@ -8,7 +8,7 @@ import { use } from "react"
 import { setRequestLocale } from "next-intl/server"
 
 import { ThemeToggle } from "@/components/layout/theme-toggle"
-import { MapSlotLink } from "@/components/sections/map-slot"
+import { JourneyMap } from "@/components/sections/journey-map"
 import { ProjectCard } from "@/components/sections/project-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -61,7 +61,30 @@ const COLOR_TOKENS = [
   "glass-border",
   "header-bg",
   "header-bg-fallback",
-  "scene-bg",
+  "sea",
+  "sea-foam",
+  "coast",
+  "zone-beach",
+  "zone-park",
+  "zone-market",
+  "zone-fun",
+  "zone-city",
+  "zone-build",
+  "zone-home",
+  "road-surface",
+  "road-edge",
+  "road-line",
+  "lamp",
+  "lamp-glow",
+  "window-light",
+  "decor-tree",
+  "decor-building",
+  "vignette-placeholder",
+  "smoke",
+  "bike-body",
+  "bike-tire",
+  "bike-rider",
+  "bike-skin",
 ]
 
 const TYPE_SCALE = [
@@ -109,7 +132,7 @@ export default function StyleguidePage({
   return (
     <main
       id="main"
-      className="mx-auto flex w-full max-w-content flex-col gap-12 p-frame"
+      className="mx-auto flex w-full max-w-content flex-col gap-12 bg-background px-6 pt-sea-top pb-12"
     >
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-bold wrap-anywhere">Styleguide</h1>
@@ -140,8 +163,8 @@ export default function StyleguidePage({
       </Block>
 
       <Block title="Glass panel">
-        {/* Colour only: L1 and the header are the only blurred layers. */}
-        <div className="rounded-frame border border-glass-border bg-glass p-frame">
+        {/* Colour only; the header and content cards add the blur. */}
+        <div className="rounded-2xl border border-glass-border bg-glass p-6">
           Text on --glass-bg.
           <p className="text-muted-foreground">Secondary text on glass.</p>
         </div>
@@ -171,11 +194,9 @@ export default function StyleguidePage({
         </div>
       </Block>
 
-      <Block title="Map slot">
-        <div className="flex max-w-prose">
-          <MapSlotLink href="#main" position="next" title={companies[0].name}>
-            <span className="text-sm font-medium">{companies[0].role.en}</span>
-          </MapSlotLink>
+      <Block title="Journey map">
+        <div className="max-w-prose">
+          <JourneyMap />
         </div>
       </Block>
     </main>

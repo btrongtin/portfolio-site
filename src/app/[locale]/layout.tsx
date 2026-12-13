@@ -4,7 +4,6 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { FrameLayers } from "@/components/layout/frame-layers"
 import { InlineScript } from "@/components/layout/inline-script"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SkipLink } from "@/components/layout/skip-link"
@@ -66,11 +65,8 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider>
           <SkipLink />
           <ThemeSync />
-          <FrameLayers />
-          <div className="content-shell">
-            <SiteHeader />
-            {children}
-          </div>
+          <SiteHeader />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

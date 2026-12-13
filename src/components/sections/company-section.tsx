@@ -46,10 +46,7 @@ export function CompanySection({ company }: { company: Company }) {
         <p id={projectsId} className="text-sm text-muted-foreground">
           {t("projects")}
         </p>
-        <ul
-          aria-labelledby={projectsId}
-          className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-        >
+        <ul aria-labelledby={projectsId} className="grid gap-4">
           {company.projects.map((project) => (
             <li key={project.id} className="min-w-0">
               <ProjectCard project={project} />

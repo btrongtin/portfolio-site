@@ -8,11 +8,35 @@
     --color-glass: var(--glass-bg);
     --color-glass-border: var(--glass-border);
     --color-header: var(--header-bg);
+    --color-sea: var(--sea);
+    --color-sea-foam: var(--sea-foam);
+    --color-coast: var(--coast);
+    --color-zone-beach: var(--zone-beach);
+    --color-zone-park: var(--zone-park);
+    --color-zone-market: var(--zone-market);
+    --color-zone-fun: var(--zone-fun);
+    --color-zone-city: var(--zone-city);
+    --color-zone-build: var(--zone-build);
+    --color-zone-home: var(--zone-home);
+    --color-road-surface: var(--road-surface);
+    --color-road-edge: var(--road-edge);
+    --color-road-line: var(--road-line);
+    --color-lamp: var(--lamp);
+    --color-window-light: var(--window-light);
+    --color-decor-tree: var(--decor-tree);
+    --color-decor-building: var(--decor-building);
+    --color-vignette-placeholder: var(--vignette-placeholder);
+    --color-smoke: var(--smoke);
+    --color-bike-body: var(--bike-body);
+    --color-bike-tire: var(--bike-tire);
+    --color-bike-rider: var(--bike-rider);
+    --color-bike-skin: var(--bike-skin);
     --spacing-road: var(--road-width);
-    --spacing-frame: var(--frame-padding);
+    --spacing-header-inset: var(--header-inset);
+    --spacing-road-gutter: var(--road-gutter);
+    --spacing-sea-top: var(--sea-top);
     --spacing-header: var(--header-height);
     --container-content: var(--content-max-width);
-    --radius-frame: var(--frame-radius);
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -89,12 +113,14 @@
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.708 0 0);
 
-    /* Frame */
-    --road-width: 26px;
-    --frame-radius: 1.5rem;
-    /* Must stay >= --frame-radius so content never enters the rounded corners. */
-    --frame-padding: clamp(1.5rem, 4vw, 3rem);
+    /* Island layout */
+    --road-width: 24px;
+    --road-gutter: 3.5rem;
+    --header-inset: 0.75rem;
     --header-height: 4rem;
+    --sea-top: 5.5rem;
+    --island-inset: 0.625rem;
+    --island-radius: 3.75rem 3.75rem 3.125rem 3.125rem / 2.5rem 2.5rem 1.875rem 1.875rem;
     --content-max-width: 72rem;
 
     /* Glass */
@@ -104,9 +130,33 @@
     --glass-blur: 14px;
     --header-bg: oklch(0.99 0.008 220 / 0.9);
     --header-bg-fallback: oklch(0.99 0.008 220 / 0.98);
+    --card-shadow: oklch(0.26 0.05 255 / 0.16);
 
-    /* Scene placeholder until the island art arrives: day sky over sea */
-    --scene-bg: linear-gradient(180deg, oklch(0.72 0.12 240), oklch(0.87 0.08 220) 55%, oklch(0.8 0.1 195));
+    /* Placeholder island, until the art arrives: sea, zones, road, decor */
+    --sea: oklch(0.78 0.11 222);
+    --sea-foam: oklch(1 0 0 / 0.55);
+    --coast: oklch(0.9 0.075 88);
+    --zone-beach: oklch(0.9 0.075 88);
+    --zone-park: oklch(0.82 0.13 133);
+    --zone-market: oklch(0.89 0.025 88);
+    --zone-fun: oklch(0.77 0.13 132);
+    --zone-city: oklch(0.82 0.012 155);
+    --zone-build: oklch(0.83 0.065 85);
+    --zone-home: oklch(0.82 0.13 133);
+    --road-surface: oklch(0.43 0.02 265);
+    --road-edge: oklch(0.94 0.025 90);
+    --road-line: oklch(0.88 0.16 88);
+    --lamp: oklch(0.97 0.08 95);
+    --lamp-glow: oklch(0.6 0.02 265 / 0);
+    --window-light: oklch(0.92 0.12 90);
+    --decor-tree: oklch(0.62 0.14 142);
+    --decor-building: oklch(0.72 0.06 50);
+    --vignette-placeholder: oklch(1 0 0 / 0.38);
+    --smoke: oklch(0.93 0 0 / 0.85);
+    --bike-body: oklch(0.57 0.21 29);
+    --bike-tire: oklch(0.25 0.01 260);
+    --bike-rider: oklch(0.56 0.15 258);
+    --bike-skin: oklch(0.9 0.055 65);
 
     /* Motion */
     --duration-fast: 150ms;
@@ -154,14 +204,40 @@
     --glass-border: oklch(0.95 0.03 85 / 0.16);
     --header-bg: oklch(0.24 0.045 275 / 0.9);
     --header-bg-fallback: oklch(0.24 0.045 275 / 0.98);
+    --card-shadow: oklch(0.1 0.02 275 / 0.4);
 
-    /* Night sky with a warm lamp glow along the shore */
-    --scene-bg: linear-gradient(180deg, oklch(0.16 0.05 275), oklch(0.27 0.08 285) 60%, oklch(0.42 0.08 55));
+    --sea: oklch(0.31 0.065 245);
+    --sea-foam: oklch(1 0 0 / 0.12);
+    --coast: oklch(0.49 0.035 88);
+    --zone-beach: oklch(0.37 0.035 88);
+    --zone-park: oklch(0.4 0.055 145);
+    --zone-market: oklch(0.4 0.012 285);
+    --zone-fun: oklch(0.37 0.05 145);
+    --zone-city: oklch(0.37 0.02 255);
+    --zone-build: oklch(0.4 0.04 75);
+    --zone-home: oklch(0.4 0.055 145);
+    --road-surface: oklch(0.26 0.012 265);
+    --road-edge: oklch(0.46 0.01 90);
+    --road-line: oklch(0.74 0.13 88);
+    --lamp: oklch(0.93 0.11 88);
+    --lamp-glow: oklch(0.85 0.14 80 / 0.75);
+    --window-light: oklch(0.89 0.15 88);
+    --decor-tree: oklch(0.43 0.08 150);
+    --decor-building: oklch(0.47 0.04 55);
+    --vignette-placeholder: oklch(1 0 0 / 0.09);
+    --smoke: oklch(0.76 0.025 255 / 0.6);
+    --bike-body: oklch(0.6 0.2 29);
+    --bike-tire: oklch(0.16 0.01 260);
+    --bike-rider: oklch(0.65 0.14 258);
+    --bike-skin: oklch(0.82 0.055 65);
 }
 
 @media (min-width: 48rem) {
     :root {
-        --road-width: 56px;
+        --road-width: 36px;
+        --sea-top: 6.875rem;
+        --island-inset: clamp(0px, 4vw, 4rem);
+        --island-radius: 10rem 10rem 7.5rem 7.5rem / 5.625rem 5.625rem 4.375rem 4.375rem;
     }
 }
 
@@ -170,13 +246,16 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: var(--sea);
+    background-image: radial-gradient(var(--sea-foam) 1.2px, transparent 1.6px);
+    background-size: 1.625rem 1.125rem;
     }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    /* Anchors and keyboard focus must land below the sticky header. */
-    scroll-padding-top: calc(var(--road-width) + var(--header-height) + 1rem);
+    /* Anchors and keyboard focus must land below the floating header. */
+    scroll-padding-top: calc(var(--header-inset) + var(--header-height) + 1rem);
     }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -189,53 +268,6 @@
   }
 }
 
-/*
- * Four layers, bottom to top: L0 scene, L1 glass, L2 content, L3 frame.
- * L3 repaints the L0 scene and is masked to the road ring, so scrolled
- * content disappears under it. Only L1 and the header may use backdrop-filter.
- */
-.scene-background {
-  position: absolute;
-  inset: 0;
-  background: var(--scene-bg);
-}
-
-[data-layer] {
-  position: fixed;
-  pointer-events: none;
-}
-
-[data-layer="L0"] {
-  inset: 0;
-  z-index: 0;
-}
-
-[data-layer="L1"] {
-  inset: var(--road-width);
-  z-index: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--frame-radius);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-}
-
-.content-shell {
-  position: relative;
-  z-index: 10;
-  padding: var(--road-width);
-}
-
-[data-layer="L3"] {
-  inset: 0;
-  z-index: 20;
-  padding: var(--road-width);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-
 .site-header {
   background: var(--header-bg);
   -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -243,32 +275,384 @@
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  [data-layer="L1"] {
-    background: var(--glass-bg-fallback);
-  }
   .site-header {
     background: var(--header-bg-fallback);
   }
 }
 
-/* Map: "?" top left, then clockwise; DOM order stays chronological. */
-.journey-map {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas:
-    "next top-right"
-    "bottom-left bottom-right";
+/* Stops on the journey map (phase 2 spec, section 9). */
+.map-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  min-height: 3rem;
+  max-width: 44%;
+  padding: 0.25rem;
+  border: 2px solid var(--glass-border);
+  border-radius: 2rem;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 0.25rem 0.75rem var(--card-shadow);
+  transform: translate(-50%, -50%);
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
-.map-next {
-  grid-area: next;
+.map-node:hover,
+.map-node:focus-visible {
+  border-color: var(--primary);
+  transform: translate(-50%, -50%) scale(1.06);
 }
-.map-top-right {
-  grid-area: top-right;
+
+.map-node[data-slot="bottom-left"] {
+  top: 70%;
+  left: 28%;
 }
-.map-bottom-left {
-  grid-area: bottom-left;
+
+.map-node[data-slot="bottom-right"] {
+  top: 70%;
+  left: 72%;
 }
-.map-bottom-right {
-  grid-area: bottom-right;
+
+.map-node[data-slot="top-right"] {
+  top: 33%;
+  left: 72%;
+}
+
+.map-node[data-slot="next"] {
+  top: 33%;
+  left: 28%;
+  border-style: dashed;
+}
+
+/* Same width as the labels' @md container query. */
+@container (min-width: 28rem) {
+  .map-node {
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-node {
+    transition: none;
+  }
+}
+
+/*
+ * The island (phase 2 spec, sections 5 and 6.4). Zones are positioned but
+ * carry no z-index, so the overlay (z 1) draws over their backgrounds and art
+ * while cards and hero text (z 2) stay on top of it.
+ */
+.island {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: var(--sea-top) var(--island-inset) 0;
+  border-radius: var(--island-radius);
+  background: var(--zone-park);
+  box-shadow:
+    0 0 0 0.5rem var(--coast),
+    0 0 0 0.875rem var(--sea-foam);
+}
+
+[data-zone] {
+  position: relative;
+  padding-block: 3.75rem;
+}
+
+[data-zone="beach"] {
+  padding-block: 0;
+  background: linear-gradient(var(--zone-beach) 0 70%, var(--zone-park));
+}
+
+[data-zone="park"] {
+  background: var(--zone-park);
+}
+
+[data-zone="market"] {
+  background: linear-gradient(
+    var(--zone-park),
+    var(--zone-market) 22%,
+    var(--zone-market) 78%,
+    var(--zone-fun)
+  );
+}
+
+[data-zone="fun"] {
+  background: var(--zone-fun);
+}
+
+[data-zone="city"] {
+  background: linear-gradient(
+    var(--zone-fun),
+    var(--zone-city) 20%,
+    var(--zone-city) 80%,
+    var(--zone-park)
+  );
+}
+
+[data-zone="build"] {
+  background: linear-gradient(
+    var(--zone-park),
+    var(--zone-build) 22%,
+    var(--zone-build) 78%,
+    var(--zone-home)
+  );
+}
+
+[data-zone="home"] {
+  padding-bottom: 8rem;
+  background: var(--zone-home);
+}
+
+.island-column {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+.island-card {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - var(--road-gutter));
+  padding: 1.25rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 0.75rem 2rem var(--card-shadow);
+}
+
+.island-card[data-side="left"] {
+  margin-left: 0.5rem;
+}
+
+.island-card[data-side="right"] {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+/* Hero: art above the text on mobile, to its right on desktop. */
+.hero-art {
+  position: relative;
+  height: 13.75rem;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 30%);
+}
+
+/* The 5rem gap lets the road swing into the right lane before the text. */
+.hero-column {
+  padding: 5rem var(--road-gutter) 2rem 1.125rem;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.home-slot {
+  margin-top: 3rem;
+}
+
+.home-house {
+  width: min(14.5rem, 100% - 5.5rem);
+  margin-left: 4rem;
+  pointer-events: none;
+}
+
+.dark .home-windows {
+  filter: drop-shadow(0 0 0.375rem var(--lamp-glow));
+}
+
+@media (min-width: 48rem) {
+  .island {
+    box-shadow:
+      0 0 0 0.75rem var(--coast),
+      0 0 0 1.5rem var(--sea-foam);
+  }
+
+  [data-zone] {
+    padding-block: 5rem;
+  }
+
+  [data-zone="beach"] {
+    display: flex;
+    align-items: center;
+    min-height: clamp(30rem, 100svh - var(--sea-top), 40rem);
+    padding-block: 0;
+  }
+
+  [data-zone="home"] {
+    padding-bottom: 10rem;
+  }
+
+  .island-card {
+    width: min(44rem, 58%);
+    padding: 2rem;
+  }
+
+  .island-card[data-side="left"] {
+    margin-left: 3%;
+  }
+
+  .island-card[data-side="right"] {
+    margin-right: 3%;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 58%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, black 26%);
+  }
+
+  .hero-column {
+    padding: 2rem 0 2rem 3%;
+  }
+
+  .hero-text {
+    width: min(35rem, 44%);
+  }
+
+  /* DOM order is card then house; on screen the house is on the left. */
+  .home-row {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+  }
+
+  .home-row > .island-card {
+    flex-shrink: 0;
+  }
+
+  .home-slot {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 6rem 0 3%;
+  }
+
+  .home-house {
+    width: min(21rem, 100%);
+    margin-left: 0;
+  }
+}
+
+/* Road, lamps, decor and scenery slots, drawn from the measured layout. */
+.island-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  border-radius: 2.5rem;
+  background: var(--vignette-placeholder);
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 72%);
+}
+
+.lamp {
+  position: absolute;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin: -0.28125rem 0 0 -0.28125rem;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 0 2px var(--road-surface);
+}
+
+.dark .lamp {
+  box-shadow:
+    0 0 0.875rem 0.4375rem var(--lamp-glow),
+    0 0 0 2px var(--road-surface);
+  animation: flicker 3s ease-in-out infinite alternate;
+}
+
+/* (left, top) is the foot of the tree or house. */
+.decor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.decor-shape {
+  transform-origin: 50% 100%;
+}
+
+.decor-sway {
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The puffs and the bike are placed by the ride loop through transforms. */
+.puff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  background: var(--smoke);
+  opacity: 0;
+}
+
+/* A 0 x 0 box on the road centre; hidden until the first road is known. */
+.bike {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.bike[data-ready="true"] {
+  visibility: visible;
+}
+
+.bike-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+
+html[data-tab-hidden] .decor-shape,
+html[data-tab-hidden] .lamp {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor-sway,
+  .dark .lamp {
+    animation: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .island-card {
+    background: var(--glass-bg-fallback);
+  }
 }

@@ -15,7 +15,7 @@
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Tín",
-    "role": "Frontend Engineer · {years}+ years of experience",
+    "role": "Frontend Engineer, {years}+ years of experience",
     "summary": "I build production web apps with React, Next.js and TypeScript: from a multi-module B2B platform where I was the sole frontend engineer, to an onboarding SDK used by 20+ clients, to an anti-fraud platform processing 30M+ transactions a month. Scroll down and ride along through my journey across three companies.",
     "cta": {
       "cv": "View CV",
@@ -24,11 +24,10 @@
   },
   "journey": {
     "title": "The journey",
-    "intro": "Three stops so far, one still ahead. Pick a stop to see the details.",
+    "intro": "Three stops behind, one ahead. Pick a place to see the details.",
     "next": {
       "title": "Ready for the next leg",
-      "body": "Open to my next Frontend / Fullstack role. Let's talk!",
-      "cta": "Contact me →"
+      "body": "Open to my next Frontend / Fullstack role. Let's talk!"
     }
   },
   "company": {
@@ -59,7 +58,7 @@
     "copyright": "© {year} Tín"
   },
   "meta": {
-    "title": "Tín · Frontend Engineer",
+    "title": "Tín, Frontend Engineer",
     "description": "Portfolio of Tín, a Frontend Engineer with 4+ years of experience in React, Next.js and TypeScript."
   },
   "a11y": {
@@ -69,5 +68,13 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "zones": {
+    "park": "The park: journey map",
+    "market": "Stop 1: Market street",
+    "fun": "Stop 2: Fun park",
+    "city": "Stop 3: Downtown",
+    "build": "Construction site: the next stop",
+    "home": "Back home"
   }
 }

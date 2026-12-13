@@ -114,7 +114,7 @@ Thay concept "khung kính + đường viền" của đợt 1 bằng concept **đ
 - **Mobile:** rộng `calc(100% − var(--road-gutter))` với `--road-gutter: 3.5rem`, cách mép đảo `0.5rem` ở phía có card. Dải trống phía còn lại là chỗ của đường.
 - Khoảng cách dọc giữa hai card liên tiếp (khe để đường băng ngang): **tối thiểu 10rem trên desktop, 7.5rem trên mobile** (padding của khu).
 - Company card: nội dung `CompanySection` giữ nguyên, danh sách project chuyển thành **1 cột** ở mọi độ rộng (card giờ hẹp hơn đợt 1).
-- Đầu mỗi card (trừ Hero) có **nhãn khu** dạng chip nhỏ (mục 11), ví dụ "Chặng 1 · Phố chợ".
+- Đầu mỗi card (trừ Hero) có **nhãn khu** dạng chip nhỏ (mục 11), ví dụ "Chặng 1: Phố chợ".
 
 ### 5.4 Header
 
@@ -156,7 +156,7 @@ Thay concept "khung kính + đường viền" của đợt 1 bằng concept **đ
 
 Gọi `W` là độ rộng đảo; `c` là hình chữ nhật một card; `roadX(c) = c.right + 48` nếu card trái, `c.left − 48` nếu card phải.
 
-1. **Bắt đầu** `S = (0.58 × W, heroArt.bottom − 80)`.
+1. **Bắt đầu** `S = (0.58 × W, heroArt.bottom − 80)`. Màn hình thấp (D28): y kéo lên còn 24px trên mép dưới màn hình đầu, nhưng không cao hơn `heroArt.top + 64`. Áp dụng cả mobile.
 2. Với mỗi card **trừ card cuối** (theo thứ tự DOM): `(roadX, c.top)`, `(roadX ± 24, (c.top + c.bottom)/2)` với dấu sao cho lệch **ra xa** card, rồi `(roadX, c.bottom)`.
 3. Card cuối (Liên hệ, bên phải): `(roadX, c.top)`, `(roadX, groundY + 26)`.
 4. **Kết thúc** `E = (doorX, groundY + 96)`. Đoạn từ mốc 3 tới `E` là lối vào sân: mọi điểm của nó có y ≥ `groundY + 26`, nên luôn nằm dưới thân nhà cộng biên an toàn (18 + 4 = 22px).
@@ -213,7 +213,7 @@ Gọi `W` là độ rộng đảo; `c` là hình chữ nhật một card; `roadX
 - Hướng chuyển động `m = sign(sTarget − s)`; khi gần như đứng yên thì giữ `m` cũ.
 - Vector đi `(dx, dy) = m × tiếp tuyến` (tính từ hai mẫu cách nhau ±12px quãng đường).
 - `facing`: đổi thành `sign(dx)` chỉ khi `|dx|` vượt ngưỡng (gợi ý 1.5px trên cửa sổ ±12px); ngược lại giữ `facing` cũ. Lúc đầu `facing = 1` (nhìn sang phải).
-- Góc nghiêng `tilt = clamp(atan2(dy, dx × facing), −30°, 30°)`.
+- Góc nghiêng `tilt = clamp(atan2(dy, |dx|), −30°, 30°) × |dx| / hypot(dx, dy)` (D28): đường càng dốc đứng xe càng nằm ngang.
 - Biến đổi: phần tử bao xe `translate(x, y)`; sprite `translate(−50%, −85%) scale(k) scaleX(facing) rotate(tilt)`, `transform-origin: 50% 85%` (bánh xe đặt lên tim đường). `k = 1` desktop, `0.62` mobile.
 - Phần tử xe có `data-facing="1|-1"` để e2e đọc được.
 
@@ -254,7 +254,7 @@ Gọi `W` là độ rộng đảo; `c` là hình chữ nhật một card; `roadX
 - Đặt bằng hàm thuần `placeDecor` (mục 12): mỗi khu rải vật trang trí vào vùng trống, **tránh** card/Hero/nhà/vùng cụm cảnh (biên 6px) và **tránh** đường (khoảng cách tới tim đường ≥ `nửa độ rộng đường + 0.55 × kích thước vật + 6px`).
 - Mật độ: 1 vật / 26.000px² diện tích khu (desktop), 1 / 15.000px² (mobile), tối đa 46 vật/khu. Bộ sinh số ngẫu nhiên có seed cố định theo khu (ví dụ mulberry32), để vị trí ổn định giữa các lần tải.
 - Hình placeholder vẽ bằng CSS/SVG đơn giản, **không dùng emoji**: cây = tán tròn trên thân, nhà nhỏ = khối chữ nhật có mái. Màu token (`--decor-tree`, `--decor-building`). Mỗi khu có tỉ lệ cây/nhà khác nhau (công viên nhiều cây; phố chợ, thành phố nhiều nhà).
-- Cây đung đưa A2: `rotate(−2° ↔ 2°)` quanh gốc, 4s, lệch pha ngẫu nhiên.
+- Cây đung đưa A2: `rotate(−2° ↔ 2°)` quanh gốc, 4s, lệch pha ngẫu nhiên. Chỉ **1 trong 8 cây** đung đưa (D28); A3 vẫn áp dụng cho mọi cây.
 - Cây rung khi xe qua A3: cây trong bán kính 85px quanh xe rung (−6°, 5°, −3°, 0°) trong 600ms; mỗi cây không rung lại khi đang rung. Kiểm tra tối đa 10 lần/giây, chỉ duyệt các cây trong dải ±90px theo y quanh xe (mảng cây sắp theo y).
 
 ### 8.3 Vùng cụm cảnh (chỗ cắm art, chỉ desktop)
@@ -280,7 +280,7 @@ Gọi `W` là độ rộng đảo; `c` là hình chữ nhật một card; `roadX
 - Mỗi điểm dừng: huy hiệu số (1, 2, 3 theo thứ tự thời gian; "?" cho chặng tiếp theo) + tên công ty + khoảng thời gian (`formatPeriod`). Link tới `#<company.id>`; "?" link tới `#contact` với tiêu đề `journey.next.title`.
 - Thứ tự DOM (và Tab): 3 công ty từ cũ đến mới, rồi "?".
 - Dưới bản đồ: đoạn `journey.next.body`.
-- **Mobile:** tên và thời gian trong điểm dừng ẩn bằng `sr-only` (vẫn là tên truy cập của link), chỉ hiện huy hiệu. Dưới bản đồ có danh sách chú thích dạng chữ thường (`aria-hidden`, không phải link): "1 · Geocomply · 05/2022 – 06/2024", …
+- **Mobile:** tên và thời gian trong điểm dừng ẩn bằng `sr-only` (vẫn là tên truy cập của link), chỉ hiện huy hiệu. Dưới bản đồ có danh sách chú thích dạng chữ thường (`aria-hidden`, không phải link): "1. Geocomply, 05/2022 – 06/2024", …
 - Hover/focus: viền đổi sang `--primary`, phóng nhẹ `scale(1.06)` (transform). Focus ring `--ring` rõ ràng.
 
 ## 10. Token và `docs/design.md`
@@ -319,11 +319,11 @@ Thêm vào cả `messages/vi.json` và `messages/en.json` (bản nháp, chủ d�
 
 | Key | VI | EN |
 |---|---|---|
-| `zones.park` | Công viên · bản đồ hành trình | The park · journey map |
-| `zones.market` | Chặng 1 · Phố chợ | Stop 1 · Market street |
-| `zones.fun` | Chặng 2 · Khu vui chơi | Stop 2 · Fun park |
-| `zones.city` | Chặng 3 · Thành phố | Stop 3 · Downtown |
-| `zones.build` | Công trường · chặng tiếp theo | Construction site · the next stop |
+| `zones.park` | Công viên: bản đồ hành trình | The park: journey map |
+| `zones.market` | Chặng 1: Phố chợ | Stop 1: Market street |
+| `zones.fun` | Chặng 2: Khu vui chơi | Stop 2: Fun park |
+| `zones.city` | Chặng 3: Thành phố | Stop 3: Downtown |
+| `zones.build` | Công trường: chặng tiếp theo | Construction site: the next stop |
 | `zones.home` | Về nhà | Back home |
 
 - Bỏ key `journey.next.cta` (không còn dùng). Sửa `journey.intro`: VI "Ba chặng đã qua, một chặng đang chờ. Chọn một vùng đất để xem chi tiết." / EN "Three stops behind, one ahead. Pick a place to see the details."

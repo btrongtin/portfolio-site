@@ -182,3 +182,20 @@
 | 5 | Hoàn thiện và ra mắt (như P4, P5 cũ), gồm cơ chế chặn mock data (D9) |
 
 - Thay cho bảng P0–P5 trong mục 8 của brief.
+
+## D27 · 2026-12-13 · Chỗ làm khác spec/plan đợt 2
+
+- Xe đậu trước cửa quay về phía cửa: trái trên desktop, **phải trên mobile** (plan ghi trái cho cả hai; chủ dự án đã duyệt sửa).
+- Lớp đường và xe nằm **trên** tranh Hero và nhà (spec §6.4 ghi ngược lại; làm theo spec thì xe bị tranh che). Theo plan.
+- Tên điểm dừng bản đồ ẩn theo độ rộng của bản đồ (< 28rem) thay vì mốc `md`, vì card desktop hẹp làm chữ đè nhau. *Chờ chủ dự án duyệt.*
+- Vòng rAF dùng chiều cao trang đã lưu thay vì đọc `scrollHeight` mỗi frame (spec cấm đọc layout trong rAF).
+- Script đo hiệu năng chạy bằng Chromium có GPU và không dùng lại server đang chạy.
+- **Lý do:** giữ đúng ý spec khi số liệu hoặc cách làm trong plan không đạt được.
+
+## D28 · 2026-12-13 · Chỉnh sau khi xem greybox
+
+- **Không dùng dấu chấm giữa** để nối chữ. Đổi vai trò ở Hero, tiêu đề tab, nhãn khu, chú thích bản đồ (thay các chuỗi ở spec §9, §11).
+- **Xe gần nằm ngang khi đường dốc đứng** (spec §7.2). Công thức cũ làm xe chúc đầu 30° gần suốt đường. Ở cửa nhà, đường vào xiên nên xe vẫn nghiêng theo đường.
+- **Màn hình thấp:** điểm bắt đầu kéo lên cho xe nằm trong màn hình đầu (spec §6.2), và tính lại khi chỉ chiều cao cửa sổ đổi.
+- **Chỉ 1 trong 8 cây đung đưa** (spec §8.2). Cho cả ~160 cây đung đưa làm desktop yếu giật.
+- **Lý do:** chủ dự án yêu cầu sau khi xem bản greybox.
