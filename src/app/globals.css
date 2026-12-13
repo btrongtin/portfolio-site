@@ -541,6 +541,83 @@
   }
 }
 
+/* Road, lamps, decor and scenery slots, drawn from the measured layout. */
+.island-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  border-radius: 2.5rem;
+  background: var(--vignette-placeholder);
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 72%);
+}
+
+.lamp {
+  position: absolute;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  margin: -0.28125rem 0 0 -0.28125rem;
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 0 2px var(--road-surface);
+}
+
+.dark .lamp {
+  box-shadow:
+    0 0 0.875rem 0.4375rem var(--lamp-glow),
+    0 0 0 2px var(--road-surface);
+  animation: flicker 3s ease-in-out infinite alternate;
+}
+
+/* (left, top) is the foot of the tree or house. */
+.decor {
+  position: absolute;
+  transform: translate(-50%, -100%);
+}
+
+.decor-shape {
+  transform-origin: 50% 100%;
+}
+
+.decor-sway {
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-tab-hidden] .decor-shape,
+html[data-tab-hidden] .lamp {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor-sway,
+  .dark .lamp {
+    animation: none;
+  }
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .island-card {
     background: var(--glass-bg-fallback);
