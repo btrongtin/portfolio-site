@@ -24,3 +24,16 @@ export function bikePose(
   const tiltDeg = Math.min(Math.max(slope, -BIKE.maxTiltDeg), BIKE.maxTiltDeg)
   return { x, y, facing, tiltDeg }
 }
+
+/**
+ * Facing for a bike that jumped to `s` instead of riding there: that of the
+ * nearest stretch behind it (against `motion`) that leans left or right.
+ */
+export function facingAt(samples: Sample[], s: number, motion: Facing): Facing {
+  const total = samples[samples.length - 1].s
+  for (let at = s; at >= 0 && at <= total; at -= motion * BIKE.tangentWindow) {
+    const dx = tangentAtArc(samples, at, BIKE.tangentWindow).x * motion
+    if (Math.abs(dx) > BIKE.facingThreshold) return dx > 0 ? 1 : -1
+  }
+  return 1
+}

@@ -311,3 +311,218 @@ test.describe("road", () => {
     await expect(slots).toHaveCount(0)
   })
 })
+
+const bike = (page: Page) => page.locator("[data-bike]")
+
+/** The bike wrapper is 0 x 0: its corner is the point on the road centre. */
+const bikeOrigin = (page: Page) =>
+  bike(page).evaluate((element) => {
+    const box = element.getBoundingClientRect()
+    return { x: box.left, y: box.top }
+  })
+
+async function openBike(page: Page, url = "/vi") {
+  await page.goto(url)
+  await page.evaluate(() => document.fonts.ready)
+  await expect(bike(page)).toHaveAttribute("data-ready", "true")
+  await frames(page)
+}
+
+async function scrollToRatio(page: Page, ratio: number) {
+  await page.evaluate((value) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    window.scrollTo({ top: value * max, behavior: "instant" })
+  }, ratio)
+}
+
+async function settleBike(page: Page) {
+  await frames(page)
+  await expect(bike(page)).toHaveAttribute("data-moving", "false")
+}
+
+async function expectBikeInViewport(page: Page) {
+  const box = (await bike(page).locator("svg").boundingBox())!
+  const view = page.viewportSize()!
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(view.width)
+  expect(box.y + box.height).toBeLessThanOrEqual(view.height)
+}
+
+/** Where the road ends, in viewport coordinates. */
+async function door(page: Page) {
+  const house = (await page.locator('[data-route="house"]').boundingBox())!
+  const desktop = page.viewportSize()!.width >= 768
+  return {
+    x: house.x + 0.52 * house.width,
+    y: house.y + 0.936 * house.height + (desktop ? 96 : 72),
+  }
+}
+
+async function expectParkedAtDoor(page: Page) {
+  await settleBike(page)
+  const origin = await bikeOrigin(page)
+  const target = await door(page)
+  expect(
+    Math.hypot(origin.x - target.x, origin.y - target.y)
+  ).toBeLessThanOrEqual(40)
+  // The bike faces the door: left of the lane on desktop, right on mobile.
+  const towardsDoor = page.viewportSize()!.width >= 768 ? "-1" : "1"
+  await expect(bike(page)).toHaveAttribute("data-facing", towardsDoor)
+}
+
+test.describe("bike", () => {
+  test.use({ viewport: DESKTOP })
+
+  for (const size of [
+    DESKTOP,
+    { width: 1280, height: 650 },
+    MOBILE,
+    { width: 360, height: 640 },
+  ]) {
+    test(`bike visible at load (${size.width}x${size.height})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(size)
+      await openBike(page)
+      await expectBikeInViewport(page)
+      await expect(bike(page)).toHaveAttribute("aria-hidden", "true")
+      if (size.width < 768) return
+      const origin = await bikeOrigin(page)
+      const art = await rect(route(page, "hero-art"))
+      const land = await rect(island(page))
+      expect(origin.x).toBeGreaterThanOrEqual(art.left)
+      expect(origin.x).toBeLessThanOrEqual(art.right)
+      expect(origin.y).toBeGreaterThanOrEqual(art.top)
+      expect(origin.y).toBeLessThanOrEqual(art.bottom)
+      expect(origin.x).toBeGreaterThanOrEqual(land.left + 0.5 * land.width)
+      expect(origin.x).toBeLessThanOrEqual(land.left + 0.66 * land.width)
+    })
+  }
+
+  for (const size of [DESKTOP, MOBILE]) {
+    test(`bike parks at the door (${size.width})`, async ({ page }) => {
+      await page.setViewportSize(size)
+      await openBike(page)
+      await scrollToRatio(page, 1)
+      await expectParkedAtDoor(page)
+    })
+  }
+
+  test("bike turns around", async ({ page }) => {
+    await openBike(page)
+    const ratio = await page.evaluate(() => {
+      const path = document.querySelector<SVGPathElement>(
+        "[data-road-surface]"
+      )!
+      const origin = path.ownerSVGElement!.getBoundingClientRect()
+      const start = path.getPointAtLength(0).y
+      const end = path.getPointAtLength(path.getTotalLength()).y
+      const card = (id: string) =>
+        document
+          .getElementById(id)!
+          .closest('[data-route="card"]')!
+          .getBoundingClientRect()
+      const gap = (card("journey").bottom + card("geocomply").top) / 2
+      return (gap - origin.top - start) / (end - start)
+    })
+
+    await scrollToRatio(page, ratio)
+    await settleBike(page)
+    await expect(bike(page)).toHaveAttribute("data-facing", "-1")
+    await scrollToRatio(page, ratio - 0.02)
+    await settleBike(page)
+    await expect(bike(page)).toHaveAttribute("data-facing", "1")
+  })
+
+  for (const url of ["/vi#contact", "/en#vietnam-silicon"]) {
+    test(`deep link places the bike in view (${url})`, async ({ page }) => {
+      await openBike(page, url)
+      await page.waitForTimeout(500)
+      await settleBike(page)
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
+      await expectBikeInViewport(page)
+    })
+  }
+
+  test("smoke while moving", async ({ page }) => {
+    await openBike(page)
+    await page.mouse.wheel(0, 1500)
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll("[data-smoke] span")].some(
+        (puff) => Number(getComputedStyle(puff).opacity) > 0
+      )
+    )
+  })
+
+  test("reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await openBike(page)
+    await scrollToRatio(page, 0.5)
+    await frames(page)
+    const before = await bikeOrigin(page)
+    await page.waitForTimeout(300)
+    const after = await bikeOrigin(page)
+    expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(0.5)
+    expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(0.5)
+    expect(
+      await page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter((animation) => animation.playState === "running").length
+      )
+    ).toBe(0)
+
+    // Jumping straight to the end still faces the house.
+    await scrollToRatio(page, 1)
+    await expectParkedAtDoor(page)
+  })
+
+  test("pauses when the tab is hidden", async ({ page }) => {
+    await openBike(page)
+    const setHidden = (hidden: boolean) =>
+      page.evaluate((value) => {
+        Object.defineProperty(document, "hidden", {
+          configurable: true,
+          get: () => value,
+        })
+        Object.defineProperty(document, "visibilityState", {
+          configurable: true,
+          get: () => (value ? "hidden" : "visible"),
+        })
+        document.dispatchEvent(new Event("visibilitychange"))
+      }, hidden)
+    const html = page.locator("html")
+
+    await setHidden(true)
+    await expect(html).toHaveAttribute("data-tab-hidden", "")
+    const parked = await bikeOrigin(page)
+    await scrollToRatio(page, 0.2)
+    await page.waitForTimeout(300)
+    const moved = await bikeOrigin(page)
+    // Only the page scrolled under it; the bike did not ride anywhere.
+    const scrolled = await page.evaluate(() => window.scrollY)
+    expect(Math.abs(moved.y + scrolled - parked.y)).toBeLessThanOrEqual(1)
+
+    await setHidden(false)
+    await expect(html).not.toHaveAttribute("data-tab-hidden")
+    await settleBike(page)
+    expect((await bikeOrigin(page)).y).toBeGreaterThan(moved.y + 100)
+  })
+
+  test("no console errors", async ({ page }) => {
+    const errors: string[] = []
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text())
+    })
+    page.on("pageerror", (error) => errors.push(error.message))
+    await openBike(page)
+    for (let ratio = 0; ratio <= 1; ratio += 0.1) {
+      await scrollToRatio(page, ratio)
+      await frames(page)
+    }
+    await settleBike(page)
+    expect(errors).toEqual([])
+  })
+})

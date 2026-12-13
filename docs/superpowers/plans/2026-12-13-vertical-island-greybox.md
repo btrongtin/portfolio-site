@@ -537,7 +537,7 @@ export function IslandOverlay(): JSX.Element
 - [ ] **Step 0:** Gọi skill `hallmark`.
 - [ ] **Step 1: Viết e2e thất bại** (`test.describe("bike")`). Helper: `bikeOrigin(page)` = `getBoundingClientRect()` của `[data-bike]` (left, top); `settleBike(page)` = chờ `[data-bike][data-moving="false"]`; `door(page, layout)` = từ rect nhà: `x = left + 0.52w`, `y = top + 0.936h + (desktop ? 96 : 72)`.
   - `"bike visible at load"`: ở 1440×900, 1280×650, 390×844, 360×640: chờ `[data-bike][data-ready="true"]`, hình chữ nhật của `[data-bike] svg` nằm trọn trong viewport. Desktop thêm: gốc xe nằm trong rect `[data-route="hero-art"]` và trong `[islandLeft + 0.50W, islandLeft + 0.66W]`.
-  - `"bike parks at the door"`: 1440×900 và 390×844: cuộn tới cuối (`scrollTo(0, scrollHeight)`), `settleBike`; khoảng cách gốc xe tới `door` ≤ 40; `data-facing="-1"`.
+  - `"bike parks at the door"`: 1440×900 và 390×844: cuộn tới cuối (`scrollTo(0, scrollHeight)`), `settleBike`; khoảng cách gốc xe tới `door` ≤ 40; xe hướng về cửa: `data-facing="-1"` trên desktop, `"1"` trên mobile (sửa 2026-12-13, chủ dự án duyệt: trên mobile lối vào sân đi từ trái sang phải).
   - `"bike turns around"` (1440×900): tính `p` để `yTarget` rơi vào giữa khe giữa card `#journey` và card `#geocomply` (dùng `getPointAtLength(0)` và `getPointAtLength(L)` của path cho `S.y`, `E.y`), cuộn tới đó, `settleBike` → `data-facing="-1"`; cuộn lên `0.02 × maxScroll`, `settleBike` → `data-facing="1"`.
   - `"deep link places the bike in view"`: mở `/vi#contact` và `/en#vietnam-silicon` ở 1440×900: sau `data-ready`, `[data-bike] svg` nằm trong viewport.
   - `"smoke while moving"`: cuộn 1500px bằng `mouse.wheel`, trong lúc chạy có ít nhất một `[data-smoke] span` với `opacity > 0` (đọc trong `waitForFunction`).

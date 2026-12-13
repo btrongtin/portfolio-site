@@ -606,6 +606,39 @@
   }
 }
 
+/* The puffs and the bike are placed by the ride loop through transforms. */
+.puff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem 0 0 -0.5rem;
+  border-radius: 50%;
+  background: var(--smoke);
+  opacity: 0;
+}
+
+/* A 0 x 0 box on the road centre; hidden until the first road is known. */
+.bike {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.bike[data-ready="true"] {
+  visibility: visible;
+}
+
+.bike-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+
 html[data-tab-hidden] .decor-shape,
 html[data-tab-hidden] .lamp {
   animation-play-state: paused;

@@ -2,28 +2,45 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { SMOKE } from "@/lib/route/config"
+
+import { BikeSprite } from "./bike-sprite"
 import { DecorShape } from "./decor-shape"
 import { measureIsland } from "./measure"
+import { createRide } from "./ride"
 import { buildScene, type Scene } from "./scene"
 
 /**
- * Everything drawn from the real card positions: the road, lamps, decor and
- * scenery slots. Purely decorative, rendered after hydration, out of flow.
+ * Everything drawn from the real card positions: the road, lamps, decor,
+ * scenery slots and the bike. Purely decorative, rendered after hydration,
+ * out of flow.
  */
 export function IslandOverlay() {
   const root = useRef<HTMLDivElement>(null)
+  const bike = useRef<HTMLDivElement>(null)
+  const sprite = useRef<HTMLDivElement>(null)
+  const smoke = useRef<HTMLDivElement>(null)
+  const ride = useRef<ReturnType<typeof createRide> | null>(null)
   const [scene, setScene] = useState<Scene | null>(null)
 
   useEffect(() => {
     const main = root.current?.closest<HTMLElement>("[data-island]")
-    if (!main) return
+    if (!main || !bike.current || !sprite.current || !smoke.current) return
+
+    const current = createRide(bike.current, sprite.current, [
+      ...smoke.current.querySelectorAll("span"),
+    ])
+    ride.current = current
 
     let frame = 0
     let disposed = false
     const rebuild = () => {
       frame = 0
       const measure = measureIsland(main)
-      if (measure) setScene(buildScene(measure).scene)
+      if (!measure) return
+      const next = buildScene(measure)
+      setScene(next.scene)
+      current.setRoad(next.samples, next.scene.layout)
     }
     /** Several triggers within one frame cost a single rebuild. */
     const schedule = () => {
@@ -41,12 +58,46 @@ export function IslandOverlay() {
       disposed = true
       observer.disconnect()
       cancelAnimationFrame(frame)
+      current.destroy()
+      ride.current = null
     }
   }, [])
+
+  // The trees to shake are known once a scene is in the DOM.
+  useEffect(() => {
+    if (!scene) return
+    const shapes = root.current?.querySelectorAll(
+      '[data-decor="tree"] .decor-shape'
+    )
+    const trees = scene.decor.filter((item) => item.kind === "tree")
+    ride.current?.setTrees(
+      trees.flatMap(({ x, y }, index) => {
+        const element = shapes?.[index]
+        return element ? [{ x, y, element }] : []
+      })
+    )
+  }, [scene])
 
   return (
     <div ref={root} className="island-overlay" aria-hidden="true">
       {scene && <SceneLayers scene={scene} />}
+      <div ref={smoke} data-smoke>
+        {Array.from({ length: SMOKE.pool }, (_, index) => (
+          <span key={index} className="puff" />
+        ))}
+      </div>
+      <div
+        ref={bike}
+        data-bike
+        data-facing="1"
+        data-moving="false"
+        aria-hidden="true"
+        className="bike"
+      >
+        <div ref={sprite} className="bike-sprite">
+          <BikeSprite />
+        </div>
+      </div>
     </div>
   )
 }
