@@ -61,6 +61,8 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 - Đoạn văn dài giới hạn khoảng 70 ký tự (`max-w-prose`).
 - Nhãn viết thường hoặc hoa đầu câu, không viết hoa giãn chữ.
 
+**Nối các phần chữ:** không dùng dấu chấm giữa (U+00B7). Dùng dấu phẩy, dấu hai chấm, hoặc tách dòng (D28).
+
 ## 4. Kính mờ
 
 | Token | Ngày | Đêm |

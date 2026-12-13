@@ -59,6 +59,7 @@ npm run format     # Prettier
 ### Nội dung và i18n
 
 - **Không có chữ nằm trong ảnh asset.** Mọi chữ hiển thị đi qua `next-intl`, có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`.
+- Không dùng dấu chấm giữa (U+00B7) để nối các phần chữ; dùng dấu phẩy, dấu hai chấm hoặc tách dòng (D28).
 - Nội dung (công ty, project, link CV, email, mạng xã hội) nằm trong file cấu hình/dữ liệu có kiểu TypeScript, **không hard-code trong component**.
 - Dữ liệu mock gắn cờ `isMock`. Trong giai đoạn dev chưa chặn. Cơ chế chặn khi deploy production sẽ thêm trước khi ra mắt (D9).
 - Project private chỉ dùng ảnh minh họa ở mức khái niệm, gắn nhãn *illustration*, không lộ UI hay flow thật (NDA).

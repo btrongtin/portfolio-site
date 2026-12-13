@@ -1,6 +1,12 @@
 /* Turns one measurement of the island into everything the overlay draws. */
 import { buildWaypoints, routeObstacles } from "@/lib/route/build-route"
-import { DECOR, LAMPS, SAMPLE_STEP, ZONE_TREE_RATIO } from "@/lib/route/config"
+import {
+  DECOR,
+  LAMPS,
+  SAMPLE_STEP,
+  SWAY_EVERY,
+  ZONE_TREE_RATIO,
+} from "@/lib/route/config"
 import { samplePath, toSvgPath } from "@/lib/route/path"
 import {
   mulberry32,
@@ -20,8 +26,8 @@ export type Scene = {
   roadWidth: number
   d: string
   lamps: Point[]
-  /** delay (s) puts every tree at its own point of the sway. */
-  decor: (DecorItem & { delay: number })[]
+  /** delay (s) puts every swaying tree at its own point of the sway. */
+  decor: (DecorItem & { sway: boolean; delay: number })[]
   vignettes: Rect[]
 }
 
@@ -54,6 +60,7 @@ export function buildScene({
     input.house,
     ...vignettes,
   ]
+  let trees = 0
   const decor = zones.flatMap(({ name, rect }, index) => {
     const seed = index + 1
     const random = mulberry32(seed)
@@ -68,7 +75,11 @@ export function buildScene({
       sizes: DECOR.sizes[layout],
       margin: DECOR.margin,
       seed,
-    }).map((item) => ({ ...item, delay: -random() * 4 }))
+    }).map((item) => ({
+      ...item,
+      sway: item.kind === "tree" && trees++ % SWAY_EVERY === 0,
+      delay: -random() * 4,
+    }))
   })
 
   return {

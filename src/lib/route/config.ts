@@ -95,6 +95,9 @@ export const ZONE_TREE_RATIO: Record<ZoneName, number> = {
   home: 0.7,
 }
 
+/* One tree in this many sways; more costs desktop frames. All of them shake. */
+export const SWAY_EVERY = 8
+
 export const SHAKE = {
   radius: 85,
   yBand: 90,

@@ -31,29 +31,33 @@ Máy đo: Windows 11, GPU AMD Radeon tích hợp. Trong lúc đo có một `npm 
 
 ### FPS khi cuộn, CPU chậm 4× (3 lượt)
 
+Số hiện tại, sau khi chỉ còn 1 trong 8 cây đung đưa (D28). Lần đo này không chạy `npm run dev` song song.
+
 | Màn hình | Có blur | Không blur | Khung > 50ms (có / không blur) |
 |---|---|---|---|
-| 390×844 | 39,5 · 39,5 · 40,0 | 45,0 · 44,5 · 45,3 | 0 / 0 |
-| 1440×900 | 13,0 · 13,4 · 13,5 | 18,1 · 19,3 · 19,5 | ~64 / ~35 |
+| 390×844 | 77,9 · 79,5 · 80,3 | 88,2 · 90,1 · 88,7 | 0 / 0 |
+| 1440×900 | 42,4 · 44,2 · 42,0 | 54,1 · 56,4 · 55,8 | 3 / 0–1 |
 
-**Quyết định blur: giữ.** Ngưỡng bỏ blur cần cả hai điều kiện ở mobile: FPS có blur < 45 (đúng) và thấp hơn bản không blur ≥ 15% (sai, chỉ 11–12%).
+Trước đó, khi cả ~160 cây đều đung đưa: 390×844 được 39,5–40 FPS, 1440×900 được 13–13,5 FPS (có blur).
 
-### Desktop chậm vì cây đung đưa (chưa sửa)
+**Quyết định blur: giữ.** Ngưỡng bỏ blur cần cả hai điều kiện ở mobile: FPS có blur < 45 (sai) và thấp hơn bản không blur ≥ 15% (sai, khoảng 11%).
 
-Tắt từng lớp ở 1440×900, CPU 4× (một lượt, dao động giữa các lượt khá lớn):
+### Bao nhiêu cây đung đưa
 
-| Thử nghiệm | FPS |
-|---|---|
-| Nguyên trạng | 12,8 |
-| Tắt đung đưa và nhấp nháy đèn | 37,7 |
-| Bỏ hết cây và nhà nhỏ | 52,4 |
-| Tắt blur | 17,7 |
-| Tắt blur và đung đưa | 53,1 |
-| Nguyên trạng, CPU 1× | 56,2 |
+CPU 4×, 2 lượt, đo cùng một phiên:
 
-Trang desktop có khoảng 160 cây đung đưa liên tục. Lượt đo khác: nguyên trạng 16,3; chỉ cho cây trong khung nhìn đung đưa 25,9; tắt đung đưa 49,6. Cách xử lý (giảm mật độ, chỉ đung đưa một phần cây, hoặc bỏ A2 trên desktop) chờ chủ dự án chọn. Đợt 4 thay cây placeholder bằng ảnh nên cần đo lại.
+| Cây đung đưa | 1440×900 | 390×844 |
+|---|---|---|
+| Tất cả | 22–25 | 63–66 |
+| 1 trong 3 | 37 | 70 |
+| 1 trong 5 | 42–43 | 75 |
+| 1 trong 8 (đang dùng) | 46 | 77 |
+| 1 trong 12 | 47–49 | 79–80 |
+| Không cây nào | 45 | 77–80 |
 
-### Lighthouse 13.8.0 (mobile, 3 lượt)
+Đợt 4 thay cây placeholder bằng ảnh nên cần đo lại.
+
+### Lighthouse 13.8.0 (mobile, 3 lượt, đo trước D28)
 
 | Chỉ số | Đợt 2 (trung vị) | Trước đợt 2 (`main`, 1 lượt) | Đạt ngân sách |
 |---|---|---|---|

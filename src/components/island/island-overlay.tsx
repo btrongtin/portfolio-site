@@ -176,7 +176,12 @@ function SceneLayers({ scene }: { scene: Scene }) {
           className="decor"
           style={{ left: item.x, top: item.y }}
         >
-          <DecorShape kind={item.kind} size={item.size} delay={item.delay} />
+          <DecorShape
+            kind={item.kind}
+            size={item.size}
+            sway={item.sway}
+            delay={item.delay}
+          />
         </span>
       ))}
     </>

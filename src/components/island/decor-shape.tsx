@@ -4,10 +4,12 @@ import type { DecorKind } from "@/lib/route/placement"
 export function DecorShape({
   kind,
   size,
+  sway,
   delay,
 }: {
   kind: DecorKind
   size: number
+  sway: boolean
   delay: number
 }) {
   return (
@@ -16,8 +18,8 @@ export function DecorShape({
       width={size}
       height={size}
       focusable="false"
-      className={`decor-shape block ${kind === "tree" ? "decor-sway" : ""}`}
-      style={kind === "tree" ? { animationDelay: `${delay}s` } : undefined}
+      className={`decor-shape block ${sway ? "decor-sway" : ""}`}
+      style={sway ? { animationDelay: `${delay}s` } : undefined}
     >
       {kind === "tree" ? (
         <>

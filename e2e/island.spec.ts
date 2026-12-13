@@ -267,6 +267,21 @@ test.describe("road", () => {
     expect(await roadViolations(page)).toEqual([])
   })
 
+  // Every swaying tree costs a repaint each frame, so only a few do.
+  test("only one tree in eight sways", async ({ page }) => {
+    await openRoad(page)
+    const trees = await page.locator('[data-decor="tree"]').count()
+    const swaying = await page
+      .locator('[data-decor="tree"] .decor-shape')
+      .evaluateAll(
+        (shapes) =>
+          shapes.filter(
+            (shape) => getComputedStyle(shape).animationName === "sway"
+          ).length
+      )
+    expect(swaying).toBe(Math.ceil(trees / 8))
+  })
+
   for (const size of [DESKTOP, MOBILE]) {
     test(`lamps and decor avoid content (${size.width})`, async ({ page }) => {
       await page.setViewportSize(size)
