@@ -13,15 +13,15 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 | [docs/portfolio-brief.md](docs/portfolio-brief.md) | Tầm nhìn sản phẩm, cấu trúc trang, spec animation A1–A13, danh sách asset |
 | [docs/decisions.md](docs/decisions.md) | Các quyết định đã chốt. **Được ưu tiên hơn brief khi có mâu thuẫn** |
 | [docs/design.md](docs/design.md) | Trước khi sửa bất cứ thứ gì thuộc UI: token, typography, kính mờ, motion |
-| `docs/superpowers/specs/*.md` *(chưa có)* | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
-| `docs/superpowers/plans/*.md` *(chưa có)* | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
-| `docs/content-guide.md` *(chưa tạo, P0)* | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
+| `docs/superpowers/specs/*.md` | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
+| `docs/superpowers/plans/*.md` | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
+| [docs/content-guide.md](docs/content-guide.md) | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
 | `docs/assets.md` *(chưa tạo, P2)* | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép |
 | `docs/performance-a11y.md` *(chưa tạo, P1)* | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
 
 ## Trạng thái hiện tại
 
-- Chưa có code. Giai đoạn kế tiếp là **P0 (nội dung)** và **P1 (greybox)**, xem mục 8 trong brief.
+- Đợt 1 (nền móng) xong. Kế tiếp: đợt 2, xe chạy theo scroll (greybox).
 - Trong P1 phải kiểm chứng cơ chế xe chạy theo scroll trên nền placeholder, ở cả bố cục ngang và dọc, **trước khi** đầu tư làm art.
 
 ## Stack
@@ -39,14 +39,20 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 
 ## Lệnh
 
-*Cập nhật sau khi scaffold project.*
+Node 24, npm.
 
 ```
-# dev:   (chưa có)
-# build: (chưa có)
-# test:  (chưa có)
-# lint:  (chưa có)
+npm run dev        # server dev, http://localhost:3000
+npm run build      # build production
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # unit test (Vitest)
+npm run test:e2e   # e2e (Playwright), tự build và chạy bản production ở cổng 3000
+npm run format     # Prettier
 ```
+
+- Đặt `ENABLE_STYLEGUIDE=1` lúc build để bật trang nội bộ `/[locale]/styleguide`.
+- `test:e2e` dùng lại server đang chạy sẵn ở cổng 3000: tắt `npm run dev` trước khi chạy.
 
 ## Luật bắt buộc
 

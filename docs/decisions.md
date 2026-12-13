@@ -106,3 +106,14 @@
 
 - Hero và mọi chỗ hiển thị tên chỉ dùng **"Tín"** (có dấu), ở cả VI và EN. Không hiển thị họ tên đầy đủ.
 - Copy nháp VI/EN cho Hero, Lời tựa, Liên hệ do Claude viết trong spec đợt 1, chủ dự án sửa.
+
+## D18 · 2026-12-13 · Nhớ ngôn ngữ người xem đã chọn
+
+- Giữ cơ chế cookie mặc định của next-intl (`NEXT_LOCALE`): khi người xem đã đổi ngôn ngữ, lần sau vào `/` cookie được ưu tiên hơn `Accept-Language` (spec đợt 1, mục 6).
+- Mặc định của next-intl 4 là **session cookie**: lựa chọn được nhớ tới khi đóng trình duyệt. Muốn nhớ lâu hơn thì đặt `localeCookie.maxAge` trong `src/i18n/routing.ts`.
+- **Lý do:** người đã chủ động đổi ngôn ngữ thì không nên bị đổi ngược lại.
+
+## D19 · 2026-12-13 · LinkedIn và GitHub ở Hero là link chữ
+
+- Spec đợt 1 ghi "icon link". `lucide-react` không còn icon thương hiệu, nên dùng link chữ "LinkedIn", "GitHub".
+- **Lý do:** không thêm thư viện icon và không tự vẽ lại logo thương hiệu. Muốn có icon thì thêm SVG riêng sau.
