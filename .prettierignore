@@ -1,0 +1,13 @@
+dist/
+node_modules/
+.next/
+.turbo/
+coverage/
+pnpm-lock.yaml
+.pnpm-store/
+docs/
+CLAUDE.md
+local/
+.superpowers/
+playwright-report/
+test-results/
