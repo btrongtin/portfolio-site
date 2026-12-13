@@ -117,3 +117,68 @@
 
 - Spec đợt 1 ghi "icon link". `lucide-react` không còn icon thương hiệu, nên dùng link chữ "LinkedIn", "GitHub".
 - **Lý do:** không thêm thư viện icon và không tự vẽ lại logo thương hiệu. Muốn có icon thì thêm SVG riêng sau.
+
+## D20 · 2026-12-13 · Đổi concept: cả trang là một hòn đảo dọc, đường uốn lượn
+
+- **Bỏ** concept khung kính cố định và đường viền chạy quanh trang (mục 2, 2.1, 2.2 cũ của brief).
+- Concept mới: cả trang từ trên xuống dưới là một hòn đảo, biển bao quanh. Đảo chia thành các khu (bãi biển, công viên, phố chợ, khu vui chơi, thành phố, công trường, nhà). Một con đường uốn lượn chạy từ trên xuống dưới, xe chạy trên con đường đó theo tiến độ cuộn.
+- Nền đảo cuộn cùng nội dung, không còn cố định theo màn hình.
+- Nội dung là các card kính mờ **xếp so le trái/phải**. Đường chạy ở khoảng trống bên cạnh card và băng ngang qua khe giữa hai card. **Đường không bao giờ đè lên chữ.**
+- Desktop: đường chạy sát card (khoảng 48px tính từ mép card tới tim đường). Phía ngoài đường là vùng rộng để đặt cảnh.
+- Mobile: card gần full chiều ngang, đường chạy trong dải hẹp ~50px bên cạnh card. Cảnh đảo trên mobile chủ yếu hiện ở khe giữa các card và mờ phía sau kính.
+- **Điểm bắt đầu:** xe đậu trong Hero. Hero rộng hết chiều ngang, chữ bên trái, tranh bãi biển bên phải mờ dần vào nền. Xe đậu trong tranh, khoảng 58% chiều ngang, gần mép dưới Hero.
+- **Điểm kết thúc:** ngôi nhà lớn sáng đèn ở góc dưới bên trái của đảo, cạnh card Liên hệ (card ở bên phải). Xe dừng trước cửa nhà.
+- **Hành trình (Map):** giữ ý tưởng của brief: bản đồ kiểu game, hiện các vùng đất đã đi qua, mũi tên nét đứt theo thứ tự dưới trái (Geocomply) → dưới phải (Saola Labs) → trên phải (Vietnam Silicon) → trên trái ("?").
+- Mockup đã duyệt: `.superpowers/brainstorm/*/content/island-concept-v2.html` (không commit, chỉ để tham khảo cục bộ).
+- **Ảnh hưởng tới quyết định cũ:**
+  - D1 vẫn đúng và mở rộng: đường do code vẽ, tính từ vị trí thật của card, nên tranh **không bao giờ vẽ sẵn đường**.
+  - D2 giữ công thức `p`. Cách dùng `p` đổi: `p` ánh xạ sang độ cao trên đường, xem spec đợt 2.
+  - D3 (viền 56px/24–28px) hết hiệu lực. Độ rộng đường mới nằm trong spec đợt 2.
+- **Lý do:** đường chạy viền khó responsive và kém thú vị. Đảo dọc cho phép đặt nhiều cảnh hơn và mỗi khu gắn với một chặng nội dung.
+
+## D21 · 2026-12-13 · Giữ code đợt 1, chỉ thay phần khung
+
+- Không revert. Giữ: Next.js, i18n, theme không nháy, mô hình nội dung, header, nút đổi ngôn ngữ/theme, nội dung các section, styleguide, hạ tầng test.
+- Bỏ hoặc viết lại: khung 4 lớp L0–L3, token khung/viền, bản đồ dạng lưới, các test e2e về khung.
+- **Lý do:** nền móng đợt 1 không phụ thuộc concept đường viền. Revert chỉ làm mất phần đang chạy tốt.
+
+## D22 · 2026-12-13 · Cách làm art: kết hợp tranh lớn, cụm cảnh mờ mép, texture và đường bằng code
+
+- **Tranh vẽ riêng** cho các phần cần đẹp: cảnh Hero, ngôi nhà cuối trang, tranh bản đồ Hành trình, mây.
+- **Cụm cảnh** cho từng khu (ví dụ dãy cửa hàng có cây), đặt ở vùng trống phía ngoài đường. **Mép cụm cảnh mờ dần** vào nền như ảnh Hero, không cắt sát viền, để tránh cảm giác "sticker dán lên nền".
+- **Texture nền lặp lại** cho từng khu (cỏ, cát, gạch lát, đường phố, đất).
+- **Cây tách lẻ** để đung đưa và rung khi xe qua.
+- Đường, đèn đường do code vẽ (D1).
+- Quy trình: vẽ một tranh "chuẩn phong cách" trước, mọi ảnh sau dùng nó làm tham chiếu (cùng hướng sáng, nét viền, bảng màu). Prompt luôn ghi "không chữ, không biển hiệu có ký tự".
+- Có đợt **thử art** (một khu hoàn chỉnh + Hero + xe) trước khi làm hàng loạt. Nếu ghép thử thấy lộ kiểu sticker thì dừng lại chỉnh quy trình.
+- **Lý do:** một tranh dọc vẽ sẵn cả đảo thì đẹp nhưng không responsive và quá nặng. Làm hoàn toàn bằng code thì không đạt chất anime.
+
+## D23 · 2026-12-13 · Xe nhìn ngang
+
+- Sprite chibi + Z2 **nhìn ngang** (như brief cũ). Lật trái/phải theo hướng chạy, nghiêng tối đa ±30° theo độ dốc của đường.
+- **Lý do:** nhìn ngang thấy rõ chibi hơn. Đã so sánh với kiểu nhìn từ trên trong mockup.
+
+## D24 · 2026-12-13 · Ban đêm: tranh lớn có bản đêm, phần còn lại dùng lớp phủ
+
+- Tranh lớn (Hero, nhà, bản đồ, cụm cảnh) có bản đêm vẽ riêng.
+- Cây và texture nền không vẽ bản đêm. Ban đêm phủ một lớp màu tối lên đảo. Ánh đèn (cửa sổ, đèn đường) nằm ở lớp riêng phía trên lớp phủ nên vẫn sáng.
+- Crossfade ngày/đêm (A9) chỉ animate `opacity`.
+- **Lý do:** giảm gần một nửa số ảnh phải làm và dung lượng tải.
+
+## D25 · 2026-12-13 · Kính mờ được dùng trên card; texture nền dùng CSS
+
+- Luật cũ "chỉ có 2 lớp `backdrop-filter` (L1 và header)" hết hiệu lực vì L1 bị bỏ. Từ đợt 2: header và **các card nội dung** được dùng `backdrop-filter`, có fallback nền đục hơn. Phải đo hiệu năng cuộn ở đợt 2; nếu vượt ngân sách thì card bỏ blur, giữ nền bán trong suốt.
+- Texture nền lặp lại của các khu dùng CSS `background-image`, là ngoại lệ của luật "ảnh đi qua `next/image`". Mọi ảnh khác vẫn đi qua `next/image`.
+- **Lý do:** concept mới đặt từng card lên nền đảo, không còn một tấm kính chung. Texture lặp không làm được bằng `next/image`.
+
+## D26 · 2026-12-13 · Lộ trình mới
+
+| Đợt | Việc |
+|---|---|
+| 1 | Nền móng (xong) |
+| 2 | Greybox đảo dọc: bỏ khung cũ, các khu, đường + xe chạy theo cuộn, Hero, nhà, bản đồ kiểu game bằng placeholder; đo hiệu năng |
+| 3 | Thử art: tranh chuẩn phong cách, Hero, một khu hoàn chỉnh, sprite xe, ghép thử |
+| 4 | Làm toàn bộ art và ghép, ban đêm, hiệu ứng cây/mây/biển/đèn (A1–A5); chốt bảng màu (thay cho "P3" trong D10) |
+| 5 | Hoàn thiện và ra mắt (như P4, P5 cũ), gồm cơ chế chặn mock data (D9) |
+
+- Thay cho bảng P0–P5 trong mục 8 của brief.

@@ -8,7 +8,7 @@
 - Một hòn đảo anime nhìn từ trên cao: trời xanh, mây trắng, biển trong. Tươi sáng, gọn.
 - Đêm ấm: trời xanh tím, đèn vàng nhỏ, điểm nhấn màu hổ phách.
 - **Nội dung trước hiệu ứng.** Nhà tuyển dụng đọc được thông tin chính trong khoảng 30 giây.
-- Khung nội dung là kính mờ: đọc được chữ mà vẫn thấy cảnh.
+- Nội dung nằm trên các card kính mờ đặt trên nền đảo: đọc được chữ mà vẫn thấy cảnh.
 
 ## 2. Màu theo vai trò **(tạm, chốt ở P3)**
 
@@ -52,6 +52,8 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 
 ## 4. Kính mờ
 
+> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
+
 | Token | Ngày | Đêm |
 |---|---|---|
 | `--glass-bg` | `oklch(0.985 0.01 220 / 0.8)` | `oklch(0.22 0.04 275 / 0.8)` |
@@ -65,6 +67,8 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 - Trình duyệt không hỗ trợ `backdrop-filter` dùng các token `-fallback` (`@supports`).
 
 ## 5. Khoảng cách, bo góc, bóng
+
+> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
 
 | Token | Giá trị | Class |
 |---|---|---|
@@ -95,6 +99,8 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 
 ## 7. Bố cục 4 lớp
 
+> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
+
 | Lớp | Định vị | z | Nội dung |
 |---|---|---|---|
 | L0 `[data-layer="L0"]` | `fixed`, `inset: 0` | 0 | `<SceneBackground />` |
@@ -116,6 +122,8 @@ Header nằm trong khung, `sticky` ở `top: var(--road-width)`. `html` có `scr
 
 ## 8. Component patterns
 
+> **Sẽ thay ở đợt 2** (concept đảo dọc, D20/D25). Mục này mô tả code đợt 1; đợt 2 viết lại theo [spec đợt 2](superpowers/specs/2026-12-13-vertical-island-greybox-design.md).
+
 - **Slot Map:** cả khối là một `<a>`; tên, vai trò, thời gian. Hover chỉ đổi nhẹ nền/viền. Focus dùng `--ring`.
 - **Card project:** shadcn `Card`; `h3`, mô tả, "Phần mình làm", "Kết quả" (nhấn mạnh hơn), chip stack. Project private có khối `aspect-video` nền token với nhãn *Ảnh minh họa*.
 - **Chip stack:** shadcn `Badge`, cho phép xuống dòng.
@@ -127,5 +135,5 @@ Header nằm trong khung, `sticky` ở `top: var(--road-width)`. `html` có `scr
 - Không màu hex, không giá trị tùy ý (`p-[13px]`) trong component.
 - Không chữ nằm trong ảnh.
 - Không thêm thư viện UI ngoài shadcn/Base UI, không Radix.
-- Không thêm lớp `backdrop-filter` thứ ba.
+- `backdrop-filter` chỉ dùng cho header và card nội dung (D25), luôn có fallback.
 - Không animate thuộc tính ngoài `transform`/`opacity`.

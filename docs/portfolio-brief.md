@@ -14,51 +14,61 @@
 
 ## 2. Concept tổng thể
 
-- **Cả trang web là một hòn đảo** (phố, nhà, cửa hàng, công viên, bờ biển), vẽ theo **phong cách anime, nhìn từ trên cao**, tươi sáng: trời xanh, mây trắng, biển trong.
+> **Đổi concept ngày 2026-12-13 (D20).** Bản cũ (khung kính cố định, đường viền chạy quanh trang, xe chạy 1,5 vòng) đã bỏ.
+
+- **Cả trang web là một hòn đảo dọc**, vẽ theo **phong cách anime, nhìn từ trên cao**, tươi sáng: trời xanh, mây trắng, biển trong. Biển bao quanh đảo (thấy ở trên, dưới, và hai bên trên desktop).
+- Đảo chia thành các khu, mỗi khu gắn với một phần nội dung. Nền đảo **cuộn cùng nội dung**.
+- Một **con đường uốn lượn** chạy từ bãi biển ở Hero xuống tới ngôi nhà ở cuối trang. Nhân vật chibi Tín lái chiếc **Kawasaki Z2 (Z750RS) đời 1973 màu đỏ** chạy trên con đường này theo tiến độ cuộn.
 - Ảnh tham chiếu chỉ dùng cho vibe, màu sắc và phong cảnh; hòn đảo sẽ tự thiết kế.
-- **Nền cố định theo màn hình** (fixed), chỉ có vùng nội dung ở giữa cuộn.
-- Quanh vùng nội dung là **đường vòng ven biển** (khung viền). Nhân vật chibi Tin lái chiếc **Kawasaki Z2 (Z750RS) đời 1973 màu đỏ** chạy trên con đường này theo tiến độ cuộn.
-- **Light mode = ban ngày, dark mode = ban đêm**: phố lên đèn, công viên có đèn vàng nhỏ lung linh.
+- **Light mode = ban ngày, dark mode = ban đêm**: phố lên đèn, nhà sáng đèn, đèn đường vàng.
 
-### 2.1 Bố cục khung
+### 2.1 Bố cục
 
 ```
-┌──────────────── đường (viền) ────────────────┐
-│        [Bãi biển: xe đậu lúc đầu]            │
-│   ┌──────────────────────────────────────┐   │
-│   │                                      │   │
-│   │   Nội dung trang (cuộn)              │   │
-│   │   Hero → Map → Công ty ×3 → Lời tựa  │   │
-│   │   → Liên hệ                          │   │
-│   │                                      │   │
-│   └──────────────────────────────────────┘   │
-│                       [Nhà: finish]          │
-└──────────────────────────────────────────────┘
+            biển
+ ╭──────────────────────────────────╮
+ │ Tín (Hero, chữ)     [tranh bãi   │  ← xe đậu trong tranh Hero
+ │                      biển]  🏍   │
+ │ ┌─────────────┐          ╲       │
+ │ │ Hành trình  │  đường ── │  cảnh│  khu công viên
+ │ └─────────────┘          ╱       │
+ │ cảnh   ╱      ┌──────────────┐   │
+ │       │       │ Geocomply    │   │  khu phố chợ
+ │        ╲      └──────────────┘   │
+ │              ... so le ...       │
+ │  [nhà sáng │  ┌──────────────┐   │
+ │   đèn] 🏍 ─╯  │ Liên hệ      │   │  khu nhà
+ │              └──────────────┘    │
+ ╰──────────────────────────────────╯
+            biển
 ```
 
-- Desktop: viền đường rộng khoảng 48–64px **[CHƯA CHỐT]**.
-- Mobile: vẫn chạy đủ 4 cạnh, viền mỏng khoảng 24–28px, xe thu nhỏ.
-- Chi tiết của tranh (phố, nhà, công viên, bãi biển) dồn ra **viền**. Vùng giữa là vùng "yên tĩnh" (đồi cỏ, vịnh, mây) vì bị nội dung che.
-- Khung nội dung dạng **kính mờ bán trong suốt** để vừa đọc được chữ vừa thấy cảnh.
+| Khu | Nội dung | Card |
+|---|---|---|
+| Bãi biển | Hero (rộng hết chiều ngang, chữ trái, tranh phải) | - |
+| Công viên | Hành trình (bản đồ kiểu game) | trái |
+| Phố chợ | Geocomply | phải |
+| Khu vui chơi | Saola Labs | trái |
+| Thành phố | Vietnam Silicon | phải |
+| Công trường | Lời tựa | trái |
+| Nhà | Liên hệ + ngôi nhà sáng đèn ở góc dưới trái | phải |
+
+- Nội dung là các **card kính mờ xếp so le**. Đường chạy ở khoảng trống bên cạnh card, băng ngang qua khe giữa hai card, **không bao giờ đè lên chữ**.
+- Desktop: đường chạy sát card; phía ngoài đường là vùng rộng để đặt cụm cảnh.
+- Mobile: card gần full chiều ngang, đường chạy trong dải hẹp bên cạnh card. Cảnh chủ yếu hiện ở khe giữa các card.
 
 ### 2.2 Lộ trình xe
 
-- Xe chạy **1,5 vòng** theo **chiều kim đồng hồ**.
-- Tiến độ: `p = scrollY / (scrollHeight − innerHeight)`, đã chuẩn hóa nên độ dài trang thay đổi theo ngôn ngữ vẫn đúng.
-
-| Tiến độ cuộn | Trạng thái xe |
-|---|---|
-| 0% | Đậu ở bãi biển (cạnh trên, ~40% từ trái) |
-| ~34% | Chạy ngang qua nhà (cạnh dưới) |
-| ~66% | Quay lại ngang qua bãi biển |
-| 100% | Về đậu ở nhà (cạnh dưới, ~60% từ trái) |
+- Tiến độ: `p = scrollY / (scrollHeight − innerHeight)` (D2). `p` được ánh xạ sang **độ cao trên đường**, nên xe luôn nằm trong màn hình và trôi dần từ trên xuống dưới khung nhìn khi cuộn.
+- `p = 0`: xe đậu trong tranh Hero, khoảng 58% chiều ngang, gần mép dưới Hero.
+- `p = 1`: xe đậu trước cửa ngôi nhà ở góc dưới trái.
 
 Quy tắc hành vi:
 - Cuộn xuống: xe chạy tới. Cuộn lên: xe **quay đầu** chạy ngược.
 - Ngừng cuộn: xe dừng, khói tắt.
 - Khói ống pô phụ thuộc **tốc độ cuộn**.
-- Bấm slot trên Map: trang tự cuộn, xe "phóng nhanh" tới nơi.
-- Khi chạy trên cạnh dọc: **giữ góc nhìn ngang**, chỉ nghiêng đầu xe lên/xuống vài độ (cách 1). Không làm thêm góc nhìn trước/sau.
+- Bấm một vùng trên bản đồ Hành trình: trang tự cuộn, xe "phóng nhanh" tới nơi.
+- Xe **nhìn ngang** (D23): lật trái/phải theo hướng chạy, nghiêng tối đa ±30° theo độ dốc của đường.
 - Cây gần đường rung mạnh hơn khi xe chạy ngang.
 
 ### 2.3 Ngày / đêm
@@ -74,13 +84,14 @@ Quy tắc hành vi:
 |---|---|---|
 | 0 | Header (cố định) | Tên/logo, điều hướng, đổi ngôn ngữ VI/EN, nút ngày/đêm |
 | 1 | Hero | Vài dòng ngắn về Tin: tên, Frontend Engineer, 4+ năm, React/Next.js/TS. CTA: **"Xem CV"** mở link Google Drive (public) ở tab mới, kèm Liên hệ, LinkedIn, GitHub |
-| 2 | Map (4 slot) | Bản đồ nhiệm vụ. Thứ tự: dưới trái (1) → dưới phải (2) → trên phải (3) → trên trái (?) |
+| 2 | Hành trình (Map) | Bản đồ kiểu game, 4 vùng đất, mũi tên nét đứt theo thứ tự: dưới trái (1) → dưới phải (2) → trên phải (3) → trên trái (?) |
 | 3–5 | Công ty ×3 | Mỗi công ty một section, theo thứ tự CV từ cũ đến mới |
 | 6 | Lời tựa | "Continuous learner trong thời đại AI…", hiệu ứng gõ chữ + con trỏ nhấp nháy. Text thường (không dùng khung thoại), typography hợp theme |
 | 7 | Liên hệ / footer | Chỉ hiển thị thông tin: email, GitHub, LinkedIn (không có form). Đích đến của slot "?" và CTA. Xe về nhà ở đây |
 
 ### 3.1 Map
 
+- Là một **bản đồ kiểu game**: tranh hòn đảo nhỏ có 4 vùng đất (mỗi vùng mang hình ảnh của khu tương ứng trên đảo lớn), mũi tên nét đứt nối các vùng theo thứ tự thời gian. Vùng "?" phủ sương mờ. Tên và thời gian là chữ DOM, không nằm trong tranh.
 - Mỗi slot có logo công ty, sau lưng là balo mở miệng, hé lộ mờ mờ các card project.
 - Card mờ là **chính các card project thật được làm mờ bằng CSS**, không cần làm asset riêng.
 - Desktop: hover để balo hé mở. Mobile: tap lần đầu để hé mở, nút trong đó để đi tới section.
@@ -114,12 +125,14 @@ Quy tắc hành vi:
 - **Stack:** Next.js (App Router, static), TypeScript, Tailwind, `next-intl`.
 - **Không dùng Three.js.** Phong cách anime là ảnh 2D; render bằng các lớp ảnh + CSS là đủ.
 
-| Lớp | Nội dung | Kỹ thuật |
+| Lớp (từ dưới lên) | Nội dung | Kỹ thuật |
 |---|---|---|
-| 0. Nền | Tranh đảo tĩnh, bản ngày và đêm cùng bố cục | AVIF/WebP, `<picture>` theo hướng màn hình. Bản đúng giờ tải trước, bản còn lại lazy |
-| 1. Phần động | Mây, tán cây, mặt biển lấp lánh, đèn đêm | PNG tách lớp, chỉ animate `transform`/`opacity` |
-| 2. Đường + xe | Xe, khói, tương tác với cây | JS + SVG path (`getPointAtLength`); path tính riêng cho từng bố cục, tính lại khi resize |
-| 3. Nội dung | Các section | DOM chuẩn, chữ thật, SEO + a11y |
+| Biển | Nền trang quanh đảo | Màu/texture CSS |
+| Đảo | Texture nền từng khu, cụm cảnh mờ mép, tranh Hero, nhà, cây | Texture lặp bằng CSS `background-image` (D25); tranh qua `next/image`, tải lazy theo khu |
+| Đường + đèn đường | Đường uốn lượn, đèn | SVG do code tính từ vị trí thật của card, tính lại khi kích thước đổi |
+| Lớp phủ đêm + ánh đèn | Phủ tối lên đảo ban đêm; cửa sổ, đèn vẫn sáng | `opacity` (D24) |
+| Xe + khói | Xe, khói, tương tác với cây | JS, chỉ `transform`/`opacity` |
+| Nội dung | Card kính mờ, header | DOM chuẩn, chữ thật, SEO + a11y |
 
 - Hiệu ứng phụ (section hiện dần khi cuộn) dùng CSS scroll-driven animations, giờ đã Baseline trên mọi trình duyệt lớn.
 - Nếu sau này muốn biển gợn sóng thật: viết shader WebGL nhỏ cho riêng vùng biển, không cần cả Three.js.
@@ -127,19 +140,25 @@ Quy tắc hành vi:
   - Tôn trọng `prefers-reduced-motion`: xe nhảy thẳng tới vị trí, không có loop.
   - Dừng animation khi tab bị ẩn.
   - Có ảnh OG riêng cho preview khi dán link lên LinkedIn.
-- **Ngân sách hiệu năng [CHƯA CHỐT: con số]:** LCP < 2,5s trên 4G; ảnh nền ban đầu ≤ ~400KB mỗi bố cục.
+- **Ngân sách hiệu năng (D5):** LCP < 2,5s trên 4G; ảnh ban đầu ≤ ~400KB mỗi bố cục (chỉ Hero + texture khu đầu); ảnh các khu sau tải lazy.
 
 ## 5. Danh sách asset
 
-### 5.1 Nền đảo (khối lượng chính)
+### 5.1 Đảo (khối lượng chính, D22)
 
 | Asset | Biến thể | Ghi chú |
 |---|---|---|
-| Tranh đảo nhìn từ trên cao | 2 bố cục (ngang ~16:9 khoảng 2560×1440, dọc ~9:19,5 khoảng 1170×2532) × ngày/đêm = **4 ảnh** | Đường vòng ven biển nằm sát mép; bãi biển ở cạnh trên, nhà ở cạnh dưới |
-| Lớp mây | 3–5 PNG | Tách riêng để trôi |
-| Tán cây đung đưa | 4–8 PNG | Tách tán khỏi thân, xác định điểm xoay ở gốc |
-| Mặt biển lấp lánh | 1 lớp mask/highlight | |
-| Lớp đèn đêm | 1 PNG/bố cục | Cửa sổ, đèn đường, đèn công viên |
+| Tranh "chuẩn phong cách" | 1 | Chỉ dùng làm tham chiếu khi tạo các ảnh khác, không đưa lên trang |
+| Tranh Hero bãi biển | ngày + đêm | Mép trái mờ dần vào nền; chừa chỗ cho xe đậu ở ~58% chiều ngang, gần mép dưới |
+| Ngôi nhà sáng đèn | ngày + đêm | Góc dưới trái; mép mờ dần; cửa chính nhìn về phía đường |
+| Tranh bản đồ Hành trình | ngày + đêm | 4 vùng đất + vùng "?" phủ sương; không có chữ |
+| Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | Công viên, phố chợ, khu vui chơi, thành phố, công trường, vườn nhà. Mép mờ dần |
+| Texture nền lặp | 5 | Cỏ, cát, gạch lát, đường phố, đất. Ban đêm dùng lớp phủ (D24) |
+| Cây tách lẻ | 3–4 loại | Có điểm xoay ở gốc, để đung đưa và rung |
+| Mây | 3–5 | Trôi trên biển |
+| Lớp ánh đèn đêm | theo tranh lớn | Cửa sổ, đèn; nằm trên lớp phủ đêm |
+
+> **Không vẽ đường trong bất kỳ tranh nào** (D1, D20): đường do code vẽ.
 
 ### 5.2 Nhân vật
 
@@ -164,14 +183,14 @@ Quy tắc hành vi:
 | A3 | Cây (xe qua) | Xe vào bán kính R | Rung ±4°, ~0,6s rồi tắt dần | Bỏ |
 | A4 | Biển | Loop | Highlight dịch chuyển/nhấp nháy 4–6s | Đứng yên |
 | A5 | Đèn đêm | Loop, chỉ ban đêm | Opacity 0,7–1 ngẫu nhiên, 2–4s | Sáng cố định |
-| A6 | Xe: vị trí | Scroll | Di chuyển theo path 1,5 vòng; lật hướng khi đi ngược; nghiêng vài độ trên cạnh dọc | Nhảy tới vị trí, không tween |
+| A6 | Xe: vị trí | Scroll | Di chuyển theo đường uốn lượn (tiến độ → độ cao trên đường); lật hướng khi đi ngược; nghiêng tối đa ±30° theo độ dốc | Nhảy tới vị trí, không tween |
 | A7 | Xe: bánh + nhún | Khi xe di chuyển | Bánh quay tỉ lệ với quãng đường; thân nhún nhẹ | Bỏ |
 | A8 | Khói pô | Vận tốc > 0 | Sinh puff, mật độ tỉ lệ vận tốc; puff phóng to + mờ dần ~0,8s | Bỏ |
-| A9 | Ngày ↔ đêm | Toggle / lúc tải trang | Crossfade nền ~800ms, đèn sáng dần | Đổi ngay |
+| A9 | Ngày ↔ đêm | Toggle / lúc tải trang | Crossfade ~800ms (tranh lớn đổi bản, lớp phủ đêm hiện dần), đèn sáng dần | Đổi ngay |
 | A10 | Lời tựa | Section vào khung nhìn | Gõ ~30–40 ký tự/s, con trỏ nhấp nháy 1s; toàn bộ text có sẵn trong DOM | Hiện full text |
 | A11 | Section | Scroll (CSS scroll-driven) | Fade + trượt nhẹ khi xuất hiện | Hiện ngay |
-| A12 | Slot Map | Hover / focus / tap | Balo hé mở, card mờ nhô lên; slot "?" hiện tooltip | Hiện tĩnh |
-| A13 | Bấm slot | Click | Smooth scroll tới section; xe chạy nhanh theo | Nhảy ngay |
+| A12 | Vùng trên bản đồ | Hover / focus / tap | Balo hé mở, card mờ nhô lên; vùng "?" hiện tooltip | Hiện tĩnh |
+| A13 | Bấm vùng trên bản đồ | Click | Smooth scroll tới section; xe chạy nhanh theo | Nhảy ngay |
 
 ## 7. Pipeline tạo asset bằng AI (ưu tiên miễn phí)
 
@@ -179,25 +198,27 @@ Máy hiện tại: GTX 1650 4GB, chỉ dùng cho việc nhẹ.
 
 | Bước | Công cụ | Chạy ở đâu |
 |---|---|---|
-| 1. Tranh nền ban ngày | Gemini (Nano Banana 2) / Qwen Chat, đưa ảnh vibe làm tham chiếu | App miễn phí |
-| 2. Tranh ban đêm (giữ bố cục) | Đưa ảnh ngày vào, yêu cầu chuyển sang đêm và lên đèn | App miễn phí |
-| 3. Tách lớp (mây, cây, biển) | Qwen-Image-Layered | HF Space (5 phút GPU/ngày) hoặc Kaggle |
+| 1. Tranh chuẩn phong cách, rồi từng tranh/cụm cảnh ban ngày | Gemini (Nano Banana 2) / Qwen Chat, đưa ảnh vibe **và tranh chuẩn phong cách** làm tham chiếu | App miễn phí |
+| 2. Bản đêm cho tranh lớn (giữ bố cục) | Đưa ảnh ngày vào, yêu cầu chuyển sang đêm và lên đèn | App miễn phí |
+| 3. Tách lớp (mây, cây, ánh đèn) | Qwen-Image-Layered | HF Space (5 phút GPU/ngày) hoặc Kaggle |
 | 4. Chibi + Z2 | Qwen-Image-Edit-2511 / Gemini, từ ảnh thật + ảnh xe | Kaggle (30 giờ GPU/tuần, T4 16GB) hoặc app |
 | 5. Xóa nền | rembg / BiRefNet (MIT) | Máy local (CPU) |
 | 6. Upscale | Real-ESRGAN (model anime) | Máy local |
 
+> Prompt luôn ghi "không chữ, không biển hiệu có ký tự, không vẽ đường". Cụm cảnh và tranh lớn làm mờ mép (mask) khi xuất ảnh.
 > Ghi chú: kiểm tra watermark hiển thị của các app; đọc điều khoản Kaggle về chạy web UI; tránh RMBG-2.0 (giấy phép phi thương mại).
 
 ## 8. Lộ trình
 
-| Giai đoạn | Việc | Kết quả |
+> **Đã thay bằng lộ trình mới trong D26** ([decisions.md](decisions.md)).
+
+| Đợt | Việc | Kết quả |
 |---|---|---|
-| **P0. Nội dung** | Viết copy hero, lời tựa, text liên hệ; mock data cho 3 công ty | Nội dung VI + EN |
-| **P1. Greybox** | Dựng layout + **cơ chế xe chạy theo scroll với nền placeholder**: path 1,5 vòng, quay đầu, khói, cả 2 bố cục ngang/dọc | Kiểm chứng "cảm giác" trước khi tốn công làm art |
-| **P2. Art** | Tạo tranh đảo (4 ảnh) + tách lớp + nhân vật theo pipeline mục 7 | Bộ asset hoàn chỉnh |
-| **P3. Ghép** | Thay placeholder, căn path theo tranh thật, ngày/đêm, hiệu ứng cây/mây/biển/đèn | Bản chạy đầy đủ |
-| **P4. Hoàn thiện** | Responsive, a11y, reduced motion, hiệu năng, OG image | Đạt ngân sách hiệu năng |
-| **P5. Ra mắt** | Deploy bản miễn phí (Vercel / Netlify / GitHub Pages), kiểm tra preview LinkedIn, analytics **[CHƯA CHỐT]** | Live |
+| **1. Nền móng** (xong) | Next.js, i18n, theme, nội dung, section | Nội dung đọc được VI + EN |
+| **2. Greybox đảo dọc** | Bỏ khung cũ; các khu; đường + xe chạy theo cuộn; Hero, nhà, bản đồ kiểu game bằng placeholder; cả desktop và mobile | Kiểm chứng "cảm giác" và hiệu năng trước khi làm art |
+| **3. Thử art** | Tranh chuẩn phong cách, Hero, một khu hoàn chỉnh, sprite xe; ghép thử | Chốt phong cách và quy trình |
+| **4. Art + ghép** | Các khu còn lại, ban đêm, hiệu ứng cây/mây/biển/đèn | Bản chạy đầy đủ |
+| **5. Hoàn thiện + ra mắt** | Responsive, a11y, hiệu năng, OG image, chặn mock data, deploy, analytics | Live |
 
 ### 8.1 Ghi chú hosting
 
