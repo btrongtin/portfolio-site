@@ -188,10 +188,10 @@ export function JourneyMap() {
       >
         {stops.map((stop) => (
           <li key={stop.id}>
-            {stop.badge} · {stop.name} · {stop.period}
+            {stop.badge}. {stop.name}, {stop.period}
           </li>
         ))}
-        <li>? · {t("next.title")}</li>
+        <li>?. {t("next.title")}</li>
       </ul>
       <p className="max-w-prose text-muted-foreground">{t("next.body")}</p>
     </div>

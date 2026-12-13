@@ -32,6 +32,12 @@ export const ROUTE_CONFIG: Record<Layout, RouteConfig> = {
   },
 }
 
+/*
+ * On short screens the start moves up so the parked bike shows: this far
+ * above the fold, but never closer than minY to the top of the hero.
+ */
+export const START = { foldMargin: 24, minY: 64 }
+
 export const SAMPLE_STEP = 3
 /** Extra px beyond half the road width that content must stay clear of. */
 export const ROAD_CLEARANCE = 4

@@ -25,11 +25,17 @@ test("a road heading left flips the facing", () => {
   expect(bikePose(line(-1, 0), 50, -1, -1).facing).toBe(1)
 })
 
-test("a near vertical stretch keeps the facing and caps the tilt", () => {
+test("a vertical stretch keeps the facing and rides level", () => {
   const road = line(0, 1)
-  expect(bikePose(road, 50, 1, 1)).toMatchObject({ facing: 1, tiltDeg: 30 })
-  expect(bikePose(road, 50, 1, -1)).toMatchObject({ facing: -1, tiltDeg: 30 })
-  expect(bikePose(road, 50, -1, 1)).toMatchObject({ facing: 1, tiltDeg: -30 })
+  for (const [motion, previous] of [
+    [1, 1],
+    [1, -1],
+    [-1, 1],
+  ] as const) {
+    const pose = bikePose(road, 50, motion, previous)
+    expect(pose.facing).toBe(previous)
+    expect(pose.tiltDeg).toBeCloseTo(0, 5)
+  }
 })
 
 test("tilt stays within 30 degrees on any slope", () => {
@@ -44,8 +50,12 @@ test("tilt stays within 30 degrees on any slope", () => {
       expect(Math.abs(tiltDeg)).toBeLessThanOrEqual(30)
     }
   }
-  expect(bikePose(line(1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.31, 1)
-  expect(bikePose(line(-1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.31, 1)
+  // The lean fades with the horizontal share of the road.
+  expect(bikePose(line(1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.09, 1)
+  expect(bikePose(line(-1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.09, 1)
+  expect(bikePose(line(1, 1), 50, 1, 1).tiltDeg).toBeCloseTo(21.21, 1)
+  expect(bikePose(line(1, 1), 50, -1, 1).tiltDeg).toBeCloseTo(-21.21, 1)
+  expect(Math.abs(bikePose(line(0.1, 1), 50, 1, 1).tiltDeg)).toBeLessThan(5)
 })
 
 // Down, across to the left, then down again: both ends are vertical.

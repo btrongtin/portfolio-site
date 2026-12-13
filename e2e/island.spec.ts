@@ -379,6 +379,9 @@ test.describe("bike", () => {
     { width: 1280, height: 650 },
     MOBILE,
     { width: 360, height: 640 },
+    // Phones held sideways and short windows: the hero is taller than these.
+    { width: 844, height: 390 },
+    { width: 1024, height: 500 },
   ]) {
     test(`bike visible at load (${size.width}x${size.height})`, async ({
       page,
@@ -408,6 +411,29 @@ test.describe("bike", () => {
       await expectParkedAtDoor(page)
     })
   }
+
+  // The road leaves the start almost straight down; at the door it arrives on a
+  // real slant, where leaning is correct.
+  for (const size of [DESKTOP, MOBILE]) {
+    test(`bike is level at the start (${size.width})`, async ({ page }) => {
+      await page.setViewportSize(size)
+      await openBike(page)
+      const tilt = await bike(page).evaluate((element) => {
+        const sprite = element.firstElementChild as HTMLElement
+        return Number(/rotate\((.*?)deg/.exec(sprite.style.transform)![1])
+      })
+      expect(Math.abs(tilt)).toBeLessThanOrEqual(5)
+    })
+  }
+
+  test("the start follows a shorter window", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 500 })
+    await openBike(page)
+    await page.setViewportSize({ width: 1024, height: 400 })
+    await expect(async () => {
+      await expectBikeInViewport(page)
+    }).toPass({ timeout: 3000 })
+  })
 
   test("bike turns around", async ({ page }) => {
     await openBike(page)

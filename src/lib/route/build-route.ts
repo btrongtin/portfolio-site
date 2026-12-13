@@ -1,4 +1,4 @@
-import { DOOR, ROUTE_CONFIG } from "./config"
+import { DOOR, ROUTE_CONFIG, START } from "./config"
 import type { Layout, Point, Rect, Side } from "./types"
 
 export type RouteCard = { rect: Rect; side: Side }
@@ -13,6 +13,8 @@ export type RouteInput = {
   /** DOM order; the last one is the contact card, on the right. */
   cards: RouteCard[]
   house: Rect
+  /** Where the first screen ends; the bike starts above it. */
+  fold?: number
 }
 
 export function houseAnchors(house: Rect): { doorX: number; groundY: number } {
@@ -37,7 +39,7 @@ export function routeObstacles(input: RouteInput): Rect[] {
 
 /** Waypoints of the road (spec sections 6.2 and 6.3). */
 export function buildWaypoints(input: RouteInput): Point[] {
-  const { layout, width, heroArt, heroText, cards, house } = input
+  const { layout, width, heroArt, heroText, cards, house, fold } = input
   const config = ROUTE_CONFIG[layout]
   const { doorX, groundY } = houseAnchors(house)
 
@@ -55,7 +57,13 @@ export function buildWaypoints(input: RouteInput): Point[] {
   const points: Point[] = [
     {
       x: config.startXRatio * width,
-      y: heroArt.bottom + config.startDy,
+      y: Math.max(
+        heroArt.top + START.minY,
+        Math.min(
+          heroArt.bottom + config.startDy,
+          (fold ?? Infinity) - START.foldMargin
+        )
+      ),
     },
   ]
 

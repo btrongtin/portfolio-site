@@ -45,6 +45,9 @@ export function measureIsland(main: HTMLElement): IslandMeasure | null {
         side: card.dataset.side as Side,
       })),
       house: rectOf(house),
+      // clientHeight ignores a mobile browser's sliding address bar.
+      fold:
+        document.documentElement.clientHeight - (origin.top + window.scrollY),
     },
     zones: [...main.querySelectorAll<HTMLElement>("[data-zone]")].map(
       (zone) => ({ name: zone.dataset.zone as ZoneName, rect: rectOf(zone) })

@@ -56,7 +56,7 @@ test("vi copy", async ({ page }) => {
   await page.goto("/vi")
   await expect(page.locator("#hero")).toContainText("Xin chào, mình là")
   await expect(page.locator("#hero")).toContainText(
-    "Frontend Engineer · 4+ năm kinh nghiệm"
+    "Frontend Engineer, 4+ năm kinh nghiệm"
   )
   await expect(page.locator("#geocomply")).toContainText("05/2022 – 06/2024")
   await expect(page.locator("#geocomply")).toContainText("Full Stack Engineer")
@@ -66,6 +66,14 @@ test("vi copy", async ({ page }) => {
   await expect(page.locator("#vietnam-silicon")).toContainText(
     "05/2025 – Present"
   )
+})
+
+test("no middle dot separators", async ({ page }) => {
+  for (const locale of ["vi", "en"]) {
+    await page.goto(`/${locale}`)
+    expect(await page.title()).not.toContain("·")
+    expect(await page.locator("body").textContent()).not.toContain("·")
+  }
 })
 
 test("CV link", async ({ page }) => {

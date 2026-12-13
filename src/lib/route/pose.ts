@@ -6,7 +6,9 @@ export type Pose = { x: number; y: number; facing: Facing; tiltDeg: number }
 
 /**
  * Side view: the sprite mirrors to face the way it moves and leans with the
- * slope. `motion` is +1 towards the end of the road, -1 back to its start.
+ * slope. The lean fades as the road turns vertical: a side view cannot show
+ * riding straight down, and most of the road beside the cards does.
+ * `motion` is +1 towards the end of the road, -1 back to its start.
  */
 export function bikePose(
   samples: Sample[],
@@ -20,8 +22,9 @@ export function bikePose(
   const dy = tangent.y * motion
   const facing: Facing =
     Math.abs(dx) > BIKE.facingThreshold ? (dx > 0 ? 1 : -1) : prevFacing
-  const slope = (Math.atan2(dy, dx * facing) * 180) / Math.PI
-  const tiltDeg = Math.min(Math.max(slope, -BIKE.maxTiltDeg), BIKE.maxTiltDeg)
+  const slope = (Math.atan2(dy, Math.abs(dx)) * 180) / Math.PI
+  const lean = Math.min(Math.max(slope, -BIKE.maxTiltDeg), BIKE.maxTiltDeg)
+  const tiltDeg = lean * (Math.abs(dx) / (Math.hypot(dx, dy) || 1))
   return { x, y, facing, tiltDeg }
 }
 

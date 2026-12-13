@@ -53,10 +53,20 @@ export function IslandOverlay() {
     const observer = new ResizeObserver(schedule)
     observer.observe(main)
     document.fonts.ready.then(schedule)
+    // The start sits above the fold, which can move without the island
+    // changing size. clientHeight ignores a mobile address bar sliding.
+    let fold = document.documentElement.clientHeight
+    const onResize = () => {
+      if (document.documentElement.clientHeight === fold) return
+      fold = document.documentElement.clientHeight
+      schedule()
+    }
+    window.addEventListener("resize", onResize, { passive: true })
 
     return () => {
       disposed = true
       observer.disconnect()
+      window.removeEventListener("resize", onResize)
       cancelAnimationFrame(frame)
       current.destroy()
       ride.current = null
