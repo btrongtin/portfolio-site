@@ -6,6 +6,7 @@ import { ContactSection } from "@/components/sections/contact-section"
 import { ForewordSection } from "@/components/sections/foreword-section"
 import { HeroSection } from "@/components/sections/hero-section"
 import { JourneySection } from "@/components/sections/journey-section"
+import { SiteFooter } from "@/components/sections/site-footer"
 import { companies } from "@/content/companies"
 
 export default function Page({
@@ -20,7 +21,7 @@ export default function Page({
     <>
       <main
         id="main"
-        className="mx-auto flex w-full max-w-content flex-col gap-24 px-frame pt-frame"
+        className="mx-auto flex w-full max-w-content flex-col gap-24 px-6 pt-sea-top"
       >
         <HeroSection />
         <JourneySection />
@@ -28,8 +29,9 @@ export default function Page({
           <CompanySection key={company.id} company={company} />
         ))}
         <ForewordSection />
+        <ContactSection />
       </main>
-      <ContactSection />
+      <SiteFooter />
     </>
   )
 }

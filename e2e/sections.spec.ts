@@ -4,9 +4,8 @@ import { expect, test, type Page } from "@playwright/test"
 import en from "../messages/en.json" with { type: "json" }
 import vi from "../messages/vi.json" with { type: "json" }
 
-const HEADER = 64
-/** Road width at the default 1280px viewport. */
-const ROAD = 56
+/** The floating header: its inset from the top plus its height. */
+const HEADER_BOTTOM = 12 + 64
 const COMPANY_IDS = ["geocomply", "saola-labs", "vietnam-silicon"]
 
 /** Waits until smooth scrolling has stopped. */
@@ -20,11 +19,11 @@ async function settle(page: Page) {
   )
 }
 
-async function expectBelowHeader(page: Page, id: string, road = ROAD) {
+async function expectBelowHeader(page: Page, id: string) {
   const heading = page.locator(`#${id} h2`)
   await expect(heading).toBeInViewport()
   const box = (await heading.boundingBox())!
-  expect(box.y).toBeGreaterThanOrEqual(road + HEADER)
+  expect(box.y).toBeGreaterThanOrEqual(HEADER_BOTTOM)
 }
 
 test("section order", async ({ page }) => {
@@ -176,8 +175,9 @@ test.describe("narrow viewport", () => {
             .filter(
               (element) =>
                 !element.closest(".sr-only") &&
+                !element.closest('[aria-hidden="true"]') &&
                 element.getBoundingClientRect().right >
-                  document.documentElement.clientWidth - 26
+                  document.documentElement.clientWidth - 10
             )
             .map((element) => element.textContent?.slice(0, 40))
         )
