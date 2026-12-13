@@ -130,6 +130,7 @@
     --glass-blur: 14px;
     --header-bg: oklch(0.99 0.008 220 / 0.9);
     --header-bg-fallback: oklch(0.99 0.008 220 / 0.98);
+    --card-shadow: oklch(0.26 0.05 255 / 0.16);
 
     /* Placeholder island, until the art arrives: sea, zones, road, decor */
     --sea: oklch(0.78 0.11 222);
@@ -203,6 +204,7 @@
     --glass-border: oklch(0.95 0.03 85 / 0.16);
     --header-bg: oklch(0.24 0.045 275 / 0.9);
     --header-bg-fallback: oklch(0.24 0.045 275 / 0.98);
+    --card-shadow: oklch(0.1 0.02 275 / 0.4);
 
     --sea: oklch(0.31 0.065 245);
     --sea-foam: oklch(1 0 0 / 0.12);
@@ -298,4 +300,212 @@
 }
 .map-bottom-right {
   grid-area: bottom-right;
+}
+
+/*
+ * The island (phase 2 spec, sections 5 and 6.4). Zones are positioned but
+ * carry no z-index, so the overlay (z 1) draws over their backgrounds and art
+ * while cards and hero text (z 2) stay on top of it.
+ */
+.island {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: var(--sea-top) var(--island-inset) 0;
+  border-radius: var(--island-radius);
+  background: var(--zone-park);
+  box-shadow:
+    0 0 0 0.5rem var(--coast),
+    0 0 0 0.875rem var(--sea-foam);
+}
+
+[data-zone] {
+  position: relative;
+  padding-block: 3.75rem;
+}
+
+[data-zone="beach"] {
+  padding-block: 0;
+  background: linear-gradient(var(--zone-beach) 0 70%, var(--zone-park));
+}
+
+[data-zone="park"] {
+  background: var(--zone-park);
+}
+
+[data-zone="market"] {
+  background: linear-gradient(
+    var(--zone-park),
+    var(--zone-market) 22%,
+    var(--zone-market) 78%,
+    var(--zone-fun)
+  );
+}
+
+[data-zone="fun"] {
+  background: var(--zone-fun);
+}
+
+[data-zone="city"] {
+  background: linear-gradient(
+    var(--zone-fun),
+    var(--zone-city) 20%,
+    var(--zone-city) 80%,
+    var(--zone-park)
+  );
+}
+
+[data-zone="build"] {
+  background: linear-gradient(
+    var(--zone-park),
+    var(--zone-build) 22%,
+    var(--zone-build) 78%,
+    var(--zone-home)
+  );
+}
+
+[data-zone="home"] {
+  padding-bottom: 8rem;
+  background: var(--zone-home);
+}
+
+.island-column {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+}
+
+.island-card {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - var(--road-gutter));
+  padding: 1.25rem;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  box-shadow: 0 0.75rem 2rem var(--card-shadow);
+}
+
+.island-card[data-side="left"] {
+  margin-left: 0.5rem;
+}
+
+.island-card[data-side="right"] {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+/* Hero: art above the text on mobile, to its right on desktop. */
+.hero-art {
+  position: relative;
+  height: 13.75rem;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 30%);
+}
+
+/* The 5rem gap lets the road swing into the right lane before the text. */
+.hero-column {
+  padding: 5rem var(--road-gutter) 2rem 1.125rem;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+.home-slot {
+  margin-top: 3rem;
+}
+
+.home-house {
+  width: min(14.5rem, 100% - 5.5rem);
+  margin-left: 4rem;
+  pointer-events: none;
+}
+
+.dark .home-windows {
+  filter: drop-shadow(0 0 0.375rem var(--lamp-glow));
+}
+
+@media (min-width: 48rem) {
+  .island {
+    box-shadow:
+      0 0 0 0.75rem var(--coast),
+      0 0 0 1.5rem var(--sea-foam);
+  }
+
+  [data-zone] {
+    padding-block: 5rem;
+  }
+
+  [data-zone="beach"] {
+    display: flex;
+    align-items: center;
+    min-height: clamp(30rem, 100svh - var(--sea-top), 40rem);
+    padding-block: 0;
+  }
+
+  [data-zone="home"] {
+    padding-bottom: 10rem;
+  }
+
+  .island-card {
+    width: min(44rem, 58%);
+    padding: 2rem;
+  }
+
+  .island-card[data-side="left"] {
+    margin-left: 3%;
+  }
+
+  .island-card[data-side="right"] {
+    margin-right: 3%;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 58%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, black 26%);
+  }
+
+  .hero-column {
+    padding: 2rem 0 2rem 3%;
+  }
+
+  .hero-text {
+    width: min(35rem, 44%);
+  }
+
+  /* DOM order is card then house; on screen the house is on the left. */
+  .home-row {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+  }
+
+  .home-row > .island-card {
+    flex-shrink: 0;
+  }
+
+  .home-slot {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+    padding: 0 6rem 0 3%;
+  }
+
+  .home-house {
+    width: min(21rem, 100%);
+    margin-left: 0;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .island-card {
+    background: var(--glass-bg-fallback);
+  }
 }

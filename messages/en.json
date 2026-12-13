@@ -24,7 +24,7 @@
   },
   "journey": {
     "title": "The journey",
-    "intro": "Three stops so far, one still ahead. Pick a stop to see the details.",
+    "intro": "Three stops behind, one ahead. Pick a place to see the details.",
     "next": {
       "title": "Ready for the next leg",
       "body": "Open to my next Frontend / Fullstack role. Let's talk!",
@@ -69,5 +69,13 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "zones": {
+    "park": "The park · journey map",
+    "market": "Stop 1 · Market street",
+    "fun": "Stop 2 · Fun park",
+    "city": "Stop 3 · Downtown",
+    "build": "Construction site · the next stop",
+    "home": "Back home"
   }
 }

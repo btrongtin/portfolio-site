@@ -14,7 +14,7 @@ export function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="flex flex-col items-start gap-4 py-8 md:py-16"
+      className="flex flex-col items-start gap-4"
     >
       <p className="text-lg text-muted-foreground">{t("greeting")}</p>
       <h1 id="hero-title" className="text-6xl font-bold md:text-7xl">

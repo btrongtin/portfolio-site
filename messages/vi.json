@@ -24,7 +24,7 @@
   },
   "journey": {
     "title": "Hành trình",
-    "intro": "Ba chặng đã qua, một chặng đang chờ. Chọn một điểm dừng để xem chi tiết.",
+    "intro": "Ba chặng đã qua, một chặng đang chờ. Chọn một vùng đất để xem chi tiết.",
     "next": {
       "title": "Sẵn sàng cho chặng đường mới",
       "body": "Mình đang tìm cơ hội Frontend / Fullstack tiếp theo. Cùng trò chuyện nhé!",
@@ -69,5 +69,13 @@
   "notFound": {
     "title": "Không tìm thấy trang này",
     "back": "Về trang chủ"
+  },
+  "zones": {
+    "park": "Công viên · bản đồ hành trình",
+    "market": "Chặng 1 · Phố chợ",
+    "fun": "Chặng 2 · Khu vui chơi",
+    "city": "Chặng 3 · Thành phố",
+    "build": "Công trường · chặng tiếp theo",
+    "home": "Về nhà"
   }
 }
