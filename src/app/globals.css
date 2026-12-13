@@ -71,7 +71,7 @@
     --accent: oklch(0.93 0.035 220);
     --accent-foreground: oklch(0.28 0.06 250);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.45 0.06 240 / 0.18);
+    --border: oklch(0.45 0.06 240 / 0.28);
     --input: oklch(0.45 0.06 240 / 0.25);
     --ring: oklch(0.45 0.13 250);
     --chart-1: oklch(0.87 0 0);
@@ -249,4 +249,26 @@
   .site-header {
     background: var(--header-bg-fallback);
   }
+}
+
+/* Map: "?" top left, then clockwise; DOM order stays chronological. */
+.journey-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "next top-right"
+    "bottom-left bottom-right";
+}
+
+.map-next {
+  grid-area: next;
+}
+.map-top-right {
+  grid-area: top-right;
+}
+.map-bottom-left {
+  grid-area: bottom-left;
+}
+.map-bottom-right {
+  grid-area: bottom-right;
 }

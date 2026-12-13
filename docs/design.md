@@ -24,7 +24,7 @@ Ngày khai báo ở `:root`, đêm ở `.dark`. Component chỉ dùng tên token
 | `--primary-foreground` | Chữ trên `--primary` | `oklch(0.99 0.01 80)` | `oklch(0.22 0.04 60)` |
 | `--secondary` | Chip, nền phụ | `oklch(0.93 0.035 220)` | `oklch(0.34 0.05 275)` |
 | `--muted` | Khối placeholder, hover | `oklch(0.93 0.025 220)` | `oklch(0.33 0.045 275)` |
-| `--border` | Đường kẻ | `oklch(0.45 0.06 240 / 0.18)` | `oklch(0.95 0.02 85 / 0.14)` |
+| `--border` | Đường kẻ | `oklch(0.45 0.06 240 / 0.28)` | `oklch(0.95 0.02 85 / 0.14)` |
 | `--ring` | Vòng focus | `oklch(0.45 0.13 250)` | `oklch(0.82 0.13 75)` |
 | `--scene-bg` | Nền placeholder L0/L3 | gradient trời → biển | gradient trời đêm, chân trời ấm |
 
