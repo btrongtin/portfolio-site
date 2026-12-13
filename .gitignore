@@ -25,3 +25,5 @@ dist-ssr
 
 temp/
 .playwright-mcp
+local/
+locals/
