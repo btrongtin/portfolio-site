@@ -76,7 +76,7 @@ Trang desktop có khoảng 160 cây đung đưa liên tục. Lượt đo khác: 
 | Một `h1`; `main` chứa mọi section kể cả Liên hệ; `footer` chỉ còn copyright | Đạt (e2e) |
 | Điểm dừng bản đồ có tên đầy đủ, Tab theo thứ tự thời gian | Đạt (e2e) |
 | Giảm chuyển động: xe nhảy thẳng, không khói, không rung, không đung đưa, đèn sáng cố định | Đạt (e2e) |
-| Tab ẩn thì dừng rAF và loop CSS | Đạt (e2e) |
+| Tab ẩn thì dừng rAF và loop CSS | rAF và cờ `data-tab-hidden`: đạt (e2e). Loop CSS tạm dừng theo cờ: reviewer đã kiểm, chưa có test |
 | axe (wcag2a, wcag2aa), VI/EN, ngày/đêm | 0 vi phạm (e2e) |
 
 Tương phản tính tay (axe không tính được lớp kính), chồng kính lên màu khu xấu nhất:

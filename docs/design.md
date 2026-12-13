@@ -119,7 +119,7 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 
 Header `fixed` z 40 (ngoài đảo), skip link z 50. `html` có `scroll-padding-top` bằng inset + header + `1rem`.
 
-**Đọc layout** chỉ ở hai chỗ, đều ngoài handler cuộn và vòng rAF của xe: [`measure.ts`](../src/components/island/measure.ts) (khi mount, khi font tải xong, khi `ResizeObserver` báo) và phần lưu `scrollHeight`/`innerHeight` trong [`ride.ts`](../src/components/island/ride.ts). Toán đường nằm trong [`src/lib/route/`](../src/lib/route), không đụng DOM.
+**Đọc layout** chỉ ở hai chỗ, đều ngoài handler cuộn và vòng rAF của xe (mỗi frame chỉ đọc thêm `window.scrollY`): [`measure.ts`](../src/components/island/measure.ts) (khi mount, khi font tải xong, khi `ResizeObserver` báo) và phần lưu `scrollHeight`/`innerHeight` trong [`ride.ts`](../src/components/island/ride.ts). Toán đường nằm trong [`src/lib/route/`](../src/lib/route), không đụng DOM.
 
 Các khối đường cần biết mang `data-route` (`card` + `data-side`, `hero-text`, `hero-art`, `house`). Card mới phải có các thuộc tính này.
 
