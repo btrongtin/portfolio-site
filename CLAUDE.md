@@ -16,13 +16,13 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 | `docs/superpowers/specs/*.md` | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
 | `docs/superpowers/plans/*.md` | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
 | [docs/content-guide.md](docs/content-guide.md) | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |
-| `docs/assets.md` *(chưa tạo, P2)* | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép |
-| `docs/performance-a11y.md` *(chưa tạo, P1)* | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
+| [docs/assets.md](docs/assets.md) | Danh sách asset kèm trạng thái, nguồn, prompt, giấy phép; kích thước vùng cụm cảnh |
+| [docs/performance-a11y.md](docs/performance-a11y.md) | Ngân sách hiệu năng, checklist a11y, kết quả Lighthouse |
 
 ## Trạng thái hiện tại
 
 - Đợt 1 (nền móng) xong. Concept đã đổi sang **đảo dọc** (D20), giữ code đợt 1 (D21). Lộ trình mới ở D26.
-- Kế tiếp: **đợt 2, greybox đảo dọc**: kiểm chứng đường và xe chạy theo cuộn trên nền placeholder, ở cả desktop và mobile, **trước khi** đầu tư làm art.
+- Đợt 2 (greybox đảo dọc) xong. Kế tiếp: **đợt 3, thử art**.
 
 ## Stack
 
