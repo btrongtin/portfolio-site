@@ -8,7 +8,7 @@ import { use } from "react"
 import { setRequestLocale } from "next-intl/server"
 
 import { ThemeToggle } from "@/components/layout/theme-toggle"
-import { MapSlotLink } from "@/components/sections/map-slot"
+import { JourneyMap } from "@/components/sections/journey-map"
 import { ProjectCard } from "@/components/sections/project-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -194,11 +194,9 @@ export default function StyleguidePage({
         </div>
       </Block>
 
-      <Block title="Map slot">
-        <div className="flex max-w-prose">
-          <MapSlotLink href="#main" position="next" title={companies[0].name}>
-            <span className="text-sm font-medium">{companies[0].role.en}</span>
-          </MapSlotLink>
+      <Block title="Journey map">
+        <div className="max-w-prose">
+          <JourneyMap />
         </div>
       </Block>
     </main>
