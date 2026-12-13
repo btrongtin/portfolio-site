@@ -66,3 +66,24 @@ test("toggle works with blocked storage", async ({ page }) => {
   await expect(html(page)).toHaveClass(/\bdark\b/)
   expect(errors).toEqual([])
 })
+
+test("choice survives a locale switch with blocked storage", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new Error("blocked")
+    }
+    Storage.prototype.setItem = () => {
+      throw new Error("blocked")
+    }
+  })
+  await page.clock.setFixedTime(DAY)
+  await page.goto("/vi", { waitUntil: "networkidle" })
+  await page.getByRole("button", { name: vi.theme.toNight }).click()
+
+  await page.getByRole("button", { name: vi.locale.ariaLabel }).click()
+
+  await expect(html(page)).toHaveAttribute("lang", "en")
+  await expect(html(page)).toHaveClass(/\bdark\b/)
+})

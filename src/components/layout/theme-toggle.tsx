@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Button } from "@/components/ui/button"
-import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme"
+import { applyTheme, THEME_STORAGE_KEY, type Theme } from "@/lib/theme"
 
 export function ThemeToggle() {
   const t = useTranslations("theme")
@@ -12,10 +12,9 @@ export function ThemeToggle() {
   // Icon and label are picked by the `dark:` variant, not by state, so the
   // server markup is right for both themes and hydration cannot mismatch.
   function toggle() {
-    const root = document.documentElement
-    const next: Theme = root.classList.contains("dark") ? "day" : "night"
-    root.classList.toggle("dark", next === "night")
-    root.style.colorScheme = next === "night" ? "dark" : "light"
+    const night = document.documentElement.classList.contains("dark")
+    const next: Theme = night ? "day" : "night"
+    applyTheme(next)
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {

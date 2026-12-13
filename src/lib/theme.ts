@@ -28,3 +28,26 @@ export function applyInitialTheme(): void {
 }
 
 export const themeInitScript: string = `(${applyInitialTheme.toString()})()`
+
+/** Theme currently on screen; outlives client-side navigations. */
+let shown: Theme | null = null
+
+export function applyTheme(theme: Theme): void {
+  shown = theme
+  const root = document.documentElement
+  root.classList.toggle("dark", theme === "night")
+  root.style.colorScheme = theme === "night" ? "dark" : "light"
+}
+
+/**
+ * A client-side locale switch remounts <html> and drops what the init script
+ * and the toggle set on it. The first call records the theme, later calls put
+ * it back. Kept in memory so it also works when storage is blocked.
+ */
+export function restoreTheme(): void {
+  if (shown) applyTheme(shown)
+  else
+    shown = document.documentElement.classList.contains("dark")
+      ? "night"
+      : "day"
+}

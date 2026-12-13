@@ -1,12 +1,24 @@
 import type { Metadata } from "next"
+import { Be_Vietnam_Pro } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { FrameLayers } from "@/components/layout/frame-layers"
+import { InlineScript } from "@/components/layout/inline-script"
+import { SiteHeader } from "@/components/layout/site-header"
+import { SkipLink } from "@/components/layout/skip-link"
+import { ThemeSync } from "@/components/layout/theme-sync"
 import { routing } from "@/i18n/routing"
 import { themeInitScript } from "@/lib/theme"
 
 import "../globals.css"
+
+const font = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+})
 
 type Props = {
   children: React.ReactNode
@@ -40,13 +52,26 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale)
 
   return (
-    <html lang={locale} suppressHydrationWarning className="antialiased">
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`antialiased ${font.variable}`}
+    >
       <head>
         {/* Sets the theme before the first paint; needs no JS bundle. */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <InlineScript html={themeInitScript} />
       </head>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <SkipLink />
+          <ThemeSync />
+          <FrameLayers />
+          <div className="content-shell">
+            <SiteHeader />
+            {children}
+          </div>
+        </NextIntlClientProvider>
       </body>
     </html>
   )

@@ -12,7 +12,7 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 |---|---|
 | [docs/portfolio-brief.md](docs/portfolio-brief.md) | Tầm nhìn sản phẩm, cấu trúc trang, spec animation A1–A13, danh sách asset |
 | [docs/decisions.md](docs/decisions.md) | Các quyết định đã chốt. **Được ưu tiên hơn brief khi có mâu thuẫn** |
-| `docs/design.md` *(chưa tạo, đầu P1)* | Trước khi sửa bất cứ thứ gì thuộc UI: token, typography, kính mờ, motion |
+| [docs/design.md](docs/design.md) | Trước khi sửa bất cứ thứ gì thuộc UI: token, typography, kính mờ, motion |
 | `docs/superpowers/specs/*.md` *(chưa có)* | Spec/design đã duyệt cho từng phần (car path, layout, theme, i18n…) |
 | `docs/superpowers/plans/*.md` *(chưa có)* | Plan implement đã duyệt. **Người implement làm đúng theo plan** |
 | `docs/content-guide.md` *(chưa tạo, P0)* | Schema dữ liệu công ty/project, cách viết impact, quy tắc NDA |

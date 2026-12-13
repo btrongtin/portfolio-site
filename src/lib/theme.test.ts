@@ -75,3 +75,36 @@ describe("applyInitialTheme", () => {
     expect(root.classList.contains("dark")).toBe(true)
   })
 })
+
+// Switching locale remounts <html>, and React drops the class and style.
+describe("restoreTheme", () => {
+  const resetHtml = () => root.removeAttribute("class")
+
+  const fresh = async () => {
+    vi.resetModules()
+    return import("./theme")
+  }
+
+  it("puts back the theme the init script had set", async () => {
+    const theme = await fresh()
+    root.classList.add("dark")
+    theme.restoreTheme()
+
+    resetHtml()
+    theme.restoreTheme()
+
+    expect(root.classList.contains("dark")).toBe(true)
+    expect(root.style.colorScheme).toBe("dark")
+  })
+
+  it("puts back the latest choice, without reading storage", async () => {
+    const theme = await fresh()
+    theme.restoreTheme()
+    theme.applyTheme("night")
+
+    resetHtml()
+    theme.restoreTheme()
+
+    expect(root.classList.contains("dark")).toBe(true)
+  })
+})
