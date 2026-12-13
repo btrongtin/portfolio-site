@@ -1,0 +1,48 @@
+import { expect, test } from "vitest"
+
+import { bikePose } from "./pose"
+import type { Sample } from "./types"
+
+/** Straight road from the origin, one sample every 10px. */
+const line = (dx: number, dy: number): Sample[] =>
+  Array.from({ length: 11 }, (_, i) => ({
+    x: dx * i * 10,
+    y: dy * i * 10,
+    s: i * 10,
+  }))
+
+test("on a level stretch the bike faces the way it travels", () => {
+  const road = line(1, 0)
+  const forward = bikePose(road, 50, 1, 1)
+  expect(forward).toMatchObject({ x: 50, y: 0, facing: 1 })
+  expect(forward.tiltDeg).toBeCloseTo(0, 5)
+  expect(bikePose(road, 50, -1, 1).facing).toBe(-1)
+})
+
+test("a road heading left flips the facing", () => {
+  expect(bikePose(line(-1, 0), 50, 1, 1).facing).toBe(-1)
+  expect(bikePose(line(-1, 0), 50, -1, -1).facing).toBe(1)
+})
+
+test("a near vertical stretch keeps the facing and caps the tilt", () => {
+  const road = line(0, 1)
+  expect(bikePose(road, 50, 1, 1)).toMatchObject({ facing: 1, tiltDeg: 30 })
+  expect(bikePose(road, 50, 1, -1)).toMatchObject({ facing: -1, tiltDeg: 30 })
+  expect(bikePose(road, 50, -1, 1)).toMatchObject({ facing: 1, tiltDeg: -30 })
+})
+
+test("tilt stays within 30 degrees on any slope", () => {
+  for (const [dx, dy] of [
+    [1, 0.2],
+    [1, 3],
+    [-1, 0.2],
+    [-0.05, 1],
+  ]) {
+    for (const motion of [1, -1] as const) {
+      const { tiltDeg } = bikePose(line(dx, dy), 50, motion, 1)
+      expect(Math.abs(tiltDeg)).toBeLessThanOrEqual(30)
+    }
+  }
+  expect(bikePose(line(1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.31, 1)
+  expect(bikePose(line(-1, 0.2), 50, 1, 1).tiltDeg).toBeCloseTo(11.31, 1)
+})
