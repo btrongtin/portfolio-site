@@ -108,7 +108,7 @@ Thay `IslandCard` cho ba khu công ty bằng component mới (gợi ý `NoticeBo
 ### 5.2 Tờ giấy project
 
 - Mỗi tờ là một `<button type="button">` mở dialog của project đó. Tên truy cập của nút là tên project (h3 nằm trong nút hoặc `aria-labelledby`). Thứ tự Tab theo thứ tự project.
-- Nội dung nhìn thấy: ảnh minh họa 4:3 (có nhãn nhỏ "Ảnh minh họa" / "Illustration" ở góc, chữ DOM), tên project, **một dòng impact** (`project.impact[locale]`, cho phép xuống tối đa 3 dòng rồi cắt bằng `line-clamp`).
+- Nội dung nhìn thấy: ảnh minh họa 4:3 (có nhãn nhỏ "Ảnh minh họa" / "Illustration" ở góc, chữ DOM), tên project, **một dòng impact** (`project.impact[locale]`, cho phép xuống tối đa 5 dòng rồi cắt bằng `line-clamp`; chủ dự án đổi 2026-12-14).
 - Ảnh trong tờ giấy là trang trí: `alt=""` (tên project đã là tên nút).
 - Một đinh đỏ ở giữa mép trên (CSS).
 - **Hiệu ứng phất phơ (hover):** chỉ khi `@media (hover: hover) and (pointer: fine)`. Xoay quanh điểm ở đinh (`transform-origin: 50% 4px`): `0° → 4,5° → −3,5° → 2° → −0,8° → 0°`, thời lượng token mới `--duration-wobble: 1100ms`, easing `cubic-bezier(0.3, 0.6, 0.4, 1)`. Góc nghiêng tĩnh đặt ở phần tử bọc ngoài, animation chạy ở phần tử bên trong, để không ghi đè nhau. Chỉ `transform`.

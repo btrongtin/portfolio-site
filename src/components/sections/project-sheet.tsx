@@ -45,7 +45,7 @@ export function ProjectSheet({
         </h3>
         <p
           id={impactId}
-          className="line-clamp-3 text-sm wrap-break-word text-muted-foreground"
+          className="line-clamp-5 text-sm wrap-break-word text-muted-foreground"
         >
           {project.impact}
         </p>

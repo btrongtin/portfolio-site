@@ -77,6 +77,14 @@ for (const [name, size, columnCount] of [
       ).toEqual(["none", "none", "none"])
     })
 
+    test("impact lines show up to five lines", async ({ page }) => {
+      const impacts = boards(page).locator("button[data-project] p")
+      await expect(impacts).toHaveCount(9)
+      for (const impact of await impacts.all()) {
+        await expect(impact).toHaveCSS("-webkit-line-clamp", "5")
+      }
+    })
+
     test("each project is a sheet", async ({ page }) => {
       for (const [i, company] of companies.entries()) {
         const items = sheets(boards(page).nth(i))
