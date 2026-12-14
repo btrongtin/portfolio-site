@@ -2,8 +2,9 @@ import { useLocale, useTranslations } from "next-intl"
 
 import type { Company, Locale } from "@/content/types"
 import { formatPeriod } from "@/lib/format"
+import { toProjectView } from "@/lib/project-view"
 
-import { ProjectBoard, type ProjectView } from "./project-board"
+import { ProjectBoard } from "./project-board"
 import { StackBadges } from "./stack-badges"
 
 export function CompanySection({ company }: { company: Company }) {
@@ -11,16 +12,9 @@ export function CompanySection({ company }: { company: Company }) {
   const locale = useLocale() as Locale
   const titleId = `${company.id}-title`
   const period = formatPeriod(company.start, company.end, t("present"))
-  const projects: ProjectView[] = company.projects.map((project) => ({
-    id: project.id,
-    name: project.name[locale],
-    summary: project.summary[locale],
-    contribution: project.contribution[locale],
-    impact: project.impact[locale],
-    stack: project.stack,
-    illustration:
-      project.visibility === "private" ? project.illustration : undefined,
-  }))
+  const projects = company.projects.map((project) =>
+    toProjectView(project, locale)
+  )
 
   return (
     <section

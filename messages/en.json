@@ -41,7 +41,12 @@
     "contribution": "What I did",
     "impact": "Impact",
     "view": "View project",
-    "illustration": "Illustration"
+    "illustration": "Illustration",
+    "open": "See details of {name}",
+    "previous": "Previous",
+    "next": "Next",
+    "position": "{current} / {total}",
+    "close": "Close"
   },
   "foreword": {
     "title": "Foreword",

@@ -206,6 +206,8 @@
 - Bỏ nhãn khu ở mọi card.
 - Thay cách hiện project ở brief mục 3.2.
 - **Lý do:** trang ngắn lại, hợp chủ đề đi phượt, bớt `backdrop-filter`.
+- Chi tiết project chỉ vào DOM khi mở dialog vì portal của Base UI không render ở server (đã thử `keepMounted` trên `Dialog.Portal`: HTML build ra không có nội dung dialog, chữ chỉ nằm trong dữ liệu RSC ở thẻ `<script>`).
+- Code của dialog chỉ được tải (`import()` trong `ProjectBoard`) ở lần mở đầu tiên, để JS tải ban đầu nằm trong ngưỡng D31. Tải lỗi thì bảng giữ nguyên và lần bấm sau thử lại.
 
 ## D30, 2026-12-13: Chữ trang trí trong ảnh
 

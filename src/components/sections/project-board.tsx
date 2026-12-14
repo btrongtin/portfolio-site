@@ -1,24 +1,22 @@
 "use client"
 
-import type { StaticImageData } from "next/image"
 import { useTranslations } from "next-intl"
-import { useId } from "react"
+import { useId, useRef, useState } from "react"
+
+import { stepProject } from "@/lib/project-nav"
+import type { ProjectView } from "@/lib/project-view"
+import { retryable } from "@/lib/retryable"
 
 import { ProjectSheet } from "./project-sheet"
 
-/** A project with its copy already in the page's language. */
-export type ProjectView = {
-  id: string
-  name: string
-  summary: string
-  contribution: string
-  impact: string
-  stack: string[]
-  illustration?: StaticImageData
-}
+// Kept out of the first load (D31): most visitors read the sheets only.
+const loadDialog = retryable(() => import("./project-dialog"))
+type ProjectDialog = Awaited<ReturnType<typeof loadDialog>>["ProjectDialog"]
 
-/** The sheets of one company's board. */
+/** The sheets of one company's board, and the one dialog they share. */
 export function ProjectBoard({
+  companyName,
+  period,
   projects,
 }: {
   companyName: string
@@ -26,7 +24,25 @@ export function ProjectBoard({
   projects: ProjectView[]
 }) {
   const t = useTranslations("company")
+  const tProject = useTranslations("project")
   const labelId = useId()
+  // The index outlives `open`, so the closing dialog keeps its content.
+  const [open, setOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const sheetsRef = useRef<(HTMLButtonElement | null)[]>([])
+  // Stays mounted once loaded, so closing still transitions and moves focus.
+  const [Dialog, setDialog] = useState<ProjectDialog | null>(null)
+
+  function openProject(i: number) {
+    setIndex(i)
+    setOpen(true)
+    if (Dialog) return
+    loadDialog().then(
+      (module) => setDialog(() => module.ProjectDialog),
+      // Offline or a redeploy: give up quietly, the next click tries again.
+      () => setOpen(false)
+    )
+  }
 
   return (
     <div className="project-board">
@@ -34,13 +50,36 @@ export function ProjectBoard({
         {t("projects")}
       </p>
       <ul aria-labelledby={labelId} className="project-sheets">
-        {projects.map((project) => (
+        {projects.map((project, i) => (
           <li key={project.id}>
-            {/* The detail dialog is wired here next. */}
-            <ProjectSheet project={project} onOpen={() => {}} />
+            <ProjectSheet
+              ref={(element) => {
+                sheetsRef.current[i] = element
+              }}
+              project={project}
+              busy={open && !Dialog && index === i}
+              onOpen={() => openProject(i)}
+            />
           </li>
         ))}
       </ul>
+      {Dialog && (
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeLabel={tProject("close")}
+          // Back to the sheet of the project on show, not the one clicked.
+          finalFocus={() => sheetsRef.current[index]}
+          project={projects[index]}
+          companyName={companyName}
+          period={period}
+          index={index}
+          total={projects.length}
+          onStep={(delta) =>
+            setIndex((current) => stepProject(current, delta, projects.length))
+          }
+        />
+      )}
     </div>
   )
 }

@@ -41,7 +41,12 @@
     "contribution": "Phần mình làm",
     "impact": "Kết quả",
     "view": "Xem dự án",
-    "illustration": "Ảnh minh họa"
+    "illustration": "Ảnh minh họa",
+    "open": "Xem chi tiết {name}",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "position": "{current} / {total}",
+    "close": "Đóng"
   },
   "foreword": {
     "title": "Lời tựa",

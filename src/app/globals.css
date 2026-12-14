@@ -33,6 +33,7 @@
     --color-bike-skin: var(--bike-skin);
     --color-paper: var(--paper);
     --color-paper-foreground: var(--paper-foreground);
+    --color-scrim: var(--scrim);
     --spacing-road: var(--road-width);
     --spacing-header-inset: var(--header-inset);
     --spacing-road-gutter: var(--road-gutter);
@@ -170,6 +171,7 @@
     --paper-muted: oklch(0.45 0.045 255);
     --pin: oklch(0.57 0.2 29);
     --ground-shadow: oklch(0.3 0.07 140 / 0.42);
+    --scrim: oklch(0.26 0.05 255 / 0.55);
 
     /* Motion */
     --duration-fast: 150ms;
@@ -255,6 +257,7 @@
     --paper-muted: oklch(0.42 0.045 262);
     --pin: oklch(0.52 0.17 29);
     --ground-shadow: oklch(0.1 0.03 275 / 0.55);
+    --scrim: oklch(0.1 0.03 275 / 0.7);
 }
 
 @media (min-width: 48rem) {
@@ -545,7 +548,8 @@
 
 /* Paper keeps dark ink in both themes, whatever the page's text colours are. */
 .board-paper,
-.paper-sway {
+.paper-sway,
+.dialog-sheet {
   --foreground: var(--paper-foreground);
   --muted-foreground: var(--paper-muted);
   /* oklab: ink and cream are opposite hues, oklch would mix through pink. */
@@ -565,7 +569,8 @@
 
 .board-paper::before,
 .board-paper::after,
-.paper-sheet::before {
+.paper-sheet::before,
+.dialog-sheet::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -636,6 +641,10 @@
 
 .paper-sheet::before {
   left: calc(50% - 0.4375rem);
+}
+
+.paper-sheet[aria-busy="true"] {
+  cursor: progress;
 }
 
 .project-sheets > li:nth-child(3n + 1) .paper-sheet {
@@ -718,6 +727,125 @@
   80% {
     transform: rotate(-0.8deg);
   }
+}
+
+/*
+ * Project detail dialog (phase 3 spec, section 5.3): a wide sheet of the same
+ * paper. `translate` centres it, so `transform` is free for the opening.
+ */
+.dialog-scrim {
+  background: var(--scrim);
+}
+
+.dialog-sheet {
+  /* The paper is light in both themes, so its accents are dark in both. */
+  --primary: var(--pin);
+  --ring: var(--paper-foreground);
+  --border: color-mix(in oklab, var(--paper-foreground) 30%, transparent);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(48rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  box-shadow: 0 1.125rem 2.5rem var(--card-shadow);
+  translate: -50% -50%;
+  rotate: -0.4deg;
+  container-type: inline-size;
+}
+
+.dialog-sheet::before {
+  left: calc(50% - 0.4375rem);
+}
+
+/* Instant focus rings and state changes on the paper's controls. */
+.dialog-sheet button,
+.dialog-sheet a {
+  transition: none;
+}
+
+.dialog-sheet button:focus-visible,
+.dialog-sheet a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  border-color: var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.dialog-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1rem 0;
+}
+
+.dialog-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Stays on screen while a long project scrolls under it. */
+.dialog-nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px dashed var(--border);
+  background: var(--paper);
+}
+
+@container (min-width: 40rem) {
+  .dialog-scroll {
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .dialog-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Keeps clear of the close button in the corner. */
+  .dialog-meta {
+    padding-right: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-sheet {
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .dialog-scrim {
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+}
+
+.dialog-sheet[data-starting-style],
+.dialog-sheet[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.dialog-scrim[data-starting-style],
+.dialog-scrim[data-ending-style] {
+  opacity: 0;
 }
 
 /* Hero: art above the text on mobile, to its right on desktop. */
