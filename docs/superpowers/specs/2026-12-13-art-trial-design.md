@@ -264,18 +264,25 @@ characters, no brand names, no logos, no watermark.
 **Style lưu sẵn trong Gemini (gọi bằng `@tên`).** Phần "Nguyên tắc" chỉ tả **nét vẽ**, không tả nội dung cảnh, góc nhìn hay giờ trong ngày (những thứ đó nằm trong từng prompt), vì nội dung cảnh sẽ lẫn vào texture, cây, xe và ảnh project:
 
 ```
-Hand-painted anime background art with soft cel shading, clean edges and crisp
-outlines, moderate detail, large readable shapes.
+Hand-painted anime background art with a bright, luminous, high-key look. Soft cel
+shading combined with gentle painterly gradients, thin clean outlines in darker
+tones of each colour (not black), crisp edges.
 
 Do
-- Use saturated cobalt blue, fresh yellow-green, cream and white, warm wood brown
-  and soft pink accents.
-- In daylight, use bright summer sun from the upper left, dappled leaf shadows and
-  cool blue-violet shadows.
+- Palette: saturated cobalt and turquoise blues, fresh yellow-green foliage, cream
+  and white, warm wood brown, soft pink accents.
+- In daylight: strong warm summer sun from the upper left, bright highlights,
+  dappled leaf shadows, cool blue-violet shadows.
+- Surfaces: subtle hand-painted texture and light weathering on walls, wood, tiles
+  and metal.
+- Foliage painted as layered leaf clusters; when sky or sea is visible, large soft
+  white cumulus clouds and sparkling water.
+- Rich but readable detail: clear main shapes first, small details kept tidy.
 - Follow the camera angle, subject, background and time of day given in each prompt.
 
 Don't
-- No pure black shadows, no muddy or cluttered linework.
+- No pure black shadows, no muddy or cluttered linework, no flat vector look, no
+  3D render or photo look.
 - Do not add objects, buildings, vehicles, people, scenery or text that the prompt
   does not ask for.
 - No Japanese or other non-English characters, no brand names, no logos, no
