@@ -36,3 +36,97 @@ Không vẽ đường trong bất kỳ tranh nào (D1, D20). Không có chữ tr
 | Công trường | 324 × 323 | 398 × 323 | 631 × 323 |
 
 Chiều cao bằng chiều cao card hoặc bảng, đổi theo nội dung và ngôn ngữ (bản `en` lệch nhiều nhất 29px). Ba khu công ty (Phố chợ, Vui chơi, Thành phố) giờ cao 636 đến 660px, dưới mức dừng 1100px của spec đợt 3 §5.7; đợt 3 dùng một cụm cảnh cho mỗi vùng.
+
+## Quy trình
+
+Hậu kỳ cho ảnh tạo bằng Gemini (spec đợt 3 §6.4, §7). Chạy mọi lệnh từ thư mục gốc của repo, trong Git Bash.
+
+### Công cụ và giấy phép
+
+| Công cụ | Giấy phép | Cài ở |
+|---|---|---|
+| BiRefNet (model ONNX fp32) | MIT | `D:/models/birefnet/` |
+| Real-ESRGAN, model `realesrgan-x4plus-anime` | BSD-3-Clause | `D:/tools/realesrgan/models/` |
+| Chương trình `realesrgan-ncnn-vulkan` | MIT | `D:/tools/realesrgan/` |
+| `sharp` | Apache-2.0 | devDependency của repo |
+
+Không dùng RMBG-2.0 (phi thương mại).
+
+### Cài đặt (một lần)
+
+Venv Python (đã chạy với Python 3.12.10, `onnxruntime` 1.32.0, `numpy` 2.5.5, `pillow` 13.0.0; chỉ dùng CPU):
+
+```bash
+python -m venv local/art/.venv
+local/art/.venv/Scripts/python -m pip install --no-cache-dir pillow numpy onnxruntime
+```
+
+File đã tải ngày 2026-12-14:
+
+| File | Nguồn | Dung lượng (byte) | SHA256 |
+|---|---|---|---|
+| `BiRefNet-general-epoch_244.onnx` | [GitHub `ZhengPeng7/BiRefNet`, bản phát hành v1](https://github.com/ZhengPeng7/BiRefNet/releases/tag/v1) | 972666916 | `58f621f00f5d756097615970a88a791584600dcf7c45b18a0a6267535a1ebd3c` |
+| `realesrgan-ncnn-vulkan-20220424-windows.zip` | [GitHub `xinntao/Real-ESRGAN`, bản phát hành v0.2.5.0](https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0) | 45474481 | `abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d` |
+
+Đặt file `.onnx` vào `D:/models/birefnet/`, giải nén file zip vào `D:/tools/realesrgan/`.
+
+### Biến môi trường
+
+Đặt ngay trước lệnh cần dùng, không lưu vào máy:
+
+| Biến | Giá trị |
+|---|---|
+| `BIREFNET_MODEL` | `D:/models/birefnet/BiRefNet-general-epoch_244.onnx` |
+| `REALESRGAN_BIN` | `D:/tools/realesrgan/realesrgan-ncnn-vulkan.exe` |
+
+### Các bước
+
+Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách nền) → export. `local/art/raw/` chỉ đọc, ảnh trung gian nằm ở `local/art/work/`.
+
+1. Cắt watermark (D34): giữ 85% từ góc trên trái, làm trước mọi bước khác. `style-ref` không cần cắt. Cặp ngày/đêm và các lớp xe cắt giống hệt nhau.
+
+   ```bash
+   node scripts/art/art.mjs crop-mark local/art/raw/tree-round.png local/art/work/tree-round-crop.png
+   ```
+
+2. Upscale: `--target-width` là bề rộng cột "Nguồn trong repo" ở bảng spec §7.3. Ảnh đã đủ rộng thì chỉ được copy. Đầu ra luôn là PNG. Cặp ngày/đêm upscale cùng cách.
+
+   ```bash
+   REALESRGAN_BIN="D:/tools/realesrgan/realesrgan-ncnn-vulkan.exe" \
+     node scripts/art/upscale.mjs local/art/work/hero-day-crop.png local/art/work/hero-day-up.png --target-width 2400
+   ```
+
+3. Xóa nền: chỉ cho vật tạo trên nền phẳng (cây, tòa nhà, xe). Khoảng 30 giây mỗi ảnh trên CPU. Lệnh in tên và shape đầu vào/ra của model, đầu vào phải là `[1, 3, 1024, 1024]`.
+
+   ```bash
+   BIREFNET_MODEL="D:/models/birefnet/BiRefNet-general-epoch_244.onnx" \
+     local/art/.venv/Scripts/python scripts/art/remove_bg.py local/art/work/tree-round-crop.png local/art/work/tree-round-cut.png
+   ```
+
+4. Export WebP. Ảnh đã xóa nền phải thêm `--alpha`.
+
+   ```bash
+   node scripts/art/art.mjs export local/art/work/hero-day-up.png <đích>.webp --width 2400
+   node scripts/art/art.mjs export local/art/work/tree-round-cut.png <đích>.webp --width 128 --alpha
+   ```
+
+Các việc khác (texture liền mạch, lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
+
+### Tên file trong `local/art/raw/`
+
+| ID | File | Ghi chú |
+|---|---|---|
+| S0 | `style-ref.png` | Tranh chuẩn phong cách, không lên trang |
+| S1 | `hero-day.png` | |
+| S2 | `hero-night.png` | Chuyển đêm từ S1 |
+| S3 | `market-tiles.png` | Texture |
+| S4 | `market-vignette-a-day.png` | Cụm cảnh A |
+| S5 | `market-vignette-a-night.png` | Chuyển đêm từ S4 |
+| S6 | (không làm ở đợt 3) | Cụm cảnh B, để đợt 4 |
+| S7 | `tree-round.png`, `tree-blossom.png` | |
+| S8 | `shop-building.png` | |
+| S9 | `bike-full.png` | Sprite gốc |
+| S10 | `bike-no-rider.png`, `bike-rider.png`, `bike-no-wheels.png`, `bike-rider-no-hair.png` | Tách lớp từ S9 |
+| S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | Ảnh minh họa project |
+
+Tỉ lệ, ảnh đính kèm và prompt của từng ảnh: spec đợt 3 §6.6.
