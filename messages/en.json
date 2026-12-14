@@ -41,7 +41,12 @@
     "contribution": "What I did",
     "impact": "Impact",
     "view": "View project",
-    "illustration": "Illustration"
+    "illustration": "Illustration",
+    "open": "See details of {name}",
+    "previous": "Previous",
+    "next": "Next",
+    "position": "{current} / {total}",
+    "close": "Close"
   },
   "foreword": {
     "title": "Foreword",
@@ -55,7 +60,8 @@
     "linkedin": "LinkedIn"
   },
   "footer": {
-    "copyright": "© {year} Tín"
+    "copyright": "© {year} Tín",
+    "aiCredit": "Illustrations generated with AI (Gemini)"
   },
   "meta": {
     "title": "Tín, Frontend Engineer",
@@ -68,13 +74,5 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
-  },
-  "zones": {
-    "park": "The park: journey map",
-    "market": "Stop 1: Market street",
-    "fun": "Stop 2: Fun park",
-    "city": "Stop 3: Downtown",
-    "build": "Construction site: the next stop",
-    "home": "Back home"
   }
 }

@@ -27,10 +27,9 @@
     --color-decor-building: var(--decor-building);
     --color-vignette-placeholder: var(--vignette-placeholder);
     --color-smoke: var(--smoke);
-    --color-bike-body: var(--bike-body);
-    --color-bike-tire: var(--bike-tire);
-    --color-bike-rider: var(--bike-rider);
-    --color-bike-skin: var(--bike-skin);
+    --color-paper: var(--paper);
+    --color-paper-foreground: var(--paper-foreground);
+    --color-scrim: var(--scrim);
     --spacing-road: var(--road-width);
     --spacing-header-inset: var(--header-inset);
     --spacing-road-gutter: var(--road-gutter);
@@ -152,17 +151,33 @@
     --decor-tree: oklch(0.62 0.14 142);
     --decor-building: oklch(0.72 0.06 50);
     --vignette-placeholder: oklch(1 0 0 / 0.38);
+    /* Tint over the zones whose art has a night version; none by day. */
+    --night-overlay: transparent;
+    --bike-night-dim: 1;
     --smoke: oklch(0.93 0 0 / 0.85);
-    --bike-body: oklch(0.57 0.21 29);
-    --bike-tire: oklch(0.25 0.01 260);
-    --bike-rider: oklch(0.56 0.15 258);
-    --bike-skin: oklch(0.9 0.055 65);
+    /* Where the desktop Hero painting starts to appear, and is fully there. */
+    --hero-fade-from: 0%;
+    --hero-fade-to: 26%;
+
+    /* Notice board and its pinned paper (phase 3 spec, section 5) */
+    --board-wood: oklch(0.79 0.085 72);
+    --board-wood-edge: oklch(0.52 0.08 58);
+    --board-roof: oklch(0.54 0.13 33);
+    --board-leg: oklch(0.45 0.07 55);
+    --paper: oklch(0.985 0.015 95);
+    --paper-foreground: oklch(0.28 0.05 255);
+    --paper-muted: oklch(0.45 0.045 255);
+    --pin: oklch(0.57 0.2 29);
+    --ground-shadow: oklch(0.3 0.07 140 / 0.42);
+    --scrim: oklch(0.26 0.05 255 / 0.55);
 
     /* Motion */
     --duration-fast: 150ms;
     --duration-base: 250ms;
     --duration-slow: 800ms;
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --duration-wobble: 1100ms;
+    --ease-wobble: cubic-bezier(0.3, 0.6, 0.4, 1);
 }
 
 .dark {
@@ -209,7 +224,7 @@
     --sea: oklch(0.31 0.065 245);
     --sea-foam: oklch(1 0 0 / 0.12);
     --coast: oklch(0.49 0.035 88);
-    --zone-beach: oklch(0.37 0.035 88);
+    --zone-beach: oklch(0.41 0.035 250);
     --zone-park: oklch(0.4 0.055 145);
     --zone-market: oklch(0.4 0.012 285);
     --zone-fun: oklch(0.37 0.05 145);
@@ -225,11 +240,23 @@
     --decor-tree: oklch(0.43 0.08 150);
     --decor-building: oklch(0.47 0.04 55);
     --vignette-placeholder: oklch(1 0 0 / 0.09);
+    --night-overlay: oklch(0.2 0.1 270 / 0.6);
+    --bike-night-dim: 0.8;
     --smoke: oklch(0.76 0.025 255 / 0.6);
-    --bike-body: oklch(0.6 0.2 29);
-    --bike-tire: oklch(0.16 0.01 260);
-    --bike-rider: oklch(0.65 0.14 258);
-    --bike-skin: oklch(0.82 0.055 65);
+    /* The Hero text reaches 12% into the painting; dim night text needs it gone. */
+    --hero-fade-from: 12%;
+    --hero-fade-to: 36%;
+
+    --board-wood: oklch(0.42 0.055 65);
+    --board-wood-edge: oklch(0.31 0.045 55);
+    --board-roof: oklch(0.36 0.08 35);
+    --board-leg: oklch(0.28 0.04 55);
+    --paper: oklch(0.87 0.035 82);
+    --paper-foreground: oklch(0.27 0.045 265);
+    --paper-muted: oklch(0.42 0.045 262);
+    --pin: oklch(0.52 0.17 29);
+    --ground-shadow: oklch(0.1 0.03 275 / 0.55);
+    --scrim: oklch(0.1 0.03 275 / 0.7);
 }
 
 @media (min-width: 48rem) {
@@ -379,6 +406,19 @@
   );
 }
 
+/*
+ * Brick paving over the market gradient (phase 3 spec, section 7.6): under the
+ * overlay and the board, faded out at both ends into the neighbouring zones.
+ */
+[data-zone="market"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/art/textures/market-tiles.webp) 0 0 / 16rem 16rem repeat;
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+  pointer-events: none;
+}
+
 [data-zone="fun"] {
   background: var(--zone-fun);
 }
@@ -434,12 +474,435 @@
   margin-right: 0.5rem;
 }
 
+/*
+ * Company cards are wooden notice boards standing on the island (phase 3 spec,
+ * section 5): same width and stagger as .island-card, but opaque. The root box
+ * covers the roof, frame, legs and ground shadow so the road clears all of it.
+ */
+.notice-board {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - var(--road-gutter));
+}
+
+.notice-board[data-side="left"] {
+  margin-left: 0.5rem;
+}
+
+.notice-board[data-side="right"] {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+.notice-board-roof {
+  position: relative;
+  z-index: 1;
+  height: 1.5rem;
+  border-radius: 0.375rem 0.375rem 0.125rem 0.125rem;
+  background:
+    linear-gradient(transparent calc(100% - 0.25rem), var(--board-wood-edge) 0),
+    repeating-linear-gradient(
+      90deg,
+      var(--board-roof) 0 1.375rem,
+      color-mix(in oklch, var(--board-roof), var(--board-wood-edge) 45%)
+        1.375rem 1.5rem
+    );
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.notice-board-frame {
+  margin-inline: 0.375rem;
+  padding: 1.25rem 0.625rem 1rem;
+  border: 0.5rem solid var(--board-wood-edge);
+  border-top-width: 0.375rem;
+  border-radius: 0.25rem;
+  background: repeating-linear-gradient(
+    var(--board-wood) 0 1.625rem,
+    color-mix(in oklch, var(--board-wood), var(--board-wood-edge) 20%) 1.625rem
+      1.75rem
+  );
+  box-shadow: 0.25rem 0.5rem 0.875rem var(--card-shadow);
+}
+
+.notice-board-legs {
+  position: relative;
+  height: 2.25rem;
+}
+
+.notice-board-legs::before,
+.notice-board-legs::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0.5rem;
+  width: 0.75rem;
+  border-radius: 0 0 0.1875rem 0.1875rem;
+  background: var(--board-leg);
+}
+
+.notice-board-legs::before {
+  left: 14%;
+}
+
+.notice-board-legs::after {
+  right: 14%;
+}
+
+/* Light comes from the top left, so the shadow leans right. */
+.notice-board-ground {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  left: 12%;
+  height: 1rem;
+  background: radial-gradient(closest-side, var(--ground-shadow), transparent);
+}
+
+/* Paper keeps dark ink in both themes, whatever the page's text colours are. */
+.board-paper,
+.paper-sway,
+.dialog-sheet {
+  --foreground: var(--paper-foreground);
+  --muted-foreground: var(--paper-muted);
+  /* oklab: ink and cream are opposite hues, oklch would mix through pink. */
+  --muted: color-mix(in oklab, var(--paper) 86%, var(--paper-foreground));
+  --secondary: color-mix(in oklab, var(--paper) 92%, var(--paper-foreground));
+  --secondary-foreground: var(--paper-foreground);
+  background: var(--paper);
+  color: var(--paper-foreground);
+}
+
+.board-paper {
+  position: relative;
+  padding: 1.25rem 1rem 1rem;
+  box-shadow: 0.125rem 0.25rem 0.5rem var(--card-shadow);
+  rotate: -0.6deg;
+}
+
+.board-paper::before,
+.board-paper::after,
+.paper-sheet::before,
+.dialog-sheet::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.375rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in oklch, var(--pin), var(--paper) 45%),
+    var(--pin) 55%,
+    color-mix(in oklch, var(--pin), var(--board-leg) 50%)
+  );
+  box-shadow: 0.0625rem 0.125rem 0.125rem var(--card-shadow);
+}
+
+.board-paper::before {
+  left: 0.5rem;
+}
+
+.board-paper::after {
+  right: 0.5rem;
+}
+
+/* Columns follow the board's width, not the viewport's. */
+.project-board {
+  container-type: inline-size;
+}
+
+.project-sheets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 0.75rem;
+  padding: 0.375rem 0.25rem 0.25rem;
+}
+
+.project-sheets > li {
+  display: flex;
+  min-width: 0;
+}
+
+@container (min-width: 26rem) {
+  .project-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 36rem) {
+  .project-sheets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The button holds the pin and the resting tilt; the paper inside swings, so
+ * the two rotations never overwrite each other.
+ */
+.paper-sheet {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: 50% 4px;
+}
+
+.paper-sheet::before {
+  left: calc(50% - 0.4375rem);
+}
+
+.paper-sheet[aria-busy="true"] {
+  cursor: progress;
+}
+
+.project-sheets > li:nth-child(3n + 1) .paper-sheet {
+  rotate: -2.5deg;
+}
+
+.project-sheets > li:nth-child(3n + 2) .paper-sheet {
+  rotate: 1.8deg;
+}
+
+.project-sheets > li:nth-child(3n) .paper-sheet {
+  rotate: -1deg;
+}
+
+.paper-sheet:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.paper-sway {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.5rem 0.75rem;
+  box-shadow: 0.125rem 0.25rem 0.5rem var(--card-shadow);
+  transform-origin: 50% 4px;
+}
+
+.paper-sheet:active .paper-sway {
+  translate: 0 1px;
+}
+
+.illustration-placeholder {
+  background:
+    radial-gradient(
+      circle at 72% 32%,
+      color-mix(in oklch, var(--paper-muted) 30%, transparent) 0 9%,
+      transparent 9.5%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 28% 105%,
+      color-mix(in oklch, var(--paper-muted) 22%, transparent) 0 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 78% 105%,
+      color-mix(in oklch, var(--paper-muted) 14%, transparent) 0 99%,
+      transparent 100%
+    ),
+    var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paper-sheet:hover .paper-sway {
+    box-shadow: 0.25rem 0.5rem 0.875rem var(--card-shadow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .paper-sheet:hover .paper-sway {
+      animation: flutter var(--duration-wobble) var(--ease-wobble);
+    }
+  }
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(4.5deg);
+  }
+  38% {
+    transform: rotate(-3.5deg);
+  }
+  58% {
+    transform: rotate(2deg);
+  }
+  80% {
+    transform: rotate(-0.8deg);
+  }
+}
+
+/*
+ * Project detail dialog (phase 3 spec, section 5.3): a wide sheet of the same
+ * paper. `translate` centres it, so `transform` is free for the opening.
+ */
+.dialog-scrim {
+  background: var(--scrim);
+}
+
+.dialog-sheet {
+  /* The paper is light in both themes, so its accents are dark in both. */
+  --primary: var(--pin);
+  --ring: var(--paper-foreground);
+  --border: color-mix(in oklab, var(--paper-foreground) 30%, transparent);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(48rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  box-shadow: 0 1.125rem 2.5rem var(--card-shadow);
+  translate: -50% -50%;
+  rotate: -0.4deg;
+  container-type: inline-size;
+}
+
+.dialog-sheet::before {
+  left: calc(50% - 0.4375rem);
+}
+
+/* Instant focus rings and state changes on the paper's controls. */
+.dialog-sheet button,
+.dialog-sheet a {
+  transition: none;
+}
+
+.dialog-sheet button:focus-visible,
+.dialog-sheet a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.dialog-close {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  right: 0.5rem;
+  border-color: var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.dialog-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1rem 0;
+}
+
+.dialog-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Stays on screen while a long project scrolls under it. */
+.dialog-nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px dashed var(--border);
+  background: var(--paper);
+}
+
+@container (min-width: 40rem) {
+  .dialog-scroll {
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .dialog-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Keeps clear of the close button in the corner. */
+  .dialog-meta {
+    padding-right: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-sheet {
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      transform var(--duration-base) var(--ease-standard);
+  }
+
+  .dialog-scrim {
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+}
+
+.dialog-sheet[data-starting-style],
+.dialog-sheet[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.dialog-scrim[data-starting-style],
+.dialog-scrim[data-ending-style] {
+  opacity: 0;
+}
+
 /* Hero: art above the text on mobile, to its right on desktop. */
 .hero-art {
   position: relative;
-  height: 13.75rem;
+  /* A little taller on wide phones, so the painting can still be slid. */
+  height: max(13.75rem, min(59.6vw - 0.75rem, 16rem));
+  container-type: size;
   pointer-events: none;
-  mask-image: linear-gradient(transparent, black 30%);
+  /* How far the painting is raised from the bottom of the frame. */
+  --hero-lift: 1rem;
+  /* Both faded edges: the top (the left on desktop) and the bottom. */
+  mask-image:
+    linear-gradient(transparent, black 30%),
+    linear-gradient(
+      to top,
+      transparent var(--hero-lift),
+      black calc(var(--hero-lift) + 8%)
+    );
+  mask-composite: intersect;
+}
+
+/*
+ * Phones: the bike parks 62% across and 30px above the bottom of this frame.
+ * Raise the painting and slide it so that spot is on the paving below the
+ * shop: 58.5% of the painted width, or 104cqh (2400 x 1349 at this height).
+ */
+.hero-art img {
+  object-fit: cover;
+  object-position: calc(
+      -1 * clamp(0px, 104cqh - 62cqw, max(0px, 177.9cqh - 100cqw))
+    )
+    calc(100% - var(--hero-lift));
+}
+
+/* One painting per theme; the night one carries a layer of lamp light. */
+.hero-art-night,
+.hero-art-lights,
+.dark .hero-art-day {
+  display: none;
+}
+
+.dark .hero-art-night,
+.dark .hero-art-lights {
+  display: block;
 }
 
 /* The 5rem gap lets the road swing into the right lane before the text. */
@@ -501,16 +964,65 @@
     margin-right: 3%;
   }
 
+  .notice-board {
+    width: min(44rem, 58%);
+  }
+
+  .notice-board[data-side="left"] {
+    margin-left: 3%;
+  }
+
+  .notice-board[data-side="right"] {
+    margin-right: 3%;
+  }
+
+  .notice-board-frame {
+    margin-inline: 0.625rem;
+    padding: 1.75rem 1.25rem 1.5rem;
+    border-width: 0.625rem;
+    border-top-width: 0.5rem;
+  }
+
+  .board-paper {
+    margin-inline: 4%;
+    padding: 1.5rem;
+  }
+
   .hero-art {
     position: absolute;
     inset: 0 0 0 auto;
     width: 58%;
     height: auto;
-    mask-image: linear-gradient(to right, transparent, black 26%);
+    --hero-lift: 0px;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent var(--hero-fade-from),
+        black var(--hero-fade-to)
+      ),
+      linear-gradient(
+        to top,
+        transparent var(--hero-lift),
+        black calc(var(--hero-lift) + 12%)
+      );
   }
 
+  /*
+   * The bike parks 27.6% across this frame (58% across the island). Slide the
+   * painting so that spot is 43.8% across it, on the paved lot, and as much of
+   * the street on the right as that allows stays in view. 77.9cqh is 43.8% of
+   * the painted width, 177.9cqh (2400 x 1349 at the frame's height).
+   */
+  .hero-art img {
+    object-position: calc(
+        -1 * clamp(0px, 77.9cqh - 27.6cqw, max(0px, 177.9cqh - 100cqw))
+      )
+      calc(100% - var(--hero-lift));
+  }
+
+  /* 3rem on top keeps the greeting off the island's rounded corner. */
   .hero-column {
-    padding: 2rem 0 2rem 3%;
+    padding: 3rem 0 1rem 3%;
   }
 
   .hero-text {
@@ -541,6 +1053,20 @@
   }
 }
 
+/*
+ * Short desktop windows (a phone held sideways): the hero is much taller than
+ * the screen and the bike is pushed up to stay in view. End the painting at the
+ * fold, so the bike still parks on the shore and not on the sea, and raise it
+ * a little more to clear the wall under the stairs.
+ */
+@media (min-width: 48rem) and (max-height: 32rem) {
+  .hero-art {
+    bottom: auto;
+    height: calc(100svh - var(--sea-top));
+    --hero-lift: 1.5rem;
+  }
+}
+
 /* Road, lamps, decor and scenery slots, drawn from the measured layout. */
 .island-overlay {
   position: absolute;
@@ -550,11 +1076,50 @@
   pointer-events: none;
 }
 
+/*
+ * Night tint of a zone (phase 3 spec, section 7.7): over its paving, road and
+ * decor, under the paintings, lamps and content. Fades like the paving.
+ */
+.night-overlay {
+  position: absolute;
+  background-color: var(--night-overlay);
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+}
+
 .vignette {
   position: absolute;
   border-radius: 2.5rem;
   background: var(--vignette-placeholder);
   mask-image: radial-gradient(ellipse at center, black 45%, transparent 72%);
+}
+
+/*
+ * Painted slots swap files by theme like the Hero. The buildings fill most of
+ * the frame, so the fade starts later than on the placeholders, and a second
+ * fade takes the pale paving above the roofs.
+ */
+.vignette-painted {
+  background: none;
+  mask-image:
+    radial-gradient(ellipse at center, black 58%, transparent 72%),
+    linear-gradient(transparent 3%, black 22%);
+  mask-composite: intersect;
+}
+
+.vignette img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.vignette-night,
+.vignette-lights,
+.dark .vignette-day {
+  display: none;
+}
+
+.dark .vignette-night,
+.dark .vignette-lights {
+  display: block;
 }
 
 .lamp {
@@ -574,14 +1139,37 @@
   animation: flicker 3s ease-in-out infinite alternate;
 }
 
-/* (left, top) is the foot of the tree or house. */
+/*
+ * (left, top) is the foot of the tree or house. Without max-content the box
+ * shrinks near the right edge, and preflight's max-width: 100% shrinks the
+ * painting with it.
+ */
 .decor {
   position: absolute;
+  width: max-content;
   transform: translate(-50%, -100%);
 }
 
 .decor-shape {
   transform-origin: 50% 100%;
+}
+
+/* Above the ground shadow, which is positioned. */
+.decor-painted {
+  position: relative;
+}
+
+/*
+ * Ellipse at the foot of a painted tree or shop. Light comes from the top left,
+ * so it leans right by a tenth of the box.
+ */
+.decor-ground {
+  position: absolute;
+  bottom: -8%;
+  left: 25%;
+  width: 70%;
+  height: 16%;
+  background: radial-gradient(closest-side, var(--ground-shadow), transparent);
 }
 
 .decor-sway {
@@ -637,6 +1225,11 @@
   left: 0;
   transform-origin: 50% 85%;
   will-change: transform;
+}
+
+/* The sprite is painted for daylight; the night token dims it, never animated. */
+.bike-frame {
+  filter: brightness(var(--bike-night-dim));
 }
 
 html[data-tab-hidden] .decor-shape,

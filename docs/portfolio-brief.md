@@ -17,6 +17,7 @@
 > **Đổi concept ngày 2026-12-13 (D20).** Bản cũ (khung kính cố định, đường viền chạy quanh trang, xe chạy 1,5 vòng) đã bỏ.
 
 - **Cả trang web là một hòn đảo dọc**, vẽ theo **phong cách anime, nhìn từ trên cao**, tươi sáng: trời xanh, mây trắng, biển trong. Biển bao quanh đảo (thấy ở trên, dưới, và hai bên trên desktop).
+- **Chủ đề art (D33): thành phố biển Nhật kiểu Shonan** trên đảo: nhiều tòa nhà, xe đỗ, phố ven biển; không phải thị trấn nông thôn.
 - Đảo chia thành các khu, mỗi khu gắn với một phần nội dung. Nền đảo **cuộn cùng nội dung**.
 - Một **con đường uốn lượn** chạy từ bãi biển ở Hero xuống tới ngôi nhà ở cuối trang. Nhân vật chibi Tín lái chiếc **Kawasaki Z2 (Z750RS) đời 1973 màu đỏ** chạy trên con đường này theo tiến độ cuộn.
 - Ảnh tham chiếu chỉ dùng cho vibe, màu sắc và phong cảnh; hòn đảo sẽ tự thiết kế.
@@ -103,6 +104,8 @@ Quy tắc hành vi:
 
 ### 3.2 Section công ty
 
+> **Cách hiện đã đổi (D29):** mỗi công ty là một bảng thông báo gỗ; project là tờ giấy (ảnh, tên, một dòng impact), chi tiết nằm trong dialog.
+
 - Mỗi section gồm: tên công ty, vai trò, thời gian, stack.
 - Có 2–4 project; hiện tại dùng mock data.
 - Mỗi project gồm: tên, mô tả ngắn, phần mình làm, **impact (ưu tiên có số liệu)**, stack.
@@ -117,7 +120,7 @@ Quy tắc hành vi:
 ### 3.3 Đa ngôn ngữ
 
 - Giai đoạn 1: VI + EN. Sau này thêm KO + JA.
-- Dùng i18n từ đầu (ví dụ `next-intl`). **Không có chữ nằm trong ảnh asset.**
+- Dùng i18n từ đầu (ví dụ `next-intl`). **Chữ trong ảnh asset chỉ là trang trí bằng tiếng Anh (D30).**
 - Font KO/JA rất nặng, cần subset khi tới giai đoạn đó.
 
 ## 4. Kiến trúc kỹ thuật
@@ -194,6 +197,10 @@ Quy tắc hành vi:
 
 ## 7. Pipeline tạo asset bằng AI (ưu tiên miễn phí)
 
+> **Đã chốt sau đợt 3 (D32, D30), thay các chỗ khác trong mục này:** Gemini (Nano Banana) là công cụ chính; ảnh được có chữ trang trí tiếng Anh theo D30; upscale bằng Real-ESRGAN. Quy trình thực tế ở [assets.md](assets.md), mục "Quy trình".
+>
+> **Đợt 4:** chủ dự án sẽ gửi link asset miễn phí trên các store, để dùng lại thay vì tạo mọi thứ.
+
 Máy hiện tại: GTX 1650 4GB, chỉ dùng cho việc nhẹ.
 
 | Bước | Công cụ | Chạy ở đâu |
@@ -205,7 +212,7 @@ Máy hiện tại: GTX 1650 4GB, chỉ dùng cho việc nhẹ.
 | 5. Xóa nền | rembg / BiRefNet (MIT) | Máy local (CPU) |
 | 6. Upscale | Real-ESRGAN (model anime) | Máy local |
 
-> Prompt luôn ghi "không chữ, không biển hiệu có ký tự, không vẽ đường". Cụm cảnh và tranh lớn làm mờ mép (mask) khi xuất ảnh.
+> Prompt luôn ghi "không vẽ đường". Chữ trong ảnh theo D30: tranh cảnh được có chữ trang trí tiếng Anh; ảnh project, bản đồ, texture, cây và xe ghi "không chữ". Cụm cảnh và tranh lớn làm mờ mép (mask) khi xuất ảnh.
 > Ghi chú: kiểm tra watermark hiển thị của các app; đọc điều khoản Kaggle về chạy web UI; tránh RMBG-2.0 (giấy phép phi thương mại).
 
 ## 8. Lộ trình

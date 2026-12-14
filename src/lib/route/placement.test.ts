@@ -9,6 +9,7 @@ import {
   placeDecor,
   placeLamps,
   vignetteSlots,
+  zoneOf,
 } from "./placement"
 import { DESKTOP, MOBILE } from "./route-fixtures"
 
@@ -132,4 +133,25 @@ test("vignette slots: none on mobile, narrow ones dropped", () => {
   for (const slot of kept) {
     expect(slot.right - slot.left).toBeGreaterThanOrEqual(220)
   }
+})
+
+const zones = [
+  { name: "park", rect: { left: 0, top: 100, right: 900, bottom: 600 } },
+  { name: "market", rect: { left: 0, top: 600, right: 900, bottom: 1400 } },
+] as const
+
+test("zoneOf names the zone that holds y", () => {
+  expect(zoneOf(900, [...zones])).toBe("market")
+})
+
+test("zoneOf: a zone owns its top edge, not its bottom edge", () => {
+  expect(zoneOf(600, [...zones])).toBe("market")
+  expect(zoneOf(599.5, [...zones])).toBe("park")
+  expect(zoneOf(100, [...zones])).toBe("park")
+})
+
+test("zoneOf is null outside every zone", () => {
+  expect(zoneOf(99, [...zones])).toBeNull()
+  expect(zoneOf(1400, [...zones])).toBeNull()
+  expect(zoneOf(0, [])).toBeNull()
 })

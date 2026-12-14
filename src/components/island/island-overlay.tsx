@@ -3,19 +3,31 @@
 import { useEffect, useRef, useState } from "react"
 
 import { SMOKE } from "@/lib/route/config"
+import type { ZoneName } from "@/lib/route/types"
 
-import { BikeSprite } from "./bike-sprite"
-import { DecorShape } from "./decor-shape"
+import { DecorShape, type DecorArt } from "./decor-shape"
 import { measureIsland } from "./measure"
 import { createRide } from "./ride"
 import { buildScene, type Scene } from "./scene"
+
+type ZoneArt = Partial<Record<ZoneName, React.ReactNode>>
 
 /**
  * Everything drawn from the real card positions: the road, lamps, decor,
  * scenery slots and the bike. Purely decorative, rendered after hydration,
  * out of flow.
+ * `art` holds the paintings and `bike` the rider's sprite, rendered on the
+ * server so that their import data stays out of the client bundle; `decorArt` is URLs only, for the same reason.
  */
-export function IslandOverlay() {
+export function IslandOverlay({
+  art,
+  decorArt,
+  bike: bikeArt,
+}: {
+  art: ZoneArt
+  decorArt: DecorArt
+  bike: React.ReactNode
+}) {
   const root = useRef<HTMLDivElement>(null)
   const bike = useRef<HTMLDivElement>(null)
   const sprite = useRef<HTMLDivElement>(null)
@@ -90,7 +102,7 @@ export function IslandOverlay() {
 
   return (
     <div ref={root} className="island-overlay" aria-hidden="true">
-      {scene && <SceneLayers scene={scene} />}
+      {scene && <SceneLayers scene={scene} art={art} decorArt={decorArt} />}
       <div ref={smoke} data-smoke>
         {Array.from({ length: SMOKE.pool }, (_, index) => (
           <span key={index} className="puff" />
@@ -105,31 +117,27 @@ export function IslandOverlay() {
         className="bike"
       >
         <div ref={sprite} className="bike-sprite">
-          <BikeSprite />
+          {bikeArt}
         </div>
       </div>
     </div>
   )
 }
 
-function SceneLayers({ scene }: { scene: Scene }) {
+function SceneLayers({
+  scene,
+  art,
+  decorArt,
+}: {
+  scene: Scene
+  art: ZoneArt
+  decorArt: DecorArt
+}) {
   const { width, height, roadWidth, layout, d } = scene
 
+  // Later siblings paint on top: the night tint covers only what precedes it.
   return (
     <>
-      {scene.vignettes.map((slot) => (
-        <div
-          key={slot.top}
-          data-vignette
-          className="vignette"
-          style={{
-            left: slot.left,
-            top: slot.top,
-            width: slot.right - slot.left,
-            height: slot.bottom - slot.top,
-          }}
-        />
-      ))}
       <svg
         data-road
         aria-hidden="true"
@@ -161,6 +169,58 @@ function SceneLayers({ scene }: { scene: Scene }) {
           className="stroke-road-line"
         />
       </svg>
+      {scene.decor.map((item, index) => (
+        <span
+          key={index}
+          data-decor={item.kind}
+          // Not data-zone: that marks the zones measureIsland reads.
+          data-decor-zone={item.zone}
+          className="decor"
+          style={{ left: item.x, top: item.y }}
+        >
+          <DecorShape
+            kind={item.kind}
+            zone={item.zone}
+            variant={item.variant}
+            art={decorArt}
+            size={item.size}
+            sway={item.sway}
+            delay={item.delay}
+          />
+        </span>
+      ))}
+      {scene.artZones.map(({ name, rect }) => (
+        <div
+          key={name}
+          data-night-overlay
+          className="night-overlay"
+          style={{
+            left: rect.left,
+            top: rect.top,
+            width: rect.right - rect.left,
+            height: rect.bottom - rect.top,
+          }}
+        />
+      ))}
+      {scene.vignettes.map((slot) => {
+        const painting = slot.zone && art[slot.zone]
+        return (
+          <div
+            key={slot.top}
+            // Not data-zone: that marks the zones measureIsland reads.
+            data-vignette={slot.zone ?? ""}
+            className={painting ? "vignette vignette-painted" : "vignette"}
+            style={{
+              left: slot.left,
+              top: slot.top,
+              width: slot.right - slot.left,
+              height: slot.bottom - slot.top,
+            }}
+          >
+            {painting}
+          </div>
+        )
+      })}
       {scene.lamps.map((lamp, index) => (
         <span
           key={index}
@@ -168,21 +228,6 @@ function SceneLayers({ scene }: { scene: Scene }) {
           className="lamp"
           style={{ left: lamp.x, top: lamp.y }}
         />
-      ))}
-      {scene.decor.map((item, index) => (
-        <span
-          key={index}
-          data-decor={item.kind}
-          className="decor"
-          style={{ left: item.x, top: item.y }}
-        >
-          <DecorShape
-            kind={item.kind}
-            size={item.size}
-            sway={item.sway}
-            delay={item.delay}
-          />
-        </span>
       ))}
     </>
   )

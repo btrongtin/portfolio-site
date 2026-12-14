@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime dọc, nhìn từ trên cao. Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường uốn lượn từ Hero xuống tới ngôi nhà cuối trang, theo tiến độ cuộn (D20).
+Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime dọc, nhìn từ trên cao; trên đảo là thành phố biển Nhật kiểu Shonan (D33). Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường uốn lượn từ Hero xuống tới ngôi nhà cuối trang, theo tiến độ cuộn (D20).
 
 **Ưu tiên số một:** nhà tuyển dụng đọc được thông tin trong ~30 giây. Hiệu ứng phải nhẹ và không được làm chậm trang. Khi phải chọn giữa nội dung/hiệu năng và hiệu ứng, chọn nội dung/hiệu năng.
 
@@ -22,7 +22,8 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 ## Trạng thái hiện tại
 
 - Đợt 1 (nền móng) xong. Concept đã đổi sang **đảo dọc** (D20), giữ code đợt 1 (D21). Lộ trình mới ở D26.
-- Đợt 2 (greybox đảo dọc) xong. Kế tiếp: **đợt 3, thử art**.
+- Đợt 2 (greybox đảo dọc) xong.
+- Đợt 3 (thử art) xong. Kế tiếp: đợt 4. Đợt 3: spec `docs/superpowers/specs/2026-12-13-art-trial-design.md`, plan `docs/superpowers/plans/2026-12-13-art-trial.md`.
 
 ## Stack
 
@@ -58,7 +59,7 @@ npm run format     # Prettier
 
 ### Nội dung và i18n
 
-- **Không có chữ nằm trong ảnh asset.** Mọi chữ hiển thị đi qua `next-intl`, có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`.
+- **Mọi chữ hiển thị đi qua `next-intl`** (trừ chữ trang trí nằm trong ảnh), có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`. Chữ trong ảnh asset chỉ là trang trí cảnh bằng tiếng Anh, không chứa thông tin nội dung, thương hiệu hay logo (D30); ảnh project, bản đồ, texture, cây và xe không có chữ.
 - Không dùng dấu chấm giữa (U+00B7) để nối các phần chữ; dùng dấu phẩy, dấu hai chấm hoặc tách dòng (D28).
 - Nội dung (công ty, project, link CV, email, mạng xã hội) nằm trong file cấu hình/dữ liệu có kiểu TypeScript, **không hard-code trong component**.
 - Dữ liệu mock gắn cờ `isMock`. Trong giai đoạn dev chưa chặn. Cơ chế chặn khi deploy production sẽ thêm trước khi ra mắt (D9).
@@ -87,7 +88,7 @@ npm run format     # Prettier
 - Dừng mọi vòng `requestAnimationFrame` và loop khi tab bị ẩn (`visibilitychange`).
 - Lắng nghe scroll ở chế độ passive. Gom việc cập nhật vào một vòng rAF, không đọc layout bên trong handler scroll.
 - Hiệu ứng scroll-driven bằng CSS phải có fallback: trình duyệt không hỗ trợ thì nội dung vẫn hiện bình thường.
-- Ngân sách: LCP < 2,5s trên 4G; ảnh nền ban đầu ≤ ~400KB mỗi bố cục; JS ≤ ~100KB gzip (D5).
+- Ngân sách: LCP < 2,5s trên 4G; ảnh nền ban đầu ≤ ~400KB mỗi bố cục; JS ≤ ~190KB gzip tới hết đợt 4, tối ưu ở đợt 5 (D31).
 - Ảnh đi qua `next/image`, trừ texture nền lặp lại của các khu (CSS `background-image`, D25). Ảnh đúng theme tải trước, ảnh của theme còn lại và ảnh các khu bên dưới tải lazy.
 
 ### Xe và đường

@@ -2,7 +2,7 @@ import { houseBody, type RouteInput } from "./build-route"
 import { LAMPS, VIGNETTE } from "./config"
 import { distanceToRect, expandRect, rectsIntersect } from "./geometry"
 import { pointAtArc, tangentAtArc } from "./path"
-import type { Point, Rect, Sample } from "./types"
+import type { Point, Rect, Sample, ZoneName } from "./types"
 
 /** Small seeded generator, so decor keeps its place between loads. */
 export function mulberry32(seed: number): () => number {
@@ -120,6 +120,15 @@ export function placeDecor(opts: {
     items.push(item)
   }
   return items
+}
+
+/** The zone holding `y`: its top edge counts, its bottom edge does not. */
+export function zoneOf(
+  y: number,
+  zones: { name: ZoneName; rect: Rect }[]
+): ZoneName | null {
+  const zone = zones.find(({ rect }) => rect.top <= y && y < rect.bottom)
+  return zone?.name ?? null
 }
 
 /*

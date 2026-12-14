@@ -43,10 +43,12 @@ Mảng `companies` xếp từ cũ đến mới; thứ tự này cũng là thứ 
 | `contribution` | Phần mình làm (`Localized`) |
 | `impact` | Kết quả (`Localized`), được nhấn mạnh nhất trên card |
 | `stack` | Công nghệ của project |
-| `visibility` | `public` bắt buộc có `url` (https). `private` không có `url`, có thể có `illustration: { src, alt }` |
+| `visibility` | `public` bắt buộc có `url` (https). `private` không có `url`, có thể có `illustration` (ảnh import tĩnh, kiểu `StaticImageData`) |
 | `isMock` | Xem mục 5 |
 
-> `illustration` đã có trong kiểu dữ liệu nhưng card chưa hiển thị ảnh: hiện luôn là khung trống có nhãn. Khi có ảnh thật cần sửa `src/components/sections/project-card.tsx`.
+> Ảnh do `src/components/sections/project-picture.tsx` hiển thị, trên tờ giấy ở bảng và trong dialog. Có `illustration` thì hiện qua `next/image`, khung 4:3 (cắt `object-cover`), `alt=""`. Không có (kể cả mọi project `public`) thì hiện khối placeholder 4:3. Cả hai trường hợp đều có nhãn *Ảnh minh họa* / *Illustration*. Thêm ảnh chỉ cần import file và gán vào `illustration` trong dữ liệu.
+>
+> D41: hiện mọi project dùng placeholder. Về sau chủ dự án tự code giao diện mock rồi chụp lại (trông như phần mềm thật, không theo phong cách anime). Vẫn giữ nhãn và luật NDA ở mục 4: mock không mô phỏng UI, luồng hay dữ liệu của sản phẩm thật.
 
 ### Profile
 

@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
+import { resolveTheme, THEME_STORAGE_KEY } from "./theme"
 import {
   applyInitialTheme,
-  resolveTheme,
-  THEME_STORAGE_KEY,
+  heroPreloadScript,
+  isNightAtLoad,
   themeInitScript,
-} from "./theme"
+} from "./theme-init"
 
 const root = document.documentElement
 
@@ -49,7 +50,7 @@ describe("applyInitialTheme", () => {
     setHour(hour)
     if (stored !== null) localStorage.setItem(THEME_STORAGE_KEY, stored)
 
-    applyInitialTheme()
+    applyInitialTheme(isNightAtLoad)
 
     const night = resolveTheme(stored, hour) === "night"
     expect(root.classList.contains("dark")).toBe(night)
@@ -62,7 +63,7 @@ describe("applyInitialTheme", () => {
       throw new Error("blocked")
     })
 
-    expect(() => applyInitialTheme()).not.toThrow()
+    expect(() => applyInitialTheme(isNightAtLoad)).not.toThrow()
     expect(root.classList.contains("dark")).toBe(true)
   })
 
@@ -73,6 +74,50 @@ describe("applyInitialTheme", () => {
     new Function(themeInitScript)()
 
     expect(root.classList.contains("dark")).toBe(true)
+  })
+})
+
+// The painted Hero is the LCP image: its preload is picked with the theme.
+describe("hero preload", () => {
+  const preloads = () => [
+    ...document.head.querySelectorAll('link[rel="preload"][as="image"]'),
+  ]
+
+  beforeEach(() => {
+    root.setAttribute("data-hero-day", "/day-a 640w, /day-b 1200w")
+    root.setAttribute("data-hero-night", "/night-a 640w, /night-b 1200w")
+    root.setAttribute("data-hero-sizes", "100vw")
+  })
+
+  afterEach(() => {
+    for (const name of ["data-hero-day", "data-hero-night", "data-hero-sizes"])
+      root.removeAttribute(name)
+    for (const link of preloads()) link.remove()
+  })
+
+  it.each([
+    ["day", "/day-a 640w, /day-b 1200w"],
+    ["night", "/night-a 640w, /night-b 1200w"],
+  ])("preloads only the %s painting", (stored, srcset) => {
+    localStorage.setItem(THEME_STORAGE_KEY, stored)
+
+    new Function(heroPreloadScript)()
+
+    expect(preloads()).toHaveLength(1)
+    const [link] = preloads()
+    expect(link.getAttribute("imagesrcset")).toBe(srcset)
+    expect(link.getAttribute("imagesizes")).toBe("100vw")
+    expect(link.getAttribute("fetchpriority")).toBe("high")
+    expect(link.hasAttribute("href")).toBe(false)
+  })
+
+  it("does nothing without the paintings on <html>", () => {
+    root.removeAttribute("data-hero-day")
+    localStorage.setItem(THEME_STORAGE_KEY, "day")
+
+    new Function(heroPreloadScript)()
+
+    expect(preloads()).toHaveLength(0)
   })
 })
 

@@ -232,13 +232,13 @@ test.describe("narrow viewport", () => {
 
 test("private project placeholder", async ({ page }) => {
   await page.goto("/vi")
-  const cards = page.locator('[data-project-visibility="private"]')
-  await expect(cards).toHaveCount(9)
-  for (const card of await cards.all()) {
-    await expect(card).toContainText(vi.project.illustration)
-    await expect(card.getByRole("link", { name: vi.project.view })).toHaveCount(
-      0
-    )
+  const sheets = page.locator("button[data-project]")
+  await expect(sheets).toHaveCount(9)
+  for (const sheet of await sheets.all()) {
+    await expect(sheet).toContainText(vi.project.illustration)
+    await expect(
+      sheet.getByRole("link", { name: vi.project.view })
+    ).toHaveCount(0)
   }
 })
 

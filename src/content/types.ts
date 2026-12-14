@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image"
+
 export const locales = ["vi", "en"] as const
 export type Locale = (typeof locales)[number]
 export type Localized = Record<Locale, string>
@@ -19,7 +21,7 @@ export type PublicProject = ProjectBase & { visibility: "public"; url: string }
 
 export type PrivateProject = ProjectBase & {
   visibility: "private"
-  illustration?: { src: string; alt: Localized }
+  illustration?: StaticImageData
 }
 
 export type Project = PublicProject | PrivateProject

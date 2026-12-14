@@ -41,7 +41,12 @@
     "contribution": "Phần mình làm",
     "impact": "Kết quả",
     "view": "Xem dự án",
-    "illustration": "Ảnh minh họa"
+    "illustration": "Ảnh minh họa",
+    "open": "Xem chi tiết {name}",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "position": "{current} / {total}",
+    "close": "Đóng"
   },
   "foreword": {
     "title": "Lời tựa",
@@ -55,7 +60,8 @@
     "linkedin": "LinkedIn"
   },
   "footer": {
-    "copyright": "© {year} Tín"
+    "copyright": "© {year} Tín",
+    "aiCredit": "Tranh minh họa được tạo bằng AI (Gemini)"
   },
   "meta": {
     "title": "Tín, Frontend Engineer",
@@ -68,13 +74,5 @@
   "notFound": {
     "title": "Không tìm thấy trang này",
     "back": "Về trang chủ"
-  },
-  "zones": {
-    "park": "Công viên: bản đồ hành trình",
-    "market": "Chặng 1: Phố chợ",
-    "fun": "Chặng 2: Khu vui chơi",
-    "city": "Chặng 3: Thành phố",
-    "build": "Công trường: chặng tiếp theo",
-    "home": "Về nhà"
   }
 }

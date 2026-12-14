@@ -88,7 +88,7 @@ export const DECOR: {
 export const ZONE_TREE_RATIO: Record<ZoneName, number> = {
   beach: 0.7,
   park: 0.85,
-  market: 0.35,
+  market: 0.65,
   fun: 0.5,
   city: 0.25,
   build: 0.5,
@@ -106,3 +106,6 @@ export const SHAKE = {
 }
 
 export const VIGNETTE = { gap: 24, edge: 24, minWidth: 220 }
+
+/* Zones with painted scenery; the others keep the placeholders. */
+export const ART_ZONES: readonly ZoneName[] = ["market"]

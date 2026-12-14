@@ -1,0 +1,49 @@
+{
+  "frame": {
+    "width": 288,
+    "height": 248
+  },
+  "ground": 240,
+  "layers": [
+    {
+      "id": "wheel-rear",
+      "file": "wheel-rear.webp",
+      "x": 5,
+      "y": 150,
+      "width": 87,
+      "height": 88
+    },
+    {
+      "id": "wheel-front",
+      "file": "wheel-front.webp",
+      "x": 196,
+      "y": 148,
+      "width": 92,
+      "height": 93
+    },
+    {
+      "id": "body",
+      "file": "body.webp",
+      "x": 0,
+      "y": 53,
+      "width": 274,
+      "height": 166
+    },
+    {
+      "id": "rider",
+      "file": "rider.webp",
+      "x": 83,
+      "y": 9,
+      "width": 100,
+      "height": 192
+    },
+    {
+      "id": "hair",
+      "file": "hair.webp",
+      "x": 91,
+      "y": 52,
+      "width": 32,
+      "height": 23
+    }
+  ]
+}

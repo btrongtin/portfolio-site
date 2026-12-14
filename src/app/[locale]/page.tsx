@@ -1,11 +1,11 @@
 import { use } from "react"
-import { useTranslations } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
 import { HeroArt } from "@/components/island/hero-art"
 import { HomeHouse } from "@/components/island/home-house"
 import { Island } from "@/components/island/island"
 import { IslandCard } from "@/components/island/island-card"
+import { NoticeBoard } from "@/components/island/notice-board"
 import { Zone } from "@/components/island/zone"
 import { CompanySection } from "@/components/sections/company-section"
 import { ContactSection } from "@/components/sections/contact-section"
@@ -27,8 +27,6 @@ const COMPANY_PLACES: Record<
 }
 
 function IslandContent() {
-  const zones = useTranslations("zones")
-
   return (
     <Island>
       <Zone name="beach">
@@ -41,7 +39,7 @@ function IslandContent() {
       </Zone>
       <Zone name="park">
         <div className="island-column">
-          <IslandCard side="left" label={zones("park")}>
+          <IslandCard side="left">
             <JourneySection />
           </IslandCard>
         </div>
@@ -51,23 +49,23 @@ function IslandContent() {
         return (
           <Zone key={company.id} name={zone}>
             <div className="island-column">
-              <IslandCard side={side} label={zones(zone)}>
+              <NoticeBoard side={side}>
                 <CompanySection company={company} />
-              </IslandCard>
+              </NoticeBoard>
             </div>
           </Zone>
         )
       })}
       <Zone name="build">
         <div className="island-column">
-          <IslandCard side="left" label={zones("build")}>
+          <IslandCard side="left">
             <ForewordSection />
           </IslandCard>
         </div>
       </Zone>
       <Zone name="home">
         <div className="island-column home-row">
-          <IslandCard side="right" label={zones("home")}>
+          <IslandCard side="right">
             <ContactSection />
           </IslandCard>
           <HomeHouse />

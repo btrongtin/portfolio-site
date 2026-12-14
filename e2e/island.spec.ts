@@ -1,7 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import vi from "../messages/vi.json" with { type: "json" }
-
 const DESKTOP = { width: 1440, height: 900 }
 const MOBILE = { width: 390, height: 844 }
 
@@ -123,8 +121,10 @@ test.describe("layout", () => {
         }
       })
 
-      test("zone labels", async ({ page }) => {
-        await expect(cards(page).nth(1)).toContainText(vi.zones.market)
+      test("no zone labels", async ({ page }) => {
+        for (const label of ["Chặng 1", "Công viên:", "Về nhà"]) {
+          await expect(island(page)).not.toContainText(label)
+        }
       })
     })
   }
@@ -356,7 +356,7 @@ async function settleBike(page: Page) {
 }
 
 async function expectBikeInViewport(page: Page) {
-  const box = (await bike(page).locator("svg").boundingBox())!
+  const box = (await bike(page).locator(".bike-sprite").boundingBox())!
   const view = page.viewportSize()!
   expect(box.x).toBeGreaterThanOrEqual(0)
   expect(box.y).toBeGreaterThanOrEqual(0)
@@ -385,6 +385,31 @@ async function expectParkedAtDoor(page: Page) {
   const towardsDoor = page.viewportSize()!.width >= 768 ? "-1" : "1"
   await expect(bike(page)).toHaveAttribute("data-facing", towardsDoor)
 }
+
+/** Fakes the tab going to the background or coming back. */
+const setHidden = (page: Page, hidden: boolean) =>
+  page.evaluate((value) => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      get: () => value,
+    })
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: () => (value ? "hidden" : "visible"),
+    })
+    document.dispatchEvent(new Event("visibilitychange"))
+  }, hidden)
+
+/** Play states of the CSS loops; the scripted tree shakes are not loops. */
+const loopStates = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((elements) =>
+    elements.flatMap((element) =>
+      element
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSAnimation)
+        .map((animation) => animation.playState)
+    )
+  )
 
 test.describe("bike", () => {
   test.use({ viewport: DESKTOP })
@@ -522,21 +547,9 @@ test.describe("bike", () => {
 
   test("pauses when the tab is hidden", async ({ page }) => {
     await openBike(page)
-    const setHidden = (hidden: boolean) =>
-      page.evaluate((value) => {
-        Object.defineProperty(document, "hidden", {
-          configurable: true,
-          get: () => value,
-        })
-        Object.defineProperty(document, "visibilityState", {
-          configurable: true,
-          get: () => (value ? "hidden" : "visible"),
-        })
-        document.dispatchEvent(new Event("visibilitychange"))
-      }, hidden)
     const html = page.locator("html")
 
-    await setHidden(true)
+    await setHidden(page, true)
     await expect(html).toHaveAttribute("data-tab-hidden", "")
     const parked = await bikeOrigin(page)
     await scrollToRatio(page, 0.2)
@@ -546,10 +559,32 @@ test.describe("bike", () => {
     const scrolled = await page.evaluate(() => window.scrollY)
     expect(Math.abs(moved.y + scrolled - parked.y)).toBeLessThanOrEqual(1)
 
-    await setHidden(false)
+    await setHidden(page, false)
     await expect(html).not.toHaveAttribute("data-tab-hidden")
     await settleBike(page)
     expect((await bikeOrigin(page)).y).toBeGreaterThan(moved.y + 100)
+  })
+
+  test("CSS loops pause when the tab is hidden", async ({ page }) => {
+    // The lamps only flicker at night.
+    await page.addInitScript(() => localStorage.setItem("theme", "night"))
+    await openBike(page)
+    const loops = [".decor-sway", ".lamp"]
+    const expectLoops = async (state: AnimationPlayState) => {
+      for (const selector of loops) {
+        const states = await loopStates(page, selector)
+        expect(states.length).toBeGreaterThan(0)
+        expect(new Set(states)).toEqual(new Set([state]))
+      }
+    }
+
+    await setHidden(page, true)
+    await expect(page.locator("html")).toHaveAttribute("data-tab-hidden", "")
+    await expectLoops("paused")
+
+    await setHidden(page, false)
+    await expect(page.locator("html")).not.toHaveAttribute("data-tab-hidden")
+    await expectLoops("running")
   })
 
   test("no console errors", async ({ page }) => {
