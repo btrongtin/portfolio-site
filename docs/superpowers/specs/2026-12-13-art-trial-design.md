@@ -261,6 +261,30 @@ characters, no brand names, no logos, no watermark.
 | S10 | `bike-no-rider.png`, `bike-rider.png`, `bike-no-wheels.png`, `bike-rider-no-hair.png` | giữ nguyên | bike-full | Sửa từ S9 để tách lớp |
 | S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | 4:3 | style-ref | Không chữ |
 
+**Style lưu sẵn trong Gemini (gọi bằng `@tên`).** Phần "Nguyên tắc" chỉ tả **nét vẽ**, không tả nội dung cảnh, góc nhìn hay giờ trong ngày (những thứ đó nằm trong từng prompt), vì nội dung cảnh sẽ lẫn vào texture, cây, xe và ảnh project:
+
+```
+Hand-painted anime background art with soft cel shading, clean edges and crisp
+outlines, moderate detail, large readable shapes.
+
+Do
+- Use saturated cobalt blue, fresh yellow-green, cream and white, warm wood brown
+  and soft pink accents.
+- In daylight, use bright summer sun from the upper left, dappled leaf shadows and
+  cool blue-violet shadows.
+- Follow the camera angle, subject, background and time of day given in each prompt.
+
+Don't
+- No pure black shadows, no muddy or cluttered linework.
+- Do not add objects, buildings, vehicles, people, scenery or text that the prompt
+  does not ask for.
+- No Japanese or other non-English characters, no brand names, no logos, no
+  watermark.
+- Do not copy layouts or text from reference images.
+```
+
+Dùng `@tên` cho các prompt tạo ảnh mới (S1, S3, S4, S6, S7, S8, S9, S11), thay câu "Using the attached image as the style reference..."; vẫn đính kèm `style-ref` để giữ đúng màu. Prompt sửa từ ảnh có sẵn (S2, S5, S10) không gọi `@tên`. Các câu cấm và `[STYLE]` trong từng prompt giữ nguyên.
+
 **S0, tranh chuẩn phong cách**
 ```
 Use the two attached images only as references for colour palette, sunlight, mood
