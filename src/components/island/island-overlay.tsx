@@ -120,27 +120,9 @@ export function IslandOverlay({ art }: { art: ZoneArt }) {
 function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
   const { width, height, roadWidth, layout, d } = scene
 
+  // Later siblings paint on top: the night tint covers only what precedes it.
   return (
     <>
-      {scene.vignettes.map((slot) => {
-        const painting = slot.zone && art[slot.zone]
-        return (
-          <div
-            key={slot.top}
-            // Not data-zone: that marks the zones measureIsland reads.
-            data-vignette={slot.zone ?? ""}
-            className={painting ? "vignette vignette-painted" : "vignette"}
-            style={{
-              left: slot.left,
-              top: slot.top,
-              width: slot.right - slot.left,
-              height: slot.bottom - slot.top,
-            }}
-          >
-            {painting}
-          </div>
-        )
-      })}
       <svg
         data-road
         aria-hidden="true"
@@ -172,14 +154,6 @@ function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
           className="stroke-road-line"
         />
       </svg>
-      {scene.lamps.map((lamp, index) => (
-        <span
-          key={index}
-          data-lamp
-          className="lamp"
-          style={{ left: lamp.x, top: lamp.y }}
-        />
-      ))}
       {scene.decor.map((item, index) => (
         <span
           key={index}
@@ -194,6 +168,46 @@ function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
             delay={item.delay}
           />
         </span>
+      ))}
+      {scene.artZones.map(({ name, rect }) => (
+        <div
+          key={name}
+          data-night-overlay
+          className="night-overlay"
+          style={{
+            left: rect.left,
+            top: rect.top,
+            width: rect.right - rect.left,
+            height: rect.bottom - rect.top,
+          }}
+        />
+      ))}
+      {scene.vignettes.map((slot) => {
+        const painting = slot.zone && art[slot.zone]
+        return (
+          <div
+            key={slot.top}
+            // Not data-zone: that marks the zones measureIsland reads.
+            data-vignette={slot.zone ?? ""}
+            className={painting ? "vignette vignette-painted" : "vignette"}
+            style={{
+              left: slot.left,
+              top: slot.top,
+              width: slot.right - slot.left,
+              height: slot.bottom - slot.top,
+            }}
+          >
+            {painting}
+          </div>
+        )
+      })}
+      {scene.lamps.map((lamp, index) => (
+        <span
+          key={index}
+          data-lamp
+          className="lamp"
+          style={{ left: lamp.x, top: lamp.y }}
+        />
       ))}
     </>
   )

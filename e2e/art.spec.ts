@@ -267,6 +267,110 @@ test("market vignette is painted", async ({ page }) => {
   await expect(painting).toHaveCSS("display", "none")
 })
 
+test.describe("night overlay", () => {
+  test.use({ viewport: DESKTOP })
+
+  const overlays = (page: Page) => page.locator("[data-night-overlay]")
+  const ready = async (page: Page) => {
+    await page.goto("/vi")
+    await page.evaluate(() => document.fonts.ready)
+    await expect(overlays(page)).not.toHaveCount(0)
+  }
+
+  test("night overlay covers the market only", async ({ page }) => {
+    await setTheme(page, "day")
+    await ready(page)
+    // One per zone with art (ART_ZONES), and only the market has art so far.
+    await expect(overlays(page)).toHaveCount(1)
+    const overlay = overlays(page)
+    await expect(overlay).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
+    // Not data-zone: that would be measured and styled as a zone.
+    await expect(overlay).not.toHaveAttribute("data-zone", /.*/)
+
+    await page.getByRole("button", { name: vi.theme.toNight }).click()
+    await expect(overlay).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
+    // Fades at both ends like the paving under it: no hard edge.
+    await expect(overlay).toHaveCSS("mask-image", /linear-gradient/)
+
+    const zone = (await page.locator('[data-zone="market"]').boundingBox())!
+    await expect
+      .poll(async () => {
+        const box = (await overlay.boundingBox())!
+        return Math.max(
+          Math.abs(box.x - zone.x),
+          Math.abs(box.y - zone.y),
+          Math.abs(box.width - zone.width),
+          Math.abs(box.height - zone.height)
+        )
+      })
+      .toBeLessThanOrEqual(1)
+
+    // Painting order is DOM order: road and decor get tinted, the rest not.
+    const order = await page.locator(".island-overlay").evaluate((root) =>
+      [...root.children].map((child) => {
+        if (child.matches("[data-road]")) return "road"
+        if (child.matches("[data-decor]")) return "decor"
+        if (child.matches("[data-night-overlay]")) return "night"
+        if (child.matches("[data-vignette]")) return "vignette"
+        if (child.matches("[data-lamp]")) return "lamp"
+        if (child.matches("[data-smoke]")) return "smoke"
+        if (child.matches("[data-bike]")) return "bike"
+        return "unknown"
+      })
+    )
+    const runs = order.filter((kind, index) => kind !== order[index - 1])
+    expect(runs).toEqual([
+      "road",
+      "decor",
+      "night",
+      "vignette",
+      "lamp",
+      "smoke",
+      "bike",
+    ])
+  })
+
+  test("night overlay does not tint the market's content", async ({ page }) => {
+    await setTheme(page, "night")
+    await ready(page)
+    // Let the overlay take hits, so elementFromPoint sees the painting order.
+    await page.addStyleTag({
+      content:
+        ".island-overlay, [data-night-overlay] { pointer-events: auto !important }",
+    })
+    const result = await page
+      .locator('[data-zone="market"]')
+      .evaluate((zone) => {
+        const texts = [...zone.querySelectorAll<HTMLElement>("*")].filter(
+          (element) =>
+            !element.closest(".sr-only") &&
+            [...element.childNodes].some(
+              (node) => node.nodeType === 3 && node.textContent!.trim()
+            )
+        )
+        const tinted = [
+          ...texts,
+          ...zone.querySelectorAll<HTMLElement>(".board-paper, .paper-sheet"),
+        ].filter((element) => {
+          element.scrollIntoView({ block: "center", behavior: "instant" })
+          const box = element.getClientRects()[0]
+          if (!box) return false
+          const hit = document.elementFromPoint(
+            box.left + box.width / 2,
+            Math.min(box.top + box.height / 2, window.innerHeight - 1)
+          )
+          return !zone.contains(hit)
+        })
+        return {
+          checked: texts.length,
+          tinted: tinted.map((element) => element.outerHTML.slice(0, 80)),
+        }
+      })
+    expect(result.checked).toBeGreaterThan(5)
+    expect(result.tinted).toEqual([])
+  })
+})
+
 for (const [locale, messages] of [
   ["vi", vi],
   ["en", en],

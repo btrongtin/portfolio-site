@@ -155,6 +155,8 @@
     --decor-tree: oklch(0.62 0.14 142);
     --decor-building: oklch(0.72 0.06 50);
     --vignette-placeholder: oklch(1 0 0 / 0.38);
+    /* Tint over the zones whose art has a night version; none by day. */
+    --night-overlay: transparent;
     --smoke: oklch(0.93 0 0 / 0.85);
     --bike-body: oklch(0.57 0.21 29);
     --bike-tire: oklch(0.25 0.01 260);
@@ -242,6 +244,7 @@
     --decor-tree: oklch(0.43 0.08 150);
     --decor-building: oklch(0.47 0.04 55);
     --vignette-placeholder: oklch(1 0 0 / 0.09);
+    --night-overlay: oklch(0.2 0.1 270 / 0.6);
     --smoke: oklch(0.76 0.025 255 / 0.6);
     --bike-body: oklch(0.6 0.2 29);
     --bike-tire: oklch(0.16 0.01 260);
@@ -1070,6 +1073,16 @@
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+}
+
+/*
+ * Night tint of a zone (phase 3 spec, section 7.7): over its paving, road and
+ * decor, under the paintings, lamps and content. Fades like the paving.
+ */
+.night-overlay {
+  position: absolute;
+  background-color: var(--night-overlay);
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
 }
 
 .vignette {
