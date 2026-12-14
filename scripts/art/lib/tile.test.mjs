@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest"
+
+import { blendWeight, cropKeepSize, makeSeamless, seamScore } from "./tile.mjs"
+
+/** A square that brightens left to right and top to bottom: it cannot tile. */
+function gradient(size) {
+  const data = new Uint8Array(size * size * 3)
+  for (let y = 0; y < size; y++)
+    for (let x = 0; x < size; x++) {
+      const i = (y * size + x) * 3
+      data[i] = x * 3
+      data[i + 1] = y * 3
+      data[i + 2] = x + y
+    }
+  return data
+}
+
+describe("blendWeight", () => {
+  it("is a symmetric ramp strictly between 0 and 1", () => {
+    for (const n of [1, 8, 64])
+      for (let i = 0; i < n; i++) {
+        expect(blendWeight(i, n) + blendWeight(n - 1 - i, n)).toBeCloseTo(1, 9)
+        expect(blendWeight(i, n)).toBeGreaterThan(0)
+        expect(blendWeight(i, n)).toBeLessThan(1)
+      }
+  })
+})
+
+describe("cropKeepSize", () => {
+  it("keeps 85% of each side, rounded down", () => {
+    expect(cropKeepSize(1344, 768, 0.85)).toEqual({ width: 1142, height: 652 })
+    expect(cropKeepSize(1024, 1024, 0.85)).toEqual({ width: 870, height: 870 })
+  })
+
+  it("defaults to 0.85 and does not lose a pixel to float error", () => {
+    expect(cropKeepSize(100, 20)).toEqual({ width: 85, height: 17 })
+    expect(cropKeepSize(100, 100, 0.29)).toEqual({ width: 29, height: 29 })
+  })
+})
+
+describe("seamScore", () => {
+  it("flags an image whose opposite edges do not match", () => {
+    const score = seamScore(gradient(64), 64, 64, 3)
+    expect(score.column.ratio).toBeGreaterThan(10)
+    expect(score.row.ratio).toBeGreaterThan(10)
+  })
+
+  it("scores a flat image as seamless", () => {
+    const flat = new Uint8Array(8 * 8 * 3).fill(120)
+    const score = seamScore(flat, 8, 8, 3)
+    expect(score.column.ratio).toBe(0)
+    expect(score.row.ratio).toBe(0)
+  })
+
+  it("measures columns and rows separately", () => {
+    // Vertical stripes of period 2 over an even width: both directions wrap.
+    const stripes = new Uint8Array(8 * 8)
+    for (let i = 0; i < stripes.length; i++) stripes[i] = (i % 2) * 100
+    const score = seamScore(stripes, 8, 8, 1)
+    expect(score.column).toEqual({ seam: 100, inner: 100, ratio: 1 })
+    expect(score.row).toEqual({ seam: 0, inner: 0, ratio: 0 })
+  })
+})
+
+describe("makeSeamless", () => {
+  it("makes both directions wrap within the T4 limit of 1.5", () => {
+    const source = gradient(64)
+    const out = makeSeamless(source, 64, 64, 3, 16)
+    const score = seamScore(out, 64, 64, 3)
+    expect(score.column.ratio).toBeLessThanOrEqual(1.5)
+    expect(score.row.ratio).toBeLessThanOrEqual(1.5)
+    expect(source).toEqual(gradient(64))
+  })
+
+  it("is the half-shifted image away from the overlap bands", () => {
+    const source = gradient(64)
+    const out = makeSeamless(source, 64, 64, 3, 8)
+    // (0, 0) of the result is (32, 32) of the source.
+    expect([...out.slice(0, 3)]).toEqual([96, 96, 64])
+  })
+
+  it("leaves a flat image unchanged", () => {
+    const flat = new Uint8Array(16 * 16 * 3).fill(90)
+    expect(makeSeamless(flat, 16, 16, 3, 4)).toEqual(flat)
+  })
+
+  it("rejects an overlap wider than half the tile", () => {
+    expect(() => makeSeamless(gradient(16), 16, 16, 3, 9)).toThrow(/overlap/)
+  })
+})
