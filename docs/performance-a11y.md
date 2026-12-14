@@ -72,6 +72,37 @@ CPU 4×, 2 lượt, đo cùng một phiên:
 - JS vượt ngân sách từ **trước đợt 2** (172,5KB). Cần xử lý riêng ở đợt 5 hoặc sớm hơn.
 - Lighthouse mô phỏng mạng trên localhost; cần đo lại trên bản deploy thật.
 
+## Đợt 3
+
+### Mốc ban đầu (2026-12-14, commit `3e6847a`)
+
+Máy đo: Windows 11, AMD Ryzen 5 5600H, 15,3GB RAM, Chromium vẽ bằng GPU AMD Radeon tích hợp. Trong lúc đo:
+
+- Máy **chạy pin** (còn khoảng 67%), power plan "HP Recommended".
+- Có một `npm run dev` (không có thao tác) giữ cổng 3000, nên bản production chạy ở cổng 3100 (`PERF_PORT=3100`).
+
+Số đo sau đợt 3 chỉ so trực tiếp được với mốc này khi đo cùng điều kiện nguồn điện.
+
+#### FPS khi cuộn, CPU chậm 4× (3 lượt)
+
+| Màn hình | Có blur | Không blur | Khung > 50ms (có / không blur) |
+|---|---|---|---|
+| 390×844 | 66,6; 70,2; 70,7 | 68,9; 69,8; 61,3 | 0 / 0 |
+| 1440×900 | 32,0; 26,6; 27,7 | 42,5; 45,2; 42,6 | 8–15 / 1 |
+
+Số ở 1440×900 có blur thấp hơn rõ so với đợt 2 (42,0–44,2). Chưa xác định nguyên nhân; hai lần đo khác điều kiện máy nên không so thẳng được. Ngưỡng bỏ blur ở mobile vẫn chưa chạm.
+
+#### Lighthouse 13.8.0 (mobile, 3 lượt)
+
+| Chỉ số | Mốc (trung vị) | 3 lượt | Đạt ngân sách |
+|---|---|---|---|
+| Điểm performance | 90 | 86; 90; 91 | |
+| LCP | 2,38s | 2,43; 2,30; 2,38s | Đạt, sát ngưỡng |
+| CLS | 0 | 0; 0; 0 | Đạt |
+| TBT | 259ms | 343; 259; 224ms | |
+| JS tải về | 178,4KB | giống nhau | **Không đạt** (≤ ~100KB) |
+| Tổng tải về | 316,9KB | giống nhau | |
+
 ## Checklist accessibility
 
 | Mục | Kết quả |
