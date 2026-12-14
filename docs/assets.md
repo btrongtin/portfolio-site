@@ -1,6 +1,6 @@
 # Asset
 
-Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách, Hero, art khu phố chợ và sprite xe; phần còn lại vẫn là placeholder vẽ bằng code.
+Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách, Hero, art khu phố chợ và sprite xe (số đo và bảng chấm ở mục "Kết quả thử art đợt 3"); phần còn lại vẫn là placeholder vẽ bằng code.
 
 | Asset | Biến thể | Trạng thái | Nguồn | Prompt | Giấy phép |
 |---|---|---|---|---|---|
@@ -37,6 +37,51 @@ Không vẽ đường trong bất kỳ tranh nào (D1, D20). Chữ trong ảnh t
 | Công trường | 324 × 323 | 398 × 323 | 631 × 323 |
 
 Chiều cao bằng chiều cao card hoặc bảng, đổi theo nội dung và ngôn ngữ (bản `en` lệch nhiều nhất 29px). Ba khu công ty (Phố chợ, Vui chơi, Thành phố) giờ cao 636 đến 660px, dưới mức dừng 1100px của spec đợt 3 §5.7; đợt 3 dùng một cụm cảnh cho mỗi vùng.
+
+## Kết quả thử art đợt 3
+
+Đo ngày 2026-12-14 (commit `b76e258`), tiêu chí ở spec đợt 3 §9. Chi tiết số đo hiệu năng và tương phản: [performance-a11y.md](performance-a11y.md), mục "Sau phần B". Ảnh duyệt ở `local/art/shots/` (gitignored), chụp lại bằng:
+
+```bash
+SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.config.ts art-shots
+```
+
+### Đo tự động
+
+| # | Tiêu chí | Số đo | Kết quả |
+|---|---|---|---|
+| T1 | Ngân sách spec §8 | LCP ngày 1,81s, đêm 2,12s; CLS 0; ảnh ban đầu nhiều nhất 369,4KB; JS 186,3KB; FPS 390×844 -7% (blur) và -4% (không blur), 1440×900 +17% và -3% so mốc | Đạt |
+| T2 | Dung lượng từng ảnh (gửi về, kể cả header) | Hero ngày 150,6KB desktop DPR 2, 53,0KB mobile; Hero đêm 154,5 / 55,3KB (≤ 180 / 70); đèn Hero 16,7KB (≤ 40); texture 29,3KB (≤ 50); cụm cảnh ngày 85,2KB, đêm 76,8KB (≤ 90), đèn 27,1KB (≤ 30); cây 9,4 và 9,8KB (≤ 10); tòa nhà 11,7KB (≤ 12); 5 lớp xe 34,2KB (≤ 35). Ảnh project: không áp dụng (D41) | Đạt |
+| T3 | ΔE mép cụm cảnh và nền (≤ 0,08) | Ngày 0,013. Đêm (nền đã chồng `--night-overlay`) 0,044. Mép tranh Hero không thuộc T3: ngày 0,212, đêm 0,103, chủ dự án đã chấp nhận | Đạt |
+| T4 | Texture liền mạch (tỉ lệ ≤ 1,5) | Cột 0,62, hàng 0,31 | Đạt |
+| T5 | Xe ghép đúng (≥ 97%) | 97,95% | Đạt |
+| T6 | Bản đêm không lệch bố cục (≤ 8px) | Soát bằng mắt `hero-overlay.png` và `market-vignette-overlay.png`: cạnh mái, nhà, xe đỗ không bị nhân đôi | Đạt |
+| T7 | Tương phản ≥ 4,5:1 | Giấy và card đạt ở cả hai theme (thấp nhất 5,75). Hero ngày 5,02. **Hero đêm từ 768px: đoạn giới thiệu lấn lên tranh, thấp nhất 3,54 (768), 2,82 (1440), 2,25 (1920)** | **Không đạt** |
+| T8 | Đường không đè bảng, test sẵn có | `test:e2e` 164/164 đạt | Đạt |
+
+### Soát bằng mắt
+
+| # | Tiêu chí (đạt khi) | Ảnh để xem | Chủ dự án chấm |
+|---|---|---|---|
+| M1 | Mọi ảnh và bóng CSS sáng từ trên-trái, bóng đổ về phải-dưới | `*-hero.png`, `*-market-full.png` | |
+| M2 | Cảnh chéo ~45°, texture từ trên xuống, xe nhìn ngang | `*-market-full.png`, `tiles-3x3.png` | |
+| M3 | Cùng tông với `style-ref`, không ảnh nào xỉn hoặc rực hơn rõ rệt | `*-hero.png`, `*-market.png` | |
+| M4 | Không lòng đường, làn xe, vạch kẻ, đường ray hay xe đang chạy trong ảnh | `*-hero.png`, `*-market-full.png`, `*-overlay.png` | |
+| M5 | Chữ chỉ tiếng Anh, đúng chính tả, không thương hiệu; không chữ ở texture, cây, xe | `*-hero.png`, `*-market-full.png` | |
+| M6 | Không có watermark | tất cả | |
+| M7 | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà cùng thước đo | `*-market-full.png` | |
+| M8 | Xe đọc được ở 72px và 45px | `1440-*-hero.png`, `390-*-hero.png` | |
+| M9 | Z2 đúng: bình giọt nước, đèn tròn, yên phẳng, pô crôm; không chi tiết sai | `bike-composite-vs-full.png` | |
+| M10 | Ảnh project (không áp dụng trong đợt 3: giữ placeholder, D41) | | |
+| M11 | Không thấy đường cắt cứng ở mép trái và mép dưới tranh Hero | `*-hero.png` | |
+
+S-test (spec §9.3): xem `1440-day-market-full.png`, `1440-night-market-full.png`, `390-day-market-full.png`.
+
+Điều người làm thấy khi soát ảnh, để chủ dự án cân khi chấm:
+
+- Tòa nhà nhỏ giống hệt nhau lặp nhiều và đè lên nhau, rõ nhất ở mép phải khu phố chợ trên desktop (S-test, M7).
+- Biển "BAKERY" bị mask cắt còn "KERY" ở 1440 (M5). Tranh Hero có một biển dọc nhỏ với ký hiệu không đọc được (M5).
+- Ảnh nguồn Hero và cụm cảnh còn một dải lòng đường ở đáy; trên các ảnh chụp 1440 và 390 đã bị mask hoặc khung cắt che (M4).
 
 ## Quy trình
 

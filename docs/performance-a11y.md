@@ -234,6 +234,75 @@ Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2, pin 100%), một phi
 - JS giảm 0,3KB vì SVG placeholder không còn trong bundle client.
 - FPS không đo lại ở bước này.
 
+### Sau phần B (2026-12-14, 22:30 đến 23:00, commit `b76e258`)
+
+Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2 trước và sau mỗi phần đo, pin 100%), power plan "HP Recommended". Cổng 3000 không có server nào, server production ở cổng 3100. Phần mềm nặng đang mở (không tắt): Chrome (khoảng 3,1GB), VS Code, Claude, Microsoft Defender, Zalo, Edge, OmenCommandCenter.
+
+#### FPS khi cuộn, CPU chậm 4×, theme ngày, so lưng kề lưng với mốc
+
+Mốc `3e6847a` (build trong git worktree tạm ngoài repo, `npm ci` riêng, đã xóa sau khi đo, cổng 3101) và bản hiện tại chạy **xen kẽ từng lượt** trong một phiên. Theme ép bằng `localStorage.theme = "day"` cho cả hai bản. Chạy hai đợt, mỗi đợt 3 lượt; bảng ghi trung vị của cả 6 lượt.
+
+| Màn hình, chế độ | Mốc | Bản hiện tại | So mốc | So mốc từng đợt | Khung > 50ms (mốc / hiện tại) |
+|---|---|---|---|---|---|
+| 390×844, có blur | 130,6 (102,9; 129,1; 133,9; 132; 133,1; 123,9) | 121,3 (117,2; 125,2; 117,4; 127,4; 126,4; 91) | -7% | -9%; -4% | 0 / 0 |
+| 390×844, không blur | 135,2 (134,9; 136,3; 135,3; 135,1; 136,4; 125,5) | 129,7 (126; 130,9; 124,3; 132,7; 129,3; 130,1) | -4% | -7%; -4% | 0 / 0 |
+| 1440×900, có blur | 56,3 (41,8; 55,5; 54,8; 57; 64; 63,7) | 65,6 (42,3; 65,7; 66,2; 61,7; 65,5; 66,6) | +17% | +20%; +3% | 0–2 / 0–3 |
+| 1440×900, không blur | 69,0 (51,7; 69; 69,1; 68,9; 67,5; 69,7) | 67,2 (53,8; 67,6; 63,5; 68,7; 66,8; 67,5) | -3% | -8%; -2% | 0 / 0–1 |
+
+- Đạt ngưỡng (không thấp hơn mốc quá 10%), nên không cần tách nguyên nhân bằng cách ẩn từng lớp.
+- Mức tụt -15% và -23% ở 390×844 trong mục "Sau cây và tòa nhà nhỏ" **không lặp lại** khi đo lưng kề lưng: lần đó so với số của một phiên khác. Cùng commit mốc, 390×844 đo được 101,8 ở phiên trưa và 130,6 ở phiên này.
+
+#### Lighthouse 13.8.0 (mobile, `/vi`, hai theme)
+
+Theme ép bằng múi giờ của trang (Node API, `page.emulateTimezone`): ngày là `UTC` (khoảng 15:40), đêm là `Asia/Tokyo` (khoảng 00:40). Mỗi lượt kiểm ảnh Hero tải về đúng theme. Ngày và đêm chạy xen kẽ, sau một lượt làm nóng cache ảnh của `next/image` (không tính; lượt nóng ban ngày là 2,67s).
+
+| Chỉ số (trung vị) | Ngày | 3 lượt ngày | Đêm | 3 lượt đêm | Ngưỡng | Đạt |
+|---|---|---|---|---|---|---|
+| Điểm performance | 99 | 99; 98; 99 | 98 | 98; 99; 98 | | |
+| LCP | 1,81s | 1,81; 2,07; 1,81s | 2,12s | 2,12; 1,81; 2,12s | < 2,5s | Đạt |
+| CLS | 0 | 0; 0; 0 | 0 | 0; 0; 0 | < 0,1 | Đạt |
+| TBT | 66ms | 66; 31; 70ms | 47ms | 47; 69; 28ms | | |
+| JS tải về | 186,3KB | giống nhau | 186,3KB | giống nhau | ≤ ~190KB | Đạt |
+| Ảnh tải về | 109,0KB | giống nhau | 114,5KB | giống nhau | | |
+| Tổng tải về | 436,7KB | giống nhau | 434,9KB | giống nhau | | |
+
+Số LCP đêm thấp hơn khoảng 2,50s ghi ở mục trước; hai lần đo khác phiên nên chưa kết luận là trang nhanh hơn. Vẫn cần đo lại trên bản deploy.
+
+#### Ảnh tải ban đầu (`/vi`, không cuộn)
+
+Byte nhận qua mạng (kể cả header, 1KB = 1024 byte), gồm cả texture CSS. Theme ép bằng `localStorage`.
+
+| Viewport, DPR | Ngày | Đêm | Ngưỡng |
+|---|---|---|---|
+| 390×844, 3 | 137,6KB | 149,0KB | ≤ 400KB |
+| 1440×900, 1 | 184,8KB | 208,2KB | ≤ 400KB |
+| 1440×900, 2 | 330,1KB | 369,4KB | ≤ 400KB, còn khoảng 30KB |
+| 1920×900, 1 | 202,4KB | 228,7KB | ≤ 400KB |
+| 1920×900, 2 | 330,1KB | 369,4KB | ≤ 400KB, còn khoảng 30KB |
+
+Cuộn hết trang không tải thêm ảnh nào: Chrome đã tải cả ảnh `lazy` của khu phố chợ ngay từ đầu.
+
+#### Tương phản (T7)
+
+Tính từ token như đợt 2 (chồng `--glass-bg` lên màu khu xấu nhất):
+
+| Chữ chính / chữ phụ thấp nhất | Ngày | Đêm |
+|---|---|---|
+| Hero (trên `--zone-beach`, `--zone-park`) | 9,20 / 5,02 | 7,61 / 4,71 |
+| Card kính | 13,14 / 7,16 | 13,46 / 8,33 |
+| Giấy | 13,92 / 7,09 | 10,19 / 5,75 |
+
+Đo thêm trên điểm ảnh thật phía sau từng dòng chữ (390 và 1440): ngày thấp nhất 5,63 (Hero), 6,41 (card), 7,09 (giấy, dialog); đêm 8,40 (card), 5,75 (giấy, dialog).
+
+**Không đạt: đoạn giới thiệu ở Hero, theme đêm, từ 768px.** Đầu bên phải của dòng chữ lấn lên mép mờ của tranh Hero, chỗ cách tính từ token không thấy được:
+
+| Bề rộng | 390 | 768 | 1024 | 1280 | 1440 | 1920 |
+|---|---|---|---|---|---|---|
+| Thấp nhất | 4,65 | 3,54 | 3,40 | 3,26 | 2,82 | 2,25 |
+| Điểm ảnh nền của đoạn dưới 4,5:1 | 0% | 0,8% | 2,7% | 3,6% | 6,6% | 15,8% |
+
+Ở 1920, dòng "Frontend Engineer" cũng có 0,02% điểm ảnh dưới ngưỡng (thấp nhất 4,12). Chưa sửa, chờ chủ dự án quyết.
+
 ## Checklist accessibility
 
 | Mục | Kết quả |
