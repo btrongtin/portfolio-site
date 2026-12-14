@@ -445,6 +445,42 @@ test.describe("dialog code", () => {
     })
   }
 
+  for (const [name, company, position] of [
+    ["another board", 1, 0],
+    ["the same board", 0, 1],
+  ] as const) {
+    test(`one dialog after a second click on ${name}`, async ({ page }) => {
+      await ready(page)
+      let release = () => {}
+      const gate = new Promise<void>((resolve) => (release = resolve))
+      let held = 0
+      await page.route(CHUNKS, async (route) => {
+        held += 1
+        await gate
+        await route.continue()
+      })
+      const first = sheets(page).first()
+      const second = sheets(boards(page).nth(company)).nth(position)
+      await first.click()
+      await expect.poll(() => held).toBeGreaterThan(0)
+      await second.click()
+      release()
+      // Not getByRole: a second modal would hide the first one from that query.
+      const popups = page.locator('[role="dialog"]')
+      await expect(popups.first()).toHaveCSS("opacity", "1")
+      await expect(popups).toHaveCount(1)
+      await expect(popups.getByRole("heading")).toHaveText(
+        companies[company].projects[position].name.vi
+      )
+      await expect(page.locator("button[data-project][aria-busy]")).toHaveCount(
+        0
+      )
+      await page.keyboard.press("Escape")
+      await expect(popups).toHaveCount(0)
+      await expect(second).toBeFocused()
+    })
+  }
+
   test("a failed load leaves the page working and retries", async ({
     page,
   }) => {

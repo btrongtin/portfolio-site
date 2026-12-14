@@ -12,6 +12,8 @@ import { ProjectSheet } from "./project-sheet"
 // Kept out of the first load (D31): most visitors read the sheets only.
 const loadDialog = retryable(() => import("./project-dialog"))
 type ProjectDialog = Awaited<ReturnType<typeof loadDialog>>["ProjectDialog"]
+// Boards share that download, and only the newest request may open a dialog.
+let latestRequest = 0
 
 /** The sheets of one company's board, and the one dialog they share. */
 export function ProjectBoard({
@@ -36,9 +38,14 @@ export function ProjectBoard({
   function openProject(i: number) {
     setIndex(i)
     setOpen(true)
+    const request = ++latestRequest
     if (Dialog) return
     loadDialog().then(
-      (module) => setDialog(() => module.ProjectDialog),
+      (module) => {
+        setDialog(() => module.ProjectDialog)
+        // False closes a board that another click has overtaken.
+        setOpen(request === latestRequest)
+      },
       // Offline or a redeploy: give up quietly, the next click tries again.
       () => setOpen(false)
     )
