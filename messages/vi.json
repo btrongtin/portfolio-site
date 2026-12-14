@@ -68,13 +68,5 @@
   "notFound": {
     "title": "Không tìm thấy trang này",
     "back": "Về trang chủ"
-  },
-  "zones": {
-    "park": "Công viên: bản đồ hành trình",
-    "market": "Chặng 1: Phố chợ",
-    "fun": "Chặng 2: Khu vui chơi",
-    "city": "Chặng 3: Thành phố",
-    "build": "Công trường: chặng tiếp theo",
-    "home": "Về nhà"
   }
 }

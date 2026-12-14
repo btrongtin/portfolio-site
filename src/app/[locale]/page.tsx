@@ -1,5 +1,4 @@
 import { use } from "react"
-import { useTranslations } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
 
 import { HeroArt } from "@/components/island/hero-art"
@@ -27,8 +26,6 @@ const COMPANY_PLACES: Record<
 }
 
 function IslandContent() {
-  const zones = useTranslations("zones")
-
   return (
     <Island>
       <Zone name="beach">
@@ -41,7 +38,7 @@ function IslandContent() {
       </Zone>
       <Zone name="park">
         <div className="island-column">
-          <IslandCard side="left" label={zones("park")}>
+          <IslandCard side="left">
             <JourneySection />
           </IslandCard>
         </div>
@@ -51,7 +48,7 @@ function IslandContent() {
         return (
           <Zone key={company.id} name={zone}>
             <div className="island-column">
-              <IslandCard side={side} label={zones(zone)}>
+              <IslandCard side={side}>
                 <CompanySection company={company} />
               </IslandCard>
             </div>
@@ -60,14 +57,14 @@ function IslandContent() {
       })}
       <Zone name="build">
         <div className="island-column">
-          <IslandCard side="left" label={zones("build")}>
+          <IslandCard side="left">
             <ForewordSection />
           </IslandCard>
         </div>
       </Zone>
       <Zone name="home">
         <div className="island-column home-row">
-          <IslandCard side="right" label={zones("home")}>
+          <IslandCard side="right">
             <ContactSection />
           </IslandCard>
           <HomeHouse />
