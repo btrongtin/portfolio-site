@@ -36,7 +36,8 @@ Token của đảo (giá trị ở `globals.css`, đều là `oklch`):
 | `--road-surface`, `--road-edge`, `--road-line` | Mặt đường, lề, vạch giữa |
 | `--lamp`, `--lamp-glow`, `--window-light` | Đèn đường, quầng sáng ban đêm, cửa sổ |
 | `--decor-tree`, `--decor-building`, `--vignette-placeholder` | Trang trí placeholder |
-| `--smoke`, `--bike-body`, `--bike-tire`, `--bike-rider`, `--bike-skin` | Khói và sprite xe |
+| `--smoke` | Khói pô (sprite xe là ảnh tách lớp) |
+| `--bike-night-dim` | Độ sáng sprite xe: ngày 1, đêm 0,8 (`filter: brightness()` tĩnh) |
 | `--card-shadow` | Bóng của card, điểm dừng bản đồ, bảng, giấy và đinh |
 
 ### Bảng gỗ và giấy (đợt 3)

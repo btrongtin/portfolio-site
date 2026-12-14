@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import en from "../messages/en.json" with { type: "json" }
 import vi from "../messages/vi.json" with { type: "json" }
+import bikeArt from "../src/assets/art/bike/bike.json" with { type: "json" }
 
 const DESKTOP = { width: 1440, height: 900 }
 
@@ -184,6 +185,69 @@ test.describe("hero art", () => {
       expect(y).toBeLessThanOrEqual(ground.y[1])
     })
   }
+})
+
+test("bike sprite is layered art", async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto("/vi")
+  const sprite = page.locator(".bike-sprite")
+  const images = sprite.locator("img")
+  await expect(images).toHaveCount(bikeArt.layers.length)
+  await expect(sprite.locator("svg")).toHaveCount(0)
+  for (const image of await images.all()) await loaded(image)
+
+  const layers = await images.evaluateAll((elements) =>
+    (elements as HTMLImageElement[]).map((image) => ({
+      src: image.getAttribute("src")!,
+      alt: image.getAttribute("alt"),
+      loading: image.loading,
+      // Layout boxes, free of the sprite's scale, flip and lean.
+      x: image.offsetLeft,
+      y: image.offsetTop,
+      width: image.offsetWidth,
+      height: image.offsetHeight,
+    }))
+  )
+  const scale = 72 / bikeArt.frame.width
+  // Bottom layer first, in the manifest's order.
+  bikeArt.layers.forEach((layer, index) => {
+    const image = layers[index]
+    expect(image.src).toContain(`/${layer.id}.`)
+    // The file itself is sent, not a next/image variant.
+    expect(image.src).not.toContain("/_next/image")
+    expect(image.alt).toBe("")
+    expect(image.loading).toBe("eager")
+    for (const key of ["x", "y", "width", "height"] as const)
+      expect(Math.abs(image[key] - layer[key] * scale)).toBeLessThanOrEqual(1)
+  })
+
+  expect(
+    await sprite.evaluate((element: HTMLElement) => [
+      element.offsetWidth,
+      element.offsetHeight,
+    ])
+  ).toEqual([72, 62])
+  const left = Math.min(...layers.map((layer) => layer.x))
+  const right = Math.max(...layers.map((layer) => layer.x + layer.width))
+  expect(Math.abs(right - left - 72)).toBeLessThanOrEqual(1)
+  // The tyres touch the road 60px down the frame, as the placeholder's did.
+  const foot = Math.max(...layers.map((layer) => layer.y + layer.height))
+  expect(Math.abs(foot - 60)).toBeLessThanOrEqual(1)
+
+  let bytes = 0
+  for (const { src } of layers)
+    bytes += (await (await page.request.get(src)).body()).length
+  expect(bytes).toBeLessThanOrEqual(35 * 1024)
+})
+
+test("bike sprite is dimmed at night only", async ({ page }) => {
+  await setTheme(page, "day")
+  await page.goto("/vi")
+  const frame = page.locator(".bike-frame")
+  await expect(frame).toHaveCSS("filter", "brightness(1)")
+
+  await page.getByRole("button", { name: vi.theme.toNight }).click()
+  await expect(frame).toHaveCSS("filter", "brightness(0.8)")
 })
 
 test("market zone has its texture", async ({ page }) => {

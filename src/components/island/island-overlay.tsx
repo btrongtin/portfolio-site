@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react"
 import { SMOKE } from "@/lib/route/config"
 import type { ZoneName } from "@/lib/route/types"
 
-import { BikeSprite } from "./bike-sprite"
 import { DecorShape, type DecorArt } from "./decor-shape"
 import { measureIsland } from "./measure"
 import { createRide } from "./ride"
@@ -17,15 +16,17 @@ type ZoneArt = Partial<Record<ZoneName, React.ReactNode>>
  * Everything drawn from the real card positions: the road, lamps, decor,
  * scenery slots and the bike. Purely decorative, rendered after hydration,
  * out of flow.
- * `art` holds the paintings, rendered on the server so that their import data
- * stays out of the client bundle; `decorArt` is URLs only, for the same reason.
+ * `art` holds the paintings and `bike` the rider's sprite, rendered on the
+ * server so that their import data stays out of the client bundle; `decorArt` is URLs only, for the same reason.
  */
 export function IslandOverlay({
   art,
   decorArt,
+  bike: bikeArt,
 }: {
   art: ZoneArt
   decorArt: DecorArt
+  bike: React.ReactNode
 }) {
   const root = useRef<HTMLDivElement>(null)
   const bike = useRef<HTMLDivElement>(null)
@@ -116,7 +117,7 @@ export function IslandOverlay({
         className="bike"
       >
         <div ref={sprite} className="bike-sprite">
-          <BikeSprite />
+          {bikeArt}
         </div>
       </div>
     </div>

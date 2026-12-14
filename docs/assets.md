@@ -1,6 +1,6 @@
 # Asset
 
-Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách và Hero; phần còn lại vẫn là placeholder vẽ bằng code.
+Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách, Hero, art khu phố chợ và sprite xe; phần còn lại vẫn là placeholder vẽ bằng code.
 
 | Asset | Biến thể | Trạng thái | Nguồn | Prompt | Giấy phép |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã c
 | Tòa nhà cửa hàng nhỏ (tách lẻ) | 1 | xong (`src/assets/art/decor/shop-building.webp`, 160×160, 11,4KB); hậu kỳ: như cây, thêm tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S8 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
 | Mây | 3–5 | chưa làm | | | |
 | Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) và cụm cảnh phố chợ (`vignette-a-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
-| Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | chưa làm | | | |
+| Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | xong (`src/assets/art/bike/`: 5 lớp WebP trong khung 288×248, tổng 32,7KB, và `bike.json`; T5 0,98); hậu kỳ: BiRefNet xóa nền, một bánh dùng cho cả hai, vá watermark trên lốp, `sharp` WebP q75 (D40) | `bike-full`: Gemini (Nano Banana); 4 lớp: chat Google Flow; chủ dự án tạo ngày 2026-12-14, điều khoản tương ứng của Google; có SynthID | spec đợt 3 §6.6 S9 (các lớp tạo lại trong Flow, không theo prompt S10) | Theo điều khoản Gemini Apps và Google Flow; BiRefNet MIT, `sharp` Apache-2.0 |
 | Khói pô | 2–3 dạng, hoặc CSS | chưa làm (đang là CSS) | | | |
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
 | Logo 3 công ty | | chưa làm | | | |
@@ -154,6 +154,27 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
 
    Ảnh này đi qua `next/image` với `unoptimized`, nên file nguồn chính là file trình duyệt nhận.
 
+8. Sprite xe (D40). Nguồn là `bike-full` (ảnh chuẩn để căn và kiểm) và 4 lớp `bike-flow-*`, đều 1152×864, đã thẳng hàng với nhau (kiểm bằng so màu: lệch 0px). Không cắt watermark: dấu nằm trên nền phẳng nên bước xóa nền loại luôn, trừ ảnh bánh xe (dấu đè lên lốp, `wheels --mark` vá lại).
+
+   ```bash
+   W=local/art/work/bike
+   for n in full flow-body flow-rider flow-hair flow-wheel; do
+     BIREFNET_MODEL="D:/models/birefnet/BiRefNet-general-epoch_244.onnx" \
+       local/art/.venv/Scripts/python scripts/art/remove_bg.py local/art/raw/bike-$n.png $W/$n.png
+   done
+   cp $W/flow-body.png $W/body.png
+   cp $W/flow-rider.png $W/rider.png
+   cp $W/flow-hair.png $W/hair.png
+   node scripts/art/art.mjs wheels $W/flow-wheel.png $W --src 889,661.5,147.2 --rear 263.5,661,140 --front 889,661.5,147.2 --mark 1008,719,34 --hub 890,665 --rotate 26 --min-radius 105
+   node scripts/art/art.mjs build $W src/assets/art/bike --frame 288x248 --ground 240 --quality 75
+   node scripts/art/art.mjs check src/assets/art/bike/bike.json $W/full.png
+   ```
+
+   - `--src`, `--rear`, `--front` là tâm và bán kính lốp (px ảnh nguồn), đo trên `bike-full`. `--mark` là hình thoi phủ watermark; `--hub` là tâm vành (lệch vài px so với tâm mép lốp); `--rotate` là góc lấy điểm ảnh bù.
+   - `--ground 240`: lốp chạm đường ở 60px trong khung 72×62, như placeholder cũ.
+   - `align <ref> <layer> <out>` chỉ dùng khi một lớp bị lệch. Nó tối đa phần chồng alpha nên **sai với lớp nhỏ nằm lọt trong dáng** (tóc bị dời 16px), phải soát bằng mắt hoặc so màu.
+   - Sau khi đổi lớp: xem lốp phóng to và chạy `e2e/art.spec.ts` (tổng dung lượng lớp ≤ 35KB).
+
 Các việc khác (lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
 
 Ngân sách dung lượng của spec §7.3 tính trên file trình duyệt nhận được sau `next/image` (AVIF, D35), không phải file nguồn trong repo. Ví dụ `hero-night-lights.webp` nặng 104KB ở nguồn nhưng gửi đi nhiều nhất 16KB.
@@ -172,7 +193,7 @@ Ngân sách dung lượng của spec §7.3 tính trên file trình duyệt nhậ
 | S7 | `tree-round.png`, `tree-blossom.png` | |
 | S8 | `shop-building.png` | |
 | S9 | `bike-full.png` | Sprite gốc |
-| S10 | `bike-no-rider.png`, `bike-rider.png`, `bike-no-wheels.png`, `bike-rider-no-hair.png` | Tách lớp từ S9 |
+| S10 | `bike-flow-body.png`, `bike-flow-rider.png`, `bike-flow-hair.png`, `bike-flow-wheel.png` | Tách lớp từ S9, tạo trong chat Google Flow (D40). Bộ `bike-no-rider`, `bike-rider`, `bike-no-wheels`, `bike-rider-no-hair` cũ không dùng |
 | S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | Ảnh minh họa project |
 
 Tỉ lệ, ảnh đính kèm và prompt của từng ảnh: spec đợt 3 §6.6.

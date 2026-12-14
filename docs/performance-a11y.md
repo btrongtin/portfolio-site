@@ -215,6 +215,25 @@ Hai chế độ 390×844 thấp hơn mốc quá 10%. Đo đối chứng và th�
 - Sáu lượt đêm chạy thêm cùng cách: 2,47; 2,44; 2,44; 2,51; 2,60; 2,36s. Trung vị cả chín lượt là 2,47s, ba lượt vượt 2,5s. LCP nằm sát ngưỡng, cần đo lại ban ngày và trên bản deploy.
 - Cây tán tròn (9,4KB) và tòa nhà nhỏ (11,7KB) được tải ngay lần đầu dù `loading="lazy"`: Chrome tải trước ảnh lazy ở khá xa màn hình khi mạng chậm.
 
+### Sau sprite xe tách lớp (2026-12-14, 22:15 đến 22:30)
+
+Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2, pin 100%), một phiên, trước (`88e75d9`) và sau, server production ở cổng 3100. **Theme ngày:** Lighthouse chạy qua Node API, múi giờ trang đặt UTC (khoảng 15:00) để trang tự chọn ngày. Chrome đang mở trên máy.
+
+| Chỉ số (Lighthouse 13.8.0 mobile, trung vị 3 lượt) | Trước | Sau | 3 lượt trước | 3 lượt sau |
+|---|---|---|---|---|
+| Điểm performance | 100 | 100 | 100; 100; 99 | 100; 100; 98 |
+| LCP | 1,81s | 1,81s | 1,82; 1,81; 1,81s | 1,81; 1,81; 2,06s |
+| CLS | 0 | 0 | 0; 0; 0 | 0; 0; 0 |
+| TBT | 62ms | 63ms | 62; 62; 67ms | 63; 63; 33ms |
+| JS tải về | 186,6KB | 186,3KB | giống nhau | giống nhau |
+| Ảnh tải ban đầu | 74,9KB | 109,0KB | giống nhau | giống nhau |
+| Tổng tải về | 401,6KB | 436,7KB | giống nhau | giống nhau |
+
+- 5 lớp xe tải về 34,2KB (kể cả header), ưu tiên Low; file là 32,7KB.
+- LCP không đổi ở trung vị. Số ngày này thấp hơn hẳn các lượt đo đêm ở mục trên (khoảng 2,50s), nên không so chéo hai theme.
+- JS giảm 0,3KB vì SVG placeholder không còn trong bundle client.
+- FPS không đo lại ở bước này.
+
 ## Checklist accessibility
 
 | Mục | Kết quả |

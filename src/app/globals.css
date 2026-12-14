@@ -27,10 +27,6 @@
     --color-decor-building: var(--decor-building);
     --color-vignette-placeholder: var(--vignette-placeholder);
     --color-smoke: var(--smoke);
-    --color-bike-body: var(--bike-body);
-    --color-bike-tire: var(--bike-tire);
-    --color-bike-rider: var(--bike-rider);
-    --color-bike-skin: var(--bike-skin);
     --color-paper: var(--paper);
     --color-paper-foreground: var(--paper-foreground);
     --color-scrim: var(--scrim);
@@ -157,11 +153,8 @@
     --vignette-placeholder: oklch(1 0 0 / 0.38);
     /* Tint over the zones whose art has a night version; none by day. */
     --night-overlay: transparent;
+    --bike-night-dim: 1;
     --smoke: oklch(0.93 0 0 / 0.85);
-    --bike-body: oklch(0.57 0.21 29);
-    --bike-tire: oklch(0.25 0.01 260);
-    --bike-rider: oklch(0.56 0.15 258);
-    --bike-skin: oklch(0.9 0.055 65);
 
     /* Notice board and its pinned paper (phase 3 spec, section 5) */
     --board-wood: oklch(0.79 0.085 72);
@@ -245,11 +238,8 @@
     --decor-building: oklch(0.47 0.04 55);
     --vignette-placeholder: oklch(1 0 0 / 0.09);
     --night-overlay: oklch(0.2 0.1 270 / 0.6);
+    --bike-night-dim: 0.8;
     --smoke: oklch(0.76 0.025 255 / 0.6);
-    --bike-body: oklch(0.6 0.2 29);
-    --bike-tire: oklch(0.16 0.01 260);
-    --bike-rider: oklch(0.65 0.14 258);
-    --bike-skin: oklch(0.82 0.055 65);
 
     --board-wood: oklch(0.42 0.055 65);
     --board-wood-edge: oklch(0.31 0.045 55);
@@ -1224,6 +1214,11 @@
   left: 0;
   transform-origin: 50% 85%;
   will-change: transform;
+}
+
+/* The sprite is painted for daylight; the night token dims it, never animated. */
+.bike-frame {
+  filter: brightness(var(--bike-night-dim));
 }
 
 html[data-tab-hidden] .decor-shape,

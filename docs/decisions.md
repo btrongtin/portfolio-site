@@ -277,3 +277,15 @@
 - **Màu tòa nhà nhỏ:** nhạt hơn cụm cảnh nên tăng bão hòa 1,3 như D38. Cây giữ nguyên màu.
 - **Chất lượng cây:** WebP q85 thay vì q90 (q90 nặng 10,2 đến 10,5KB, ngưỡng 10KB).
 - **URL ảnh đi từ server:** overlay là client component, nên `decor-art.ts` chỉ được import ở server và truyền URL xuống, để dữ liệu import ảnh không nằm trong bundle JS (cùng lý do với tranh cụm cảnh).
+
+## D40, 2026-12-14: Sprite xe dùng lớp tạo trong Google Flow
+
+- **Nguồn lớp:** thay bộ S10 (`bike-no-rider`, `bike-rider`, `bike-no-wheels`, `bike-rider-no-hair`) và cách tách ở spec §7.8 bằng 4 ảnh chủ dự án tạo trong chat Google Flow: thân xe, người không có tóc sau, tóc sau, một bánh. Bộ cũ lệch góc nhìn và tỉ lệ (`bike-no-rider`) hoặc thêm chữ lên xe (`bike-rider-no-hair`). Không cần lệnh `hair` lấy phần khác nhau giữa hai ảnh.
+- **Một bánh dùng hai lần:** `art.mjs wheels` đặt cùng một ảnh bánh vào tâm bánh trước và bánh sau (thu về bán kính lốp sau). Bánh sau vì thế có đĩa phanh của bánh trước, bị ống xả che phần lớn và không thấy ở cỡ 72px.
+- **Watermark trên lốp:** dấu đè lên lốp bánh xe nên không cắt được (D34). `wheels --mark` thay vùng dấu bằng điểm ảnh cùng bán kính ở góc khác (lốp và vành đối xứng quay).
+- **Lớp tóc:** diện tích khoảng 0,43% khung, dưới mức 0,5% của plan. Mức đó viết cho ảnh hiệu; tóc ở đây là ảnh sạch nên giữ.
+- **Dung lượng:** WebP q75 để 5 lớp nặng 32,7KB (ngưỡng 35KB; q90 là khoảng 43KB).
+- **Tải:** `loading="eager"` kèm `fetchPriority="low"`, để React không thêm preload cho 5 lớp và chúng không tranh băng thông với tranh Hero. `BikeSprite` render ở server và truyền xuống overlay, không thêm JS.
+- **Ban đêm (spec §7.7):** sprite sáng rõ hơn cảnh nên thêm token `--bike-night-dim` (ngày 1, đêm 0,8) qua `filter: brightness()` tĩnh trên `.bike-frame`.
+- **Lý do:** có các lớp sạch, thẳng hàng với `bike-full` (T5 0,98) mà không phải sửa tay.
+

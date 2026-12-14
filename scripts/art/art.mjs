@@ -1,11 +1,14 @@
 // Post-processing for the island art. Run `node scripts/art/art.mjs --help`.
 
-import { mkdir, stat } from "node:fs/promises"
+import { existsSync } from "node:fs"
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { parseArgs } from "node:util"
 
 import sharp from "sharp"
 
+import { alphaIoU, bestOffset } from "./lib/align.mjs"
+import { frameWindow, patchMark, wheelPlacement } from "./lib/bike.mjs"
 import { deltaEOk, meanRgb, srgbToOklab } from "./lib/color.mjs"
 import { footFrame, opaqueBounds } from "./lib/frame.mjs"
 import { lightAlpha } from "./lib/lights.mjs"
@@ -23,6 +26,12 @@ const MAX_EDGE_DELTA_E = 0.08
 const EDGE_BAND = 0.15
 // Alpha at or below this is mask noise, not part of the object.
 const TRIM_ALPHA = 8
+// Bike sprite: layers from the bottom up; only the hair may be left out.
+const BIKE_LAYERS = ["wheel-rear", "wheel-front", "body", "rider", "hair"]
+const MIN_BIKE_IOU = 0.97
+// Alpha above this counts as the object: the frame and the wheels' size.
+const SOLID_ALPHA = 127
+const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 }
 
 /** Number option within [min, max]; `fallback` when the option is absent. */
 function numberOption(values, name, { fallback, min, max, integer }) {
@@ -39,6 +48,16 @@ function numberOption(values, name, { fallback, min, max, integer }) {
         `from ${min} to ${max}, got "${values[name]}"`
     )
   return value
+}
+
+/** `--name a,b,c`: exactly `count` numbers. */
+function listOption(values, name, count) {
+  const list = String(values[name] ?? "")
+    .split(/[,x]/)
+    .map((part) => (part.trim() === "" ? NaN : Number(part)))
+  if (list.length !== count || !list.every(Number.isFinite))
+    throw new Error(`--${name} takes ${count} numbers, got "${values[name]}"`)
+  return list
 }
 
 /** Decodes to 8-bit sRGB pixels, RGBA when `alpha`, RGB otherwise. */
@@ -324,6 +343,196 @@ async function sizes(files, values) {
   }
 }
 
+/** The alpha channel of an image, one byte a pixel. */
+async function readAlpha(input) {
+  const { data, width, height } = await readPixels(input, { alpha: true })
+  const alpha = new Uint8Array(width * height)
+  for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3]
+  return { alpha, width, height }
+}
+
+/** PNG of the `rect` part of an image, transparent where it has no pixels. */
+async function cutWindow(file, rect) {
+  const { width, height } = await sharp(file).metadata()
+  const pad = {
+    left: Math.max(0, -rect.left),
+    top: Math.max(0, -rect.top),
+    right: Math.max(0, rect.left + rect.width - width),
+    bottom: Math.max(0, rect.top + rect.height - height),
+  }
+  const padded = await sharp(file)
+    .ensureAlpha()
+    .extend({ ...pad, background: CLEAR })
+    .png()
+    .toBuffer()
+  return sharp(padded)
+    .extract({
+      left: rect.left + pad.left,
+      top: rect.top + pad.top,
+      width: rect.width,
+      height: rect.height,
+    })
+    .png()
+    .toBuffer()
+}
+
+/** The reference bike, brought into the sprite frame. */
+async function bikeFrame(refFile, frame, ground) {
+  const { alpha, width, height } = await readAlpha(refFile)
+  const box = opaqueBounds(alpha, width, height, SOLID_ALPHA)
+  const window = frameWindow(box, frame, ground)
+  /** The same part of any aligned image, scaled to the frame. */
+  const fit = async (file) =>
+    sharp(await cutWindow(file, window))
+      .resize(frame.width, frame.height, { fit: "fill" })
+      .png()
+      .toBuffer()
+  return { fit }
+}
+
+async function align([refFile, layerFile, output], values) {
+  const range = numberOption(values, "range", {
+    fallback: 40,
+    min: 0,
+    max: 200,
+    integer: true,
+  })
+  const ref = await readAlpha(refFile)
+  const layer = await readAlpha(layerFile)
+  const { width, height } = ref
+  if (layer.width !== width || layer.height !== height)
+    throw new Error("align needs two images of the same size")
+  const { dx, dy } = bestOffset(ref.alpha, layer.alpha, width, height, range)
+  console.log(`offset: ${dx}, ${dy}`)
+  const moved = await cutWindow(layerFile, {
+    left: -dx,
+    top: -dy,
+    width,
+    height,
+  })
+  await save(sharp(moved), output)
+}
+
+async function wheels([input, outdir], values) {
+  const circle = (name) => {
+    const [x, y, radius] = listOption(values, name, 3)
+    return { x, y, radius }
+  }
+  const source = circle("src")
+  const targets = {
+    "wheel-rear": circle("rear"),
+    "wheel-front": circle("front"),
+  }
+  let { data, width, height } = await readPixels(input, { alpha: true })
+  // The rim's axis can sit a few pixels off the outline's centre.
+  const [hubX, hubY] =
+    values.hub === undefined
+      ? [source.x, source.y]
+      : listOption(values, "hub", 2)
+  if (values.mark !== undefined)
+    data = patchMark(data, width, height, {
+      hub: { x: hubX, y: hubY },
+      mark: circle("mark"),
+      degrees: numberOption(values, "rotate", {
+        fallback: 36,
+        min: -360,
+        max: 360,
+      }),
+      minRadius: numberOption(values, "min-radius", {
+        fallback: 0,
+        min: 0,
+        max: source.radius,
+      }),
+      feather: 3,
+    })
+  for (const [id, target] of Object.entries(targets)) {
+    const placed = wheelPlacement(source, target, 4)
+    const wheel = await fromPixels(Buffer.from(data), width, height, 4)
+      .extract(placed.box)
+      .resize(placed.width, placed.height, { fit: "fill" })
+      .png()
+      .toBuffer()
+    const canvas = sharp({
+      create: { width, height, channels: 4, background: CLEAR },
+    })
+    await save(
+      canvas
+        .composite([{ input: wheel, left: placed.left, top: placed.top }])
+        .png(),
+      path.join(outdir, `${id}.png`)
+    )
+  }
+}
+
+async function build([workdir, outdir], values) {
+  const [frameWidth, frameHeight] = listOption(values, "frame", 2)
+  const frame = { width: frameWidth, height: frameHeight }
+  const ground = numberOption(values, "ground", {
+    fallback: frame.height,
+    min: 1,
+    max: frame.height,
+  })
+  const quality = numberOption(values, "quality", {
+    fallback: 90,
+    min: 1,
+    max: 100,
+    integer: true,
+  })
+  const { fit } = await bikeFrame(path.join(workdir, "full.png"), frame, ground)
+  await mkdir(outdir, { recursive: true })
+  const layers = []
+  let bytes = 0
+  for (const id of BIKE_LAYERS) {
+    const source = path.join(workdir, `${id}.png`)
+    if (id === "hair" && !existsSync(source)) continue
+    const fitted = await fit(source)
+    const { alpha } = await readAlpha(fitted)
+    const box = opaqueBounds(alpha, frame.width, frame.height, TRIM_ALPHA)
+    const file = `${id}.webp`
+    const target = path.join(outdir, file)
+    await save(
+      sharp(fitted).extract(box).webp({ quality, alphaQuality: 90 }),
+      target
+    )
+    bytes += (await stat(target)).size
+    const { left: x, top: y, width, height } = box
+    layers.push({ id, file, x, y, width, height })
+  }
+  await writeFile(
+    path.join(outdir, "bike.json"),
+    `${JSON.stringify({ frame, ground, layers }, null, 2)}\n`
+  )
+  console.log(`layers: ${(bytes / 1024).toFixed(1)} KB`)
+}
+
+async function check([manifestFile, refFile]) {
+  const { frame, ground, layers } = JSON.parse(
+    await readFile(manifestFile, "utf8")
+  )
+  const { fit } = await bikeFrame(refFile, frame, ground)
+  const expected = await readAlpha(await fit(refFile))
+  const stacked = await sharp({
+    create: { ...frame, channels: 4, background: CLEAR },
+  })
+    .composite(
+      layers.map(({ file, x, y }) => ({
+        input: path.join(path.dirname(manifestFile), file),
+        left: x,
+        top: y,
+      }))
+    )
+    .png()
+    .toBuffer()
+  const actual = await readAlpha(stacked)
+  const score = alphaIoU(expected.alpha, actual.alpha)
+  const passed = score >= MIN_BIKE_IOU
+  if (!passed) process.exitCode = 1
+  console.log(
+    `T5 ${score.toFixed(4)} (minimum ${MIN_BIKE_IOU}): ` +
+      (passed ? "PASS" : "FAIL")
+  )
+}
+
 // `writes`: the last path is an output file.
 const COMMANDS = {
   "crop-mark": {
@@ -408,6 +617,55 @@ const COMMANDS = {
     options: {},
     writes: true,
     run: overlay,
+  },
+  align: {
+    usage: "<ref> <layer> <out> [--range 40]",
+    help: "shift a cutout so its shape lands on the reference",
+    files: 3,
+    options: { range: { type: "string" } },
+    writes: true,
+    run: align,
+  },
+  wheels: {
+    usage:
+      "<wheel> <outdir> --src x,y,r --rear x,y,r --front x,y,r " +
+      "[--mark x,y,r [--hub x,y] [--rotate 36] [--min-radius 0]]",
+    help:
+      "put one wheel cutout on both hubs; --mark patches a watermark from " +
+      "further round the tyre",
+    files: 2,
+    options: {
+      src: { type: "string" },
+      rear: { type: "string" },
+      front: { type: "string" },
+      mark: { type: "string" },
+      hub: { type: "string" },
+      rotate: { type: "string" },
+      "min-radius": { type: "string" },
+    },
+    writes: true,
+    run: wheels,
+  },
+  build: {
+    usage: "<workdir> <outdir> --frame 288x248 [--ground 248] [--quality 90]",
+    help:
+      "bike layers in one frame taken from full.png, WebP and bike.json; " +
+      "--ground is where the tyres touch the road",
+    files: 2,
+    options: {
+      frame: { type: "string" },
+      ground: { type: "string" },
+      quality: { type: "string" },
+    },
+    writes: true,
+    run: build,
+  },
+  check: {
+    usage: "<bike.json> <ref>",
+    help: "T5: the stacked layers against the reference bike",
+    files: 2,
+    options: {},
+    run: check,
   },
   sizes: {
     usage: "<file...> --max <KB>",

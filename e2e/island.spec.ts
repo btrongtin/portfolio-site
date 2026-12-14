@@ -356,7 +356,7 @@ async function settleBike(page: Page) {
 }
 
 async function expectBikeInViewport(page: Page) {
-  const box = (await bike(page).locator("svg").boundingBox())!
+  const box = (await bike(page).locator(".bike-sprite").boundingBox())!
   const view = page.viewportSize()!
   expect(box.x).toBeGreaterThanOrEqual(0)
   expect(box.y).toBeGreaterThanOrEqual(0)
