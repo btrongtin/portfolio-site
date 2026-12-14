@@ -7,9 +7,10 @@ import { notFound } from "next/navigation"
 import { use } from "react"
 import { setRequestLocale } from "next-intl/server"
 
+import { NoticeBoard } from "@/components/island/notice-board"
 import { ThemeToggle } from "@/components/layout/theme-toggle"
+import { CompanySection } from "@/components/sections/company-section"
 import { JourneyMap } from "@/components/sections/journey-map"
-import { ProjectCard } from "@/components/sections/project-card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { companies } from "@/content/companies"
@@ -85,6 +86,15 @@ const COLOR_TOKENS = [
   "bike-tire",
   "bike-rider",
   "bike-skin",
+  "board-wood",
+  "board-wood-edge",
+  "board-roof",
+  "board-leg",
+  "paper",
+  "paper-foreground",
+  "paper-muted",
+  "pin",
+  "ground-shadow",
 ]
 
 const TYPE_SCALE = [
@@ -188,10 +198,10 @@ export default function StyleguidePage({
         </div>
       </Block>
 
-      <Block title="Project card">
-        <div className="max-w-prose">
-          <ProjectCard project={companies[0].projects[0]} />
-        </div>
+      <Block title="Notice board">
+        <NoticeBoard side="left">
+          <CompanySection company={companies[0]} />
+        </NoticeBoard>
       </Block>
 
       <Block title="Journey map">

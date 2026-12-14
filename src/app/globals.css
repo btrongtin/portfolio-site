@@ -31,6 +31,8 @@
     --color-bike-tire: var(--bike-tire);
     --color-bike-rider: var(--bike-rider);
     --color-bike-skin: var(--bike-skin);
+    --color-paper: var(--paper);
+    --color-paper-foreground: var(--paper-foreground);
     --spacing-road: var(--road-width);
     --spacing-header-inset: var(--header-inset);
     --spacing-road-gutter: var(--road-gutter);
@@ -158,11 +160,24 @@
     --bike-rider: oklch(0.56 0.15 258);
     --bike-skin: oklch(0.9 0.055 65);
 
+    /* Notice board and its pinned paper (phase 3 spec, section 5) */
+    --board-wood: oklch(0.79 0.085 72);
+    --board-wood-edge: oklch(0.52 0.08 58);
+    --board-roof: oklch(0.54 0.13 33);
+    --board-leg: oklch(0.45 0.07 55);
+    --paper: oklch(0.985 0.015 95);
+    --paper-foreground: oklch(0.28 0.05 255);
+    --paper-muted: oklch(0.45 0.045 255);
+    --pin: oklch(0.57 0.2 29);
+    --ground-shadow: oklch(0.3 0.07 140 / 0.42);
+
     /* Motion */
     --duration-fast: 150ms;
     --duration-base: 250ms;
     --duration-slow: 800ms;
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --duration-wobble: 1100ms;
+    --ease-wobble: cubic-bezier(0.3, 0.6, 0.4, 1);
 }
 
 .dark {
@@ -230,6 +245,16 @@
     --bike-tire: oklch(0.16 0.01 260);
     --bike-rider: oklch(0.65 0.14 258);
     --bike-skin: oklch(0.82 0.055 65);
+
+    --board-wood: oklch(0.42 0.055 65);
+    --board-wood-edge: oklch(0.31 0.045 55);
+    --board-roof: oklch(0.36 0.08 35);
+    --board-leg: oklch(0.28 0.04 55);
+    --paper: oklch(0.87 0.035 82);
+    --paper-foreground: oklch(0.27 0.045 265);
+    --paper-muted: oklch(0.42 0.045 262);
+    --pin: oklch(0.52 0.17 29);
+    --ground-shadow: oklch(0.1 0.03 275 / 0.55);
 }
 
 @media (min-width: 48rem) {
@@ -434,6 +459,267 @@
   margin-right: 0.5rem;
 }
 
+/*
+ * Company cards are wooden notice boards standing on the island (phase 3 spec,
+ * section 5): same width and stagger as .island-card, but opaque. The root box
+ * covers the roof, frame, legs and ground shadow so the road clears all of it.
+ */
+.notice-board {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - var(--road-gutter));
+}
+
+.notice-board[data-side="left"] {
+  margin-left: 0.5rem;
+}
+
+.notice-board[data-side="right"] {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+.notice-board-roof {
+  position: relative;
+  z-index: 1;
+  height: 1.5rem;
+  border-radius: 0.375rem 0.375rem 0.125rem 0.125rem;
+  background:
+    linear-gradient(transparent calc(100% - 0.25rem), var(--board-wood-edge) 0),
+    repeating-linear-gradient(
+      90deg,
+      var(--board-roof) 0 1.375rem,
+      color-mix(in oklch, var(--board-roof), var(--board-wood-edge) 45%)
+        1.375rem 1.5rem
+    );
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+}
+
+.notice-board-frame {
+  margin-inline: 0.375rem;
+  padding: 1.25rem 0.625rem 1rem;
+  border: 0.5rem solid var(--board-wood-edge);
+  border-top-width: 0.375rem;
+  border-radius: 0.25rem;
+  background: repeating-linear-gradient(
+    var(--board-wood) 0 1.625rem,
+    color-mix(in oklch, var(--board-wood), var(--board-wood-edge) 20%) 1.625rem
+      1.75rem
+  );
+  box-shadow: 0.25rem 0.5rem 0.875rem var(--card-shadow);
+}
+
+.notice-board-legs {
+  position: relative;
+  height: 2.25rem;
+}
+
+.notice-board-legs::before,
+.notice-board-legs::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0.5rem;
+  width: 0.75rem;
+  border-radius: 0 0 0.1875rem 0.1875rem;
+  background: var(--board-leg);
+}
+
+.notice-board-legs::before {
+  left: 14%;
+}
+
+.notice-board-legs::after {
+  right: 14%;
+}
+
+/* Light comes from the top left, so the shadow leans right. */
+.notice-board-ground {
+  position: absolute;
+  right: 4%;
+  bottom: 0;
+  left: 12%;
+  height: 1rem;
+  background: radial-gradient(closest-side, var(--ground-shadow), transparent);
+}
+
+/* Paper keeps dark ink in both themes, whatever the page's text colours are. */
+.board-paper,
+.paper-sway {
+  --foreground: var(--paper-foreground);
+  --muted-foreground: var(--paper-muted);
+  /* oklab: ink and cream are opposite hues, oklch would mix through pink. */
+  --muted: color-mix(in oklab, var(--paper) 86%, var(--paper-foreground));
+  --secondary: color-mix(in oklab, var(--paper) 92%, var(--paper-foreground));
+  --secondary-foreground: var(--paper-foreground);
+  background: var(--paper);
+  color: var(--paper-foreground);
+}
+
+.board-paper {
+  position: relative;
+  padding: 1.25rem 1rem 1rem;
+  box-shadow: 0.125rem 0.25rem 0.5rem var(--card-shadow);
+  rotate: -0.6deg;
+}
+
+.board-paper::before,
+.board-paper::after,
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.375rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in oklch, var(--pin), var(--paper) 45%),
+    var(--pin) 55%,
+    color-mix(in oklch, var(--pin), var(--board-leg) 50%)
+  );
+  box-shadow: 0.0625rem 0.125rem 0.125rem var(--card-shadow);
+}
+
+.board-paper::before {
+  left: 0.5rem;
+}
+
+.board-paper::after {
+  right: 0.5rem;
+}
+
+/* Columns follow the board's width, not the viewport's. */
+.project-board {
+  container-type: inline-size;
+}
+
+.project-sheets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 0.75rem;
+  padding: 0.375rem 0.25rem 0.25rem;
+}
+
+.project-sheets > li {
+  display: flex;
+  min-width: 0;
+}
+
+@container (min-width: 26rem) {
+  .project-sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 36rem) {
+  .project-sheets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The button holds the pin and the resting tilt; the paper inside swings, so
+ * the two rotations never overwrite each other.
+ */
+.paper-sheet {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: 50% 4px;
+}
+
+.paper-sheet::before {
+  left: calc(50% - 0.4375rem);
+}
+
+.project-sheets > li:nth-child(3n + 1) .paper-sheet {
+  rotate: -2.5deg;
+}
+
+.project-sheets > li:nth-child(3n + 2) .paper-sheet {
+  rotate: 1.8deg;
+}
+
+.project-sheets > li:nth-child(3n) .paper-sheet {
+  rotate: -1deg;
+}
+
+.paper-sheet:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.paper-sway {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.5rem 0.75rem;
+  box-shadow: 0.125rem 0.25rem 0.5rem var(--card-shadow);
+  transform-origin: 50% 4px;
+}
+
+.paper-sheet:active .paper-sway {
+  translate: 0 1px;
+}
+
+.illustration-placeholder {
+  background:
+    radial-gradient(
+      circle at 72% 32%,
+      color-mix(in oklch, var(--paper-muted) 30%, transparent) 0 9%,
+      transparent 9.5%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 28% 105%,
+      color-mix(in oklch, var(--paper-muted) 22%, transparent) 0 99%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 78% 105%,
+      color-mix(in oklch, var(--paper-muted) 14%, transparent) 0 99%,
+      transparent 100%
+    ),
+    var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .paper-sheet:hover .paper-sway {
+    box-shadow: 0.25rem 0.5rem 0.875rem var(--card-shadow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .paper-sheet:hover .paper-sway {
+      animation: flutter var(--duration-wobble) var(--ease-wobble);
+    }
+  }
+}
+
+@keyframes flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(4.5deg);
+  }
+  38% {
+    transform: rotate(-3.5deg);
+  }
+  58% {
+    transform: rotate(2deg);
+  }
+  80% {
+    transform: rotate(-0.8deg);
+  }
+}
+
 /* Hero: art above the text on mobile, to its right on desktop. */
 .hero-art {
   position: relative;
@@ -499,6 +785,30 @@
 
   .island-card[data-side="right"] {
     margin-right: 3%;
+  }
+
+  .notice-board {
+    width: min(44rem, 58%);
+  }
+
+  .notice-board[data-side="left"] {
+    margin-left: 3%;
+  }
+
+  .notice-board[data-side="right"] {
+    margin-right: 3%;
+  }
+
+  .notice-board-frame {
+    margin-inline: 0.625rem;
+    padding: 1.75rem 1.25rem 1.5rem;
+    border-width: 0.625rem;
+    border-top-width: 0.5rem;
+  }
+
+  .board-paper {
+    margin-inline: 4%;
+    padding: 1.5rem;
   }
 
   .hero-art {

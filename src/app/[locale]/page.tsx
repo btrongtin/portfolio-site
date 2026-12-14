@@ -5,6 +5,7 @@ import { HeroArt } from "@/components/island/hero-art"
 import { HomeHouse } from "@/components/island/home-house"
 import { Island } from "@/components/island/island"
 import { IslandCard } from "@/components/island/island-card"
+import { NoticeBoard } from "@/components/island/notice-board"
 import { Zone } from "@/components/island/zone"
 import { CompanySection } from "@/components/sections/company-section"
 import { ContactSection } from "@/components/sections/contact-section"
@@ -48,9 +49,9 @@ function IslandContent() {
         return (
           <Zone key={company.id} name={zone}>
             <div className="island-column">
-              <IslandCard side={side}>
+              <NoticeBoard side={side}>
                 <CompanySection company={company} />
-              </IslandCard>
+              </NoticeBoard>
             </div>
           </Zone>
         )
