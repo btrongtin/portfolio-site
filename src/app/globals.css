@@ -1138,9 +1138,14 @@
   animation: flicker 3s ease-in-out infinite alternate;
 }
 
-/* (left, top) is the foot of the tree or house. */
+/*
+ * (left, top) is the foot of the tree or house. Without max-content the box
+ * shrinks near the right edge, and preflight's max-width: 100% shrinks the
+ * painting with it.
+ */
 .decor {
   position: absolute;
+  width: max-content;
   transform: translate(-50%, -100%);
 }
 

@@ -298,8 +298,10 @@ test("market decor is painted", async ({ page }) => {
         // The shadow stays put while the tree sways.
         groundInShape: shape.contains(ground),
         groundAnimation: getComputedStyle(ground).animationName,
-        image: [image.offsetWidth, image.offsetHeight],
-        size: [(element as HTMLElement).offsetWidth],
+        // The scene's size, and what the image is rendered at.
+        placed: Number(image.getAttribute("width")),
+        width: parseFloat(getComputedStyle(image).width),
+        height: parseFloat(getComputedStyle(image).height),
         ground: {
           width: ground.offsetWidth / box.width,
           height: ground.offsetHeight / box.height,
@@ -315,7 +317,8 @@ test("market decor is painted", async ({ page }) => {
     expect(item.inShape).toBe(true)
     expect(item.groundInShape).toBe(false)
     expect(item.groundAnimation).toBe("none")
-    expect(item.image).toEqual([item.size[0], item.size[0]])
+    expect(item.width).toBeCloseTo(item.placed, 0)
+    expect(item.height).toBeCloseTo(item.placed, 0)
     // The file itself is sent, not a next/image variant.
     expect(item.src).not.toContain("/_next/image")
     // offset* values are whole pixels of a box that can be 28px.
@@ -335,6 +338,27 @@ test("market decor is painted", async ({ page }) => {
   for (const building of buildings) {
     expect(building.src).toContain("shop-building")
   }
+
+  // placeDecor lets a foot come within half a size of the island's right edge,
+  // where little room is left beside it. Put one there: no seed has to.
+  const edge = await market.first().evaluate((element: HTMLElement) => {
+    const image = element.querySelector("img")!
+    const placed = Number(image.getAttribute("width"))
+    const foot = element.parentElement!.clientWidth - placed / 2
+    element.style.left = `${foot}px`
+    const box = element.getBoundingClientRect()
+    const overlay = element.parentElement!.getBoundingClientRect()
+    return {
+      placed,
+      width: parseFloat(getComputedStyle(image).width),
+      height: parseFloat(getComputedStyle(image).height),
+      // The box stays centred on its foot.
+      drift: box.left + box.width / 2 - overlay.left - foot,
+    }
+  })
+  expect(edge.width).toBeCloseTo(edge.placed, 0)
+  expect(edge.height).toBeCloseTo(edge.placed, 0)
+  expect(Math.abs(edge.drift)).toBeLessThan(0.5)
 
   // The files arrive once their zone is on screen.
   await page.locator('[data-zone="market"]').scrollIntoViewIfNeeded()
