@@ -1,7 +1,7 @@
 # Đợt 3: Thử art (bảng thông báo project, Hero, khu phố chợ, xe)
 
 - **Ngày:** 2026-12-13
-- **Trạng thái:** đã duyệt (2026-12-13)
+- **Trạng thái:** đã duyệt (2026-12-13); chỉnh ngày 2026-12-14: phong cách thành phố biển (D33), đổi §6.2, §6.6, §7.5, §9
 - **Thuộc lộ trình:** đợt 3 trong D26 ([decisions.md](../../decisions.md))
 - **Nhánh:** `feat/island-art-trial`
 - **Tài liệu liên quan:** [CLAUDE.md](../../../CLAUDE.md), [decisions.md](../../decisions.md) (D1, D5, D20–D28), [portfolio-brief.md](../../portfolio-brief.md) mục 3.2, 5, 6, 7, [design.md](../../design.md), [assets.md](../../assets.md), [performance-a11y.md](../../performance-a11y.md), spec đợt 2 [2026-12-13-vertical-island-greybox-design.md](2026-12-13-vertical-island-greybox-design.md). Nếu spec này mâu thuẫn với `decisions.md` hay CLAUDE.md mà không nằm trong mục 13 (các quyết định mới), báo chủ dự án trước khi làm.
@@ -25,7 +25,7 @@ Phần A làm trước vì nó đổi chiều cao card công ty, kéo theo kích
 - Bỏ nhãn khu (chip "Chặng 1: Phố chợ"…) ở mọi card.
 - Đo lại vùng cụm cảnh sau phần A, cập nhật `docs/assets.md`.
 - Có quy trình tạo và xử lý ảnh lặp lại được: prompt, tên file, script hậu kỳ, nơi lưu, cách kiểm tra.
-- Art thật cho: tranh chuẩn phong cách (không lên trang), Hero (ngày + đêm), khu phố chợ (texture gạch lát, 1 cụm cảnh ngày + đêm, 2 loại cây, 1 quầy hàng nhỏ), 3 ảnh minh họa project của Geocomply, sprite chibi trên Z2 tách lớp.
+- Art thật cho: tranh chuẩn phong cách (không lên trang), Hero (ngày + đêm), khu phố mua sắm `market` (texture lát vỉa hè, 1 cụm cảnh ngày + đêm, 2 loại cây, 1 tòa nhà nhỏ), 3 ảnh minh họa project của Geocomply, sprite chibi trên Z2 tách lớp.
 - Ban đêm vừa đủ (mục 7.7).
 - Đo Lighthouse và FPS trước và sau, ghi vào `docs/performance-a11y.md`.
 - Thêm e2e cho việc loop CSS dừng khi tab ẩn.
@@ -175,13 +175,17 @@ Nếu Gemini không tạo được ảnh đạt sau 5 lần thử cho một mụ
 
 ### 6.2 Phong cách chung
 
-Lấy từ hai ảnh mẫu `local/vibe-1.jpg`, `local/vibe-2.jpg` (gitignored), chỉ lấy màu, ánh sáng và mood, **không** lấy bố cục hay góc nhìn:
+Lấy từ hai ảnh mẫu `local/vibe-1.jpg`, `local/vibe-2.jpg` (gitignored), chỉ lấy màu, ánh sáng, mood và chất phố, **không** lấy bố cục hay góc nhìn.
 
-- Anime nền vẽ tay, trong sáng, tươi: trời xanh cobalt đậm, mây tích trắng lớn, lá xanh vàng tươi, điểm hồng (cẩm tú cầu, anh đào), tường kem, gỗ ấm.
+**Chủ đề (D33): thành phố biển Nhật, kiểu vùng Shonan**, không phải thị trấn nông thôn. Trang vẫn là một hòn đảo (D20); trên đảo là phố thị ven biển. Áp dụng cho mọi khu, cả các khu làm ở đợt 4.
+
+- Anime nền vẽ tay, trong sáng, tươi: trời xanh cobalt đậm, mây tích trắng lớn, lá xanh vàng tươi, điểm hồng (cẩm tú cầu, anh đào), tường kem và trắng, điểm gỗ ấm.
+- **Chất thành phố:** nhà 3 đến 5 tầng, mái bằng có điều hòa và bồn nước, ban công, mặt tiền cửa hàng ở tầng trệt, máy bán nước, cột điện và dây điện, lan can, bờ kè và lối đi dạo ven biển, cửa hàng ván lướt.
+- **Xe đỗ:** ô tô cỡ nhỏ, xe tay ga, xe đạp, xe giao hàng, đỗ ở sân trước hay ô đỗ, màu dịu (trắng, xanh nhạt, bạc hà, kem). Không có mô tô và không có xe màu đỏ, để không tranh chỗ với xe của Tín. Không thương hiệu, không logo.
 - Nắng hè gắt, **nguồn sáng từ trên-trái**, bóng lá lốm đốm (komorebi) trên mặt đất, bóng đổ xanh tím lạnh, không bao giờ đen.
-- Nét sạch, chi tiết vừa phải. Ảnh mẫu rất dày chi tiết; ở cỡ hiển thị nhỏ (cụm cảnh rộng 324–631px) phải giảm bớt, kẻo thành nhiễu sau card.
-- **Góc nhìn chéo từ trên cao khoảng 45°**: thấy cả mái và mặt tiền nhà, cây có thân và tán. Riêng xe nhìn ngang (D23), texture nhìn gần như thẳng từ trên xuống.
-- Không người, không xe cộ, **không đường cho xe chạy** trong mọi tranh cảnh (D1).
+- Nét sạch, chi tiết vừa phải. Phố thị dễ thành nhiễu sau card (cụm cảnh chỉ rộng 324–631px): ưu tiên ít khối nhà lớn, dây điện thưa, đồ vật nhỏ tiết chế.
+- **Góc nhìn chéo từ trên cao khoảng 45°**: thấy cả mái và mặt tiền nhà, cây có thân và tán. Riêng xe của Tín nhìn ngang (D23), texture nhìn gần như thẳng từ trên xuống.
+- Không người. **Không đường cho xe chạy** trong mọi tranh cảnh (D1): không lòng đường, làn xe, vạch kẻ, vạch qua đường, không đường ray lộ ra, không xe đang chạy.
 
 ### 6.3 Luật chữ trong ảnh (thay luật cũ, D30)
 
@@ -193,7 +197,7 @@ Lấy từ hai ảnh mẫu `local/vibe-1.jpg`, `local/vibe-2.jpg` (gitignored), 
 
 ### 6.4 Watermark và giấy phép
 
-- Gemini: tắt watermark hiển thị bằng cài đặt Media Watermark (có từ tháng 8/2026; không áp dụng ở một số nước luật bắt buộc). Nếu không tắt được: tạo ảnh có lề thừa rồi cắt bỏ góc chứa watermark khi hậu kỳ. Watermark ẩn SynthID và metadata C2PA luôn có, chấp nhận được; không cần xóa.
+- Gemini (D34): ở Việt Nam, gói free không tắt được watermark hiển thị (chỉ AI Ultra có mục Media Watermark). Mọi ảnh lên trang được tạo với lề thừa rồi **cắt 15% mép phải và 15% mép dưới** (giữ 85% từ góc trên trái, giữ nguyên tỉ lệ khung) trước mọi bước hậu kỳ khác. Cặp ngày/đêm và các lớp xe cắt giống hệt nhau. `style-ref` không lên trang nên không cần cắt. Footer ghi "Tranh minh họa được tạo bằng AI (Gemini)" (VI) và "Illustrations generated with AI (Gemini)" (EN). Watermark ẩn SynthID và metadata C2PA luôn có, chấp nhận được; không cần xóa.
 - Real-ESRGAN (upscale, brief mục 7 bước 6): giấy phép BSD-3-Clause. Dùng bản `realesrgan-ncnn-vulkan` (chạy GPU qua Vulkan, được trên GTX 1650) với model anime (`realesrgan-x4plus-anime`). Tải về ổ D, ngoài repo.
 - BiRefNet: giấy phép MIT. Dùng file ONNX chính thức `BiRefNet-general-epoch_244.onnx` (bản phát hành v1 trên GitHub của BiRefNet, hoặc bản sao MIT `moonbox-dev/BiRefNet-ONNX` trên Hugging Face). **Không** dùng RMBG-2.0 (phi thương mại).
 - `sharp`: Apache-2.0.
@@ -211,20 +215,35 @@ Lấy từ hai ảnh mẫu `local/vibe-1.jpg`, `local/vibe-2.jpg` (gitignored), 
 
 ### 6.6 Danh sách ảnh và prompt
 
+Mọi prompt của ảnh lên trang (S1 đến S11, trừ prompt chuyển đêm và tách lớp) thêm câu cuối: `Leave a wide empty margin: nothing important in the right 18% or the bottom 18% of the image.` (vì sẽ cắt góc, mục 6.4). Riêng S1, S4, S6 đã ghi vùng cụ thể trong prompt nên không thêm.
+
 Prompt viết bằng tiếng Anh để Gemini hiểu tốt nhất. Mọi prompt cảnh (trừ S0) đính kèm **tranh chuẩn phong cách** `style-ref` làm tham chiếu đầu tiên. Gemini không xuất nền trong suốt, nên vật cần tách nền được tạo trên **nền phẳng một màu** rồi xóa nền bằng BiRefNet.
 
 **Khối phong cách chung** (chèn vào cuối mọi prompt cảnh, ghi là `[STYLE]`):
 
 ```
 Bright, clean anime background art with a hand-painted look and soft cel shading.
+A lively Japanese seaside city in the Shonan coast style: a modern coastal city,
+not a countryside village. Mid-rise buildings of three to five floors with flat
+roofs, rooftop air conditioners and water tanks, balconies, shopfronts on the
+ground floor, vending machines, a few utility poles with sparse overhead wires,
+white guard rails, palm trees.
 Saturated cobalt-blue summer sky with large white cumulus clouds, fresh yellow-green
-foliage, pink hydrangea and cherry-blossom accents, cream walls and warm wood.
+foliage, pink hydrangea and cherry-blossom accents, cream and white walls, some warm
+wood.
 Strong summer sunlight from the upper left, dappled leaf shadows on the ground,
-cool blue-violet shadows (never black). Clean edges, moderate detail, uncluttered.
+cool blue-violet shadows (never black). Clean edges, moderate detail, a few large
+readable shapes, uncluttered.
 High-angle three-quarter view from about 45 degrees above, showing both roofs and
-building fronts. No people, no vehicles, no roads or car lanes.
-Any visible text must be short, correctly spelled English words on shop signs
-(for example BAKERY, FLOWERS, CAFE). No brand names, no logos, no other languages.
+building fronts.
+Vehicles are welcome only when parked on paved forecourts or parking spaces: small
+cars, scooters, bicycles, a delivery van, in soft colours (white, pale blue, mint,
+cream). No motorcycles, no red vehicles, no moving vehicles.
+No people. No drivable roads, no street lanes, no road markings, no crosswalks, no
+visible rail tracks.
+Any visible text must be short, correctly spelled English words on signs
+(for example BAKERY, FLOWERS, CAFE, SURF). No Japanese or other non-English
+characters, no brand names, no logos, no watermark.
 ```
 
 | ID | File trong `local/art/raw/` | Tỉ lệ khi tạo | Đính kèm | Ghi chú |
@@ -233,36 +252,42 @@ Any visible text must be short, correctly spelled English words on shop signs
 | S1 | `hero-day.png` | 16:9 | style-ref | |
 | S2 | `hero-night.png` | giữ nguyên | hero-day | Chuyển đêm từ S1 |
 | S3 | `market-tiles.png` | 1:1 | style-ref | Texture |
-| S4 | `market-vignette-a-day.png` | 3:4 (dọc) | style-ref | Cụm cảnh A |
+| S4 | `market-vignette-a-day.png` | 3:4 (dọc) | style-ref | Cụm cảnh A: dãy phố mua sắm |
 | S5 | `market-vignette-a-night.png` | giữ nguyên | vignette-a-day | Chuyển đêm từ S4 |
 | S6 | (không làm ở đợt 3) | | | Cụm cảnh B, prompt giữ lại cho đợt 4 |
 | S7 | `tree-round.png`, `tree-blossom.png` | 1:1 | style-ref | Mỗi loại một ảnh |
-| S8 | `stall.png` | 1:1 | style-ref | Quầy hàng nhỏ, thay "nhà nhỏ" placeholder ở khu phố chợ |
+| S8 | `shop-building.png` | 1:1 | style-ref | Tòa nhà cửa hàng nhỏ, thay "nhà nhỏ" placeholder ở khu `market` |
 | S9 | `bike-full.png` | 4:3 | style-ref (+ ảnh Z2 nếu có) | Sprite gốc |
 | S10 | `bike-no-rider.png`, `bike-rider.png`, `bike-no-wheels.png`, `bike-rider-no-hair.png` | giữ nguyên | bike-full | Sửa từ S9 để tách lớp |
 | S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | 4:3 | style-ref | Không chữ |
 
 **S0, tranh chuẩn phong cách**
 ```
-Use the two attached images only as references for colour palette, sunlight and mood.
-Do not copy their composition or their eye-level perspective.
-Paint a small corner of a sunny seaside island town: a pedestrian plaza paved with
-light warm-grey stone tiles, two-storey shops with striped awnings and flower pots,
-a flower stall, one round leafy tree and one palm tree, and a strip of sand and
-turquoise sea in the top-right corner. [STYLE]
+Use the two attached images only as references for colour palette, sunlight, mood
+and Japanese coastal street character. Do not copy their composition, their
+eye-level perspective or the road in them.
+Paint a corner of a sunny Japanese seaside city: a paved pedestrian plaza with
+light warm-grey tiles in front, a row of three to five storey buildings with shops
+and striped awnings at street level, two vending machines, a few parked scooters,
+bicycles and one small parked car, a utility pole with sparse wires, one round
+street tree in a planter and two palm trees. Behind, a seawall promenade with a
+white railing, a sandy beach and turquoise sea in the top-right corner, and more
+city buildings fading into the distance. [STYLE]
 ```
 
 **S1, Hero ngày**
 ```
 Using the attached image as the style reference (same palette, light, line quality
-and 45-degree view), paint a wide sunny beach scene at the edge of an island town.
-Turquoise sea with white foam lines fills the top-right area. Two palm trees and a
-red-and-white beach umbrella stand on the sand on the right half. A small beach kiosk
-with a short English sign (SURF or ICE CREAM) sits near the right edge.
-The bottom quarter of the image, from 10% to 70% of the width, must be open flat
-light sand or paved ground with nothing standing on it: a vehicle will be placed
-there later. Keep the left third calm and simple (sand and a few small plants),
-because it will fade out. [STYLE]
+and 45-degree view), paint a wide sunny city beach scene on the Shonan coast.
+Turquoise sea with white foam lines fills the top-right area. A seawall promenade
+with a white railing, two palm trees, a red-and-white beach umbrella, a surf shop
+with a short English sign (SURF) and a few mid-rise seaside buildings stand on the
+right half, with a small parked car and two bicycles beside the shop.
+The lower part of the image, from 60% down to the bottom edge and from 8% to 62%
+of the width, must be open flat light sand or paved ground with nothing standing on
+it: a vehicle will be placed there later. Keep the left third calm and simple (sand
+and a few small plants), because it will fade out. The right 15% and the bottom 15%
+will be cut off, so put nothing important there. [STYLE]
 ```
 
 **Chuyển đêm (S2 từ S1, S5 từ S4)**
@@ -270,38 +295,42 @@ because it will fade out. [STYLE]
 Turn this exact image into a night scene. Keep the composition, every object, its
 position, size and outline exactly the same; do not add, remove or move anything,
 and keep any text identical. Deep blue-violet night sky with a few stars, soft
-moonlight from the upper left, warm yellow light glowing from windows, lamps and
-shop signs, gentle glow around light sources. Same art style.
+moonlight from the upper left, warm yellow light glowing from windows, lamps,
+vending machines and shop signs, gentle glow around light sources. Parked vehicles
+stay parked with their lights off. Same art style.
 ```
 
-**S3, texture gạch lát**
+**S3, texture lát vỉa hè**
 ```
 Using the attached image as the style reference, paint a seamless, tileable texture
-of light warm-grey stone paving tiles seen from directly above, with subtle colour
-variation and a few tiny fallen leaves. Even soft lighting, no shadows cast by
-objects, no objects, no text. Square image.
+of a city sidewalk paved with light warm-grey rectangular stone pavers, seen from
+directly above, with subtle colour variation and a few tiny fallen leaves. Even
+soft lighting, no shadows cast by objects, no objects, no markings, no manhole
+covers, no text. Square image.
 ```
 
-**S4, cụm cảnh A (dãy cửa hàng)**
+**S4, cụm cảnh A (dãy phố mua sắm)**
 ```
-Using the attached image as the style reference, paint a short row of three small
-market shops with colourful striped awnings, crates of fruit and flowers outside,
-potted plants and one wooden bench, standing on light warm-grey stone paving tiles.
-Short English shop signs only (FRUIT, FLOWERS, BAKERY). Keep all objects inside the
-central 70% of the image; the outer 15% on every side is plain paving tiles with
-nothing on them. [STYLE]
+Using the attached image as the style reference, paint a short city shopping block:
+three narrow buildings of three to four floors side by side, shops with colourful
+striped awnings at street level, balconies and rooftop units above, one vending
+machine, two parked scooters, one parked bicycle, potted plants and one bench,
+standing on light warm-grey stone pavers.
+Short English shop signs only (BAKERY, FLOWERS, CAFE). Keep all objects inside the
+area from 12% to 72% of both the width and the height; everything outside it is
+plain paving with nothing on it. [STYLE]
 ```
 
 Prompt S4 tạo ở tỉ lệ 3:4 dọc vì vùng cụm cảnh dọc (mục 5.7); nếu Gemini không chọn được tỉ lệ thì thêm câu "Portrait 3:4 image." vào cuối prompt.
 
-**S6, cụm cảnh B (góc chợ hoa), để dành cho đợt 4, không tạo ở đợt 3**
+**S6, cụm cảnh B (góc cửa hàng ven biển), để dành cho đợt 4, không tạo ở đợt 3**
 ```
-Using the attached image as the style reference, paint a corner of a flower market:
-a flower stall with buckets of hydrangeas and sunflowers, a small drinks vending
-machine (sign DRINKS only, no brand), one small tree in a round stone planter,
-on light warm-grey stone paving tiles. Keep all objects inside the central 70% of
-the image; the outer 15% on every side is plain paving tiles with nothing on them.
-[STYLE]
+Using the attached image as the style reference, paint a corner of a seaside city
+block: a two-storey convenience shop with a sign DRINKS only, two vending machines,
+a surfboard rack, a flower stand, one small parked delivery van and one street tree
+in a square planter, on light warm-grey stone pavers. Keep all objects inside the
+area from 12% to 72% of both the width and the height; everything outside it is
+plain paving with nothing on it. [STYLE]
 ```
 
 **S7, cây (hai ảnh riêng)**
@@ -312,12 +341,13 @@ deciduous tree (second image: a small tree with pink blossoms), seen from about
 light-grey background. No ground, no shadow, no other objects, no text.
 ```
 
-**S8, quầy hàng**
+**S8, tòa nhà cửa hàng nhỏ**
 ```
-Using the attached image as the style reference, paint a single small wooden market
-stall with a striped awning and crates of fruit, seen from about 45 degrees above,
-centred, on a plain flat light-grey background. No ground, no shadow, no people,
-no text.
+Using the attached image as the style reference, paint a single small two-storey
+city shop building with a flat roof, a rooftop air conditioner, a balcony, a
+striped awning and one vending machine by the door, seen from about 45 degrees
+above, centred, on a plain flat light-grey background. No ground, no shadow, no
+people, no vehicles, no text.
 ```
 
 **S9, chibi trên Z2**
@@ -347,7 +377,7 @@ bike-rider-no-hair: From the rider-only image: remove the hair that shows below
 ```
 
 **S11, ảnh minh họa project** (khái niệm, không UI, không chữ). Chung cho cả ba: `Using the attached image as the style reference, paint a conceptual illustration, 4:3. No user interface, no screens, no text, no numbers, no logos. Bright anime style, simple composition with one clear subject.`
-- `transaction-map`: `A small floating island map seen from above with many glowing red location pins and soft light pulses spreading between them.`
+- `transaction-map`: `A miniature model of a seaside city on a small floating island, seen from above, with many glowing red location pins and soft light pulses spreading between them.`
 - `onboarding-sdk`: `A friendly open gate with a large ID card floating in front of it and a big green check mark, a small queue of paper-plane envelopes flying through.`
 - `anti-fraud-detections`: `A glowing shield and a large magnifying glass hovering over a stream of coins and dots, one suspicious dot highlighted in orange.`
 
@@ -391,7 +421,7 @@ bike-rider-no-hair: From the rider-only image: remove the hair that shows below
 | Cụm cảnh A ngày | theo bảng 5.7, ước ≤ 631 × 700 | WebP q90, 1050 × 1400 (3:4) | 90KB | Lazy |
 | Cụm cảnh A đêm + lớp đèn | như trên | như trên | 90KB + 30KB | Lazy, chỉ đêm |
 | Cây (2 loại) | ≤ 42 (desktop) | WebP alpha 128 × 128 | 10KB mỗi ảnh | Lazy |
-| Quầy hàng | ≤ 58 | WebP alpha 160 × 160 | 12KB | Lazy |
+| Tòa nhà nhỏ | ≤ 58 | WebP alpha 160 × 160 | 12KB | Lazy |
 | Lớp xe (thân, 2 bánh, người, tóc) | khung 72 × 62 | WebP alpha, khung 288 × 248 | tổng 35KB | Sớm (xe ở màn đầu) |
 | Ảnh minh họa project | ~360 × 270 (dialog) | WebP q90, 1200 × 900 | 50KB | Lazy |
 
@@ -410,18 +440,18 @@ bike-rider-no-hair: From the rider-only image: remove the hair that shows below
 
 - **Texture:** `[data-zone="market"]` dùng `public/art/textures/market-tiles.webp` làm `background-image` lặp (D25), `background-size` 256px. Mép trên và dưới chuyển mềm sang khu công viên và khu vui chơi (ví dụ texture đặt ở pseudo-element có `mask-image` gradient dọc), giữ cảm giác gradient hiện có.
 - **Cụm cảnh:** thay khối placeholder `.vignette` ở khu phố chợ bằng ảnh cụm A, `object-fit: cover` căn giữa (vật chính nằm trong 70% giữa ảnh nên vẫn thấy ở vùng hẹp 1:2), giữ mask radial hiện có (`black 45%, transparent 72%`, chỉnh được). Các khu khác vẫn placeholder.
-- **Cây và quầy:** trong khu phố chợ, vật trang trí loại `tree` dùng hai ảnh cây (chọn theo seed), loại `building` dùng ảnh quầy hàng. Mỗi vật có bóng tiếp đất hình elip bằng CSS (`--ground-shadow`, lệch về phải-dưới theo hướng sáng). Ảnh không có bóng sẵn. Giữ nguyên `placeDecor`, `SWAY_EVERY`, rung khi xe qua (A3). Các khu khác vẫn placeholder.
+- **Cây và tòa nhà nhỏ:** trong khu phố chợ, vật trang trí loại `tree` dùng hai ảnh cây (chọn theo seed), loại `building` dùng ảnh tòa nhà cửa hàng nhỏ. Mỗi vật có bóng tiếp đất hình elip bằng CSS (`--ground-shadow`, lệch về phải-dưới theo hướng sáng). Ảnh không có bóng sẵn. Giữ nguyên `placeDecor`, `SWAY_EVERY`, rung khi xe qua (A3). Các khu khác vẫn placeholder.
 - **Bảng thông báo** đứng trên texture, bóng đổ dưới chân theo cùng hướng sáng.
 
 ### 7.6 Tải ảnh
 
 - Ảnh đúng theme bắt đầu tải sớm (không chờ hydrate), ảnh của theme còn lại không tải lúc đầu (CLAUDE.md). Cách gợi ý: cả hai ảnh Hero `loading="lazy"`; ảnh không đúng theme bị `display: none` bằng CSS (`.dark`) nên trình duyệt không tải; ảnh đúng theme đặt `fetchPriority="high"`. Đo LCP trước và sau; nếu LCP tệ hơn mốc trước đợt 3 quá 0,2s thì thêm preload chọn theo theme trong script theme chạy trước hydrate. Tra docs `next/image` bản 16.5 (`preload`/`priority`, `fetchPriority`, `getImageProps`) trước khi chọn.
-- Ảnh các khu bên dưới (cụm cảnh, cây, quầy, ảnh minh họa) lazy.
+- Ảnh các khu bên dưới (cụm cảnh, cây, tòa nhà nhỏ, ảnh minh họa) lazy.
 
 ### 7.7 Ban đêm (vừa đủ)
 
 - **Có bản đêm vẽ riêng:** Hero (S2), cụm cảnh A (S5), mỗi bản có lớp ánh đèn tách bằng script. Lớp ánh đèn đợt này để tĩnh; nhấp nháy A5 theo lớp đèn là đợt 4.
-- **Lớp phủ đêm** (token mới `--night-overlay`: trong suốt ban ngày, xanh tím bán trong suốt ban đêm), **chỉ trong khu phố chợ** ở đợt này, phủ lên: texture, đường, cây, quầy. Các khu placeholder khác không phủ (đã có màu token đêm).
+- **Lớp phủ đêm** (token mới `--night-overlay`: trong suốt ban ngày, xanh tím bán trong suốt ban đêm), **chỉ trong khu phố chợ** ở đợt này, phủ lên: texture, đường, cây, tòa nhà nhỏ. Các khu placeholder khác không phủ (đã có màu token đêm).
 - **Nằm trên lớp phủ:** tranh có bản đêm (Hero, cụm cảnh A), lớp ánh đèn, quầng đèn đường. Bảng thông báo đổi màu bằng token, không bị phủ. Cụm cảnh không giao đường hay cây (đợt 2 đã đảm bảo), nên đặt chúng trên lớp phủ không làm lệch thứ tự hiển thị.
 - Xe: thử ban đêm với sprite thật; nếu quá sáng so với cảnh thì giảm độ sáng bằng token (ví dụ `--bike-night-dim` qua `filter: brightness()` tĩnh, không animate). Người làm chọn và ghi lại.
 - Đổi theme vẫn là đổi ngay (A9 crossfade ở đợt 4).
@@ -463,7 +493,7 @@ Mỗi mục có cách kiểm. Chủ dự án chấm "đạt" hoặc "không đ�
 | T3 | Màu mép cụm cảnh khớp nền | Độ lệch OKLab (ΔE) giữa màu trung bình dải mép ảnh (15% ngoài cùng) và màu trung bình ô texture ≤ **0,08** |
 | T4 | Texture liền mạch | Ghép 3×3 ô bằng script, độ lệch trung bình theo đường nối ≤ độ lệch trung bình giữa hai cột pixel kề nhau bất kỳ bên trong ô × 1,5 |
 | T5 | Xe ghép đúng | Ghép các lớp xe, so với `bike-full` đã xóa nền: ≥ 97% điểm ảnh có alpha > 0,5 trùng nhau |
-| T6 | Bản đêm không lệch bố cục | Chồng bản đêm lên bản ngày ở 50%: cạnh của các vật chính (mái, cây, quầy) lệch ≤ 8px ở cỡ hiển thị lớn nhất. Đo bằng mắt trên ảnh chồng do script tạo |
+| T6 | Bản đêm không lệch bố cục | Chồng bản đêm lên bản ngày ở 50%: cạnh của các vật chính (mái, cây, tòa nhà nhỏ) lệch ≤ 8px ở cỡ hiển thị lớn nhất. Đo bằng mắt trên ảnh chồng do script tạo |
 | T7 | Tương phản | Chữ trên giấy, card, Hero ≥ 4.5:1 ngày và đêm (tính tay như đợt 2) |
 | T8 | Đường không đè bảng, test sẵn có | `npm run test:e2e` |
 
@@ -474,10 +504,10 @@ Mỗi mục có cách kiểm. Chủ dự án chấm "đạt" hoặc "không đ�
 | M1 | Hướng sáng | Mọi ảnh và bóng CSS đều sáng từ trên-trái, bóng đổ về phải-dưới |
 | M2 | Góc nhìn | Mọi cảnh chéo ~45°; texture từ trên xuống; xe nhìn ngang |
 | M3 | Bảng màu | Cùng tông với `style-ref`: không ảnh nào xỉn hơn hoặc rực hơn rõ rệt khi đặt cạnh nhau |
-| M4 | Không đường trong tranh | Không có làn xe, vạch kẻ đường trong ảnh |
+| M4 | Không đường trong tranh | Không có lòng đường, làn xe, vạch kẻ, đường ray lộ ra hay xe đang chạy trong ảnh; xe chỉ đỗ |
 | M5 | Chữ | Chỉ tiếng Anh, đọc được, đúng chính tả, không thương hiệu; không chữ ở ảnh project, texture, cây, xe |
 | M6 | Không watermark | Không có dấu hiển thị ở góc ảnh |
-| M7 | Tỉ lệ | Cây, quầy, bảng, cửa nhà trong cụm cảnh cùng thước đo (cửa nhà không nhỏ hơn quầy, cây không nhỏ hơn bảng) |
+| M7 | Tỉ lệ | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà trong cụm cảnh cùng thước đo (cửa nhà cao hơn xe tay ga, ô tô không to hơn mặt tiền một cửa hàng, cây không nhỏ hơn bảng) |
 | M8 | Xe đọc được | Ở 72px (desktop) và 45px (mobile) vẫn nhận ra: mũ vàng, tóc đen dài, áo trắng, xe đỏ, hai bánh căm |
 | M9 | Chi tiết Z2 | Bình giọt nước, đèn tròn, yên phẳng, pô crôm; không chi tiết sai rõ (thừa bánh, pô mọc lung tung) |
 | M10 | Ảnh project | Khái niệm, không giống UI hay màn hình, cùng phong cách |
@@ -485,7 +515,7 @@ Mỗi mục có cách kiểm. Chủ dự án chấm "đạt" hoặc "không đ�
 
 ### 9.3 Kiểm tra "sticker" và luật dừng
 
-- **S-test:** chủ dự án xem ảnh chụp khu phố chợ ở 1440×900 (ngày và đêm) và 390×844 (ngày), liệt kê mọi vật trông như dán lên nền (cụm cảnh, cây, quầy, bảng, xe).
+- **S-test:** chủ dự án xem ảnh chụp khu phố chợ ở 1440×900 (ngày và đêm) và 390×844 (ngày), liệt kê mọi vật trông như dán lên nền (cụm cảnh, cây, tòa nhà nhỏ, bảng, xe).
 - **Đạt** khi không có vật nào bị liệt kê, và T3, T4, M1, M3, M7, M11 đạt.
 - **Không đạt:** người làm sửa theo thứ tự: chỉnh mask, chỉnh màu nền khu/texture, chỉnh bóng tiếp đất, tạo lại ảnh với prompt đã sửa. Tối đa **2 vòng sửa**.
 - Sau 2 vòng vẫn không đạt: **dừng**, không làm thêm ảnh, ghi lại vấn đề và đề xuất đổi quy trình vào `docs/decisions.md`, báo chủ dự án. Đợt 4 không bắt đầu khi chưa đạt.
@@ -500,7 +530,7 @@ Người làm chụp (build production, `/vi`) và lưu ngoài repo, gửi đư�
 
 - Tờ giấy là `<button>`, có tên truy cập là tên project, focus rõ ở cả hai theme, Tab theo thứ tự project.
 - Dialog: có tiêu đề (tên project), bẫy focus, Esc đóng, focus trả về đúng tờ giấy (mục 5.3); nút Trước/Tiếp/Đóng có tên rõ (i18n mục 5.6).
-- Mọi ảnh art (Hero, cụm cảnh, cây, quầy, xe, lớp đèn, lớp phủ đêm) `aria-hidden` hoặc `alt=""`, không nhận chuột/focus. Ảnh minh họa project `alt=""` (trang trí), nhãn "Ảnh minh họa" là chữ DOM.
+- Mọi ảnh art (Hero, cụm cảnh, cây, tòa nhà nhỏ, xe, lớp đèn, lớp phủ đêm) `aria-hidden` hoặc `alt=""`, không nhận chuột/focus. Ảnh minh họa project `alt=""` (trang trí), nhãn "Ảnh minh họa" là chữ DOM.
 - Giảm chuyển động: không lắc tờ giấy, dialog không hiệu ứng, mọi yêu cầu cũ giữ nguyên.
 - Axe (wcag2a, wcag2aa): 0 vi phạm ở VI/EN, ngày/đêm, có và không có dialog mở.
 
@@ -542,6 +572,8 @@ Lệnh phải pass: `npm run lint`, `npm run typecheck`, `npm test`, `npm run te
 - **D30, Chữ trang trí trong ảnh.** Thay luật "không có chữ trong ảnh": cho phép chữ trang trí tiếng Anh theo mục 6.3; ảnh project, bản đồ, texture, cây, xe vẫn không chữ. Lý do: ảnh không chữ trông chung chung; nội dung thật vẫn là chữ DOM.
 - **D31, Ngân sách JS.** Sửa D5: tổng JS trang chính ≤ ~190KB gzip tới hết đợt 4; đợt 5 tối ưu (lucide, next-intl phía client) và đặt lại mục tiêu. Lý do: framework Next App Router đã ~160KB gzip, 100KB không đạt được với stack đã chốt (D7, D21).
 - **D32, Quy trình art.** Gemini (Nano Banana) là công cụ chính, chủ dự án tạo ảnh; hậu kỳ bằng script trên máy (`sharp`, BiRefNet ONNX); mờ mép bằng CSS mask; góc nhìn chéo ~45°, sáng từ trên-trái; chibi tạo từ mô tả, không dùng ảnh thật; ban đêm đợt 3 ở mức vừa đủ (mục 7.7).
+
+- **D33, Phong cách thành phố biển (2026-12-14, chủ dự án yêu cầu).** Art theo thành phố biển Nhật kiểu Shonan thay vì thị trấn nông thôn: nhiều tòa nhà, có xe đỗ; vẫn không người, không đường cho xe chạy (D1), trang vẫn là hòn đảo (D20). Lý do: hợp mood chủ dự án muốn và hai ảnh mẫu.
 
 ## 14. Phần để người làm tự quyết
 

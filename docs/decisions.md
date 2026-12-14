@@ -230,3 +230,13 @@
 - Chibi tạo từ mô tả, không dùng ảnh thật.
 - Ban đêm ở đợt 3 làm ở mức vừa đủ (spec §7.7).
 - **Lý do:** Gemini kèm script cần ít setup và giữ được phong cách đồng bộ hơn mua asset hay thuê vẽ; tạo chibi từ mô tả để không gửi ảnh cá nhân ra ngoài.
+
+## D33, 2026-12-14: Phong cách thành phố biển
+
+- Art theo thành phố biển Nhật kiểu Shonan, không phải thị trấn nông thôn: nhiều tòa nhà, có xe đỗ. Vẫn không người, không đường cho xe chạy trong tranh (D1), không mô tô hay xe màu đỏ. Trang vẫn là một hòn đảo (D20).
+- **Lý do:** đúng mood chủ dự án muốn và hai ảnh mẫu.
+
+## D34, 2026-12-14: Cắt watermark và ghi nguồn ảnh AI
+
+- Ở Việt Nam, gói Gemini miễn phí không tắt được watermark hiển thị. Ảnh lên trang được cắt 15% mép phải và 15% mép dưới; footer ghi "Tranh minh họa được tạo bằng AI (Gemini)" (VI và EN). SynthID vẫn còn trong ảnh.
+- **Lý do:** trang không lộ dấu ở góc tranh mà người xem vẫn biết tranh do AI tạo. Chủ dự án đã được báo rằng quy định ghi nhãn sản phẩm AI có thể liên quan tới việc cắt dấu (chưa tra kỹ luật) và chọn phương án này.

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime dọc, nhìn từ trên cao. Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường uốn lượn từ Hero xuống tới ngôi nhà cuối trang, theo tiến độ cuộn (D20).
+Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển thị luôn là "Tín", có dấu, ở mọi ngôn ngữ). Cả trang là một hòn đảo anime dọc, nhìn từ trên cao; trên đảo là thành phố biển Nhật kiểu Shonan (D33). Chibi Tín lái Kawasaki Z2 đỏ chạy trên con đường uốn lượn từ Hero xuống tới ngôi nhà cuối trang, theo tiến độ cuộn (D20).
 
 **Ưu tiên số một:** nhà tuyển dụng đọc được thông tin trong ~30 giây. Hiệu ứng phải nhẹ và không được làm chậm trang. Khi phải chọn giữa nội dung/hiệu năng và hiệu ứng, chọn nội dung/hiệu năng.
 

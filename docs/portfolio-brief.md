@@ -17,6 +17,7 @@
 > **Đổi concept ngày 2026-12-13 (D20).** Bản cũ (khung kính cố định, đường viền chạy quanh trang, xe chạy 1,5 vòng) đã bỏ.
 
 - **Cả trang web là một hòn đảo dọc**, vẽ theo **phong cách anime, nhìn từ trên cao**, tươi sáng: trời xanh, mây trắng, biển trong. Biển bao quanh đảo (thấy ở trên, dưới, và hai bên trên desktop).
+- **Chủ đề art (D33): thành phố biển Nhật kiểu Shonan** trên đảo: nhiều tòa nhà, xe đỗ, phố ven biển; không phải thị trấn nông thôn.
 - Đảo chia thành các khu, mỗi khu gắn với một phần nội dung. Nền đảo **cuộn cùng nội dung**.
 - Một **con đường uốn lượn** chạy từ bãi biển ở Hero xuống tới ngôi nhà ở cuối trang. Nhân vật chibi Tín lái chiếc **Kawasaki Z2 (Z750RS) đời 1973 màu đỏ** chạy trên con đường này theo tiến độ cuộn.
 - Ảnh tham chiếu chỉ dùng cho vibe, màu sắc và phong cảnh; hòn đảo sẽ tự thiết kế.
