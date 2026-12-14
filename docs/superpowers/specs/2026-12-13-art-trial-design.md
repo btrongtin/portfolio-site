@@ -234,6 +234,8 @@ wood.
 Strong summer sunlight from the upper left, dappled leaf shadows on the ground,
 cool blue-violet shadows (never black). Clean edges, moderate detail, a few large
 readable shapes, uncluttered.
+Vivid, highly saturated colours with strong light and shadow contrast, like a hot
+midsummer noon; no haze, no washed-out or pastel tones.
 High-angle three-quarter view from about 45 degrees above, showing both roofs and
 building fronts.
 Vehicles are welcome only when parked on paved forecourts or parking spaces: small
@@ -264,23 +266,28 @@ characters, no brand names, no logos, no watermark.
 **Style lưu sẵn trong Gemini (gọi bằng `@tên`).** Phần "Nguyên tắc" chỉ tả **nét vẽ**, không tả nội dung cảnh, góc nhìn hay giờ trong ngày (những thứ đó nằm trong từng prompt), vì nội dung cảnh sẽ lẫn vào texture, cây, xe và ảnh project:
 
 ```
-Hand-painted anime background art with a bright, luminous, high-key look. Soft cel
-shading combined with gentle painterly gradients, thin clean outlines in darker
+Hand-painted anime background art with vivid, punchy colour like a hot midsummer
+noon. High saturation and strong contrast between sunlit areas and shadows. Soft
+cel shading combined with gentle painterly gradients, thin clean outlines in darker
 tones of each colour (not black), crisp edges.
 
 Do
-- Palette: saturated cobalt and turquoise blues, fresh yellow-green foliage, cream
-  and white, warm wood brown, soft pink accents.
-- In daylight: strong warm summer sun from the upper left, bright highlights,
-  dappled leaf shadows, cool blue-violet shadows.
+- Palette: rich deep cobalt sky and turquoise sea, intense fresh yellow-green
+  foliage, warm cream and clean white, warm wood brown, bright pink, red and yellow
+  accents.
+- In daylight: blazing summer sun from the upper left, bright sunlit surfaces,
+  clearly defined dappled leaf shadows, deep cool blue-violet shadows.
+- Keep colours clear and separate: neighbouring objects differ in hue or brightness.
 - Surfaces: subtle hand-painted texture and light weathering on walls, wood, tiles
   and metal.
-- Foliage painted as layered leaf clusters; when sky or sea is visible, large soft
+- Foliage painted as layered leaf clusters; when sky or sea is visible, large bright
   white cumulus clouds and sparkling water.
 - Rich but readable detail: clear main shapes first, small details kept tidy.
 - Follow the camera angle, subject, background and time of day given in each prompt.
 
 Don't
+- No washed-out, faded, pastel, hazy or milky tones, no flat even lighting, no grey
+  veil over the image.
 - No pure black shadows, no muddy or cluttered linework, no flat vector look, no
   3D render or photo look.
 - Do not add objects, buildings, vehicles, people, scenery or text that the prompt
