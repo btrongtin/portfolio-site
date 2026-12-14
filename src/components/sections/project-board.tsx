@@ -46,7 +46,8 @@ export function ProjectBoard({
         // False closes a board that another click has overtaken.
         setOpen(request === latestRequest)
       },
-      // Offline or a redeploy: give up quietly, the next click tries again.
+      // Give up quietly. After going offline the next click tries again; after
+      // a redeploy (no Skew Protection) the old chunk 404s until a reload.
       () => setOpen(false)
     )
   }

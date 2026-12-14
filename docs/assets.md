@@ -244,3 +244,34 @@ Ngân sách dung lượng của spec §7.3 tính trên file trình duyệt nhậ
 | S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | Ảnh minh họa project |
 
 Tỉ lệ, ảnh đính kèm và prompt của từng ảnh: spec đợt 3 §6.6.
+
+## Việc để lại sau đợt 3
+
+**Dialog project**
+- Tải chunk lỗi thì không có thông báo; sau khi redeploy, bấm tờ giấy không mở được cho tới khi tải lại trang.
+- `project-sheet.tsx` đặt `h3` trong `button` (HTML không hợp lệ, tên project mất khỏi điều hướng theo heading).
+- Soát focus ban đầu (rơi vào link hoặc nút chuyển ở cuối, không phải đầu dialog) và hover nút đóng (`.dialog-close` đè nền hover).
+- Key `project.open` và `src/components/ui/card.tsx` không còn dùng.
+
+**Hero**
+- Trang 404 và styleguide cũng preload tranh Hero (preload nằm ở layout).
+- `sizes` (72rem) nhỏ hơn bề rộng vẽ thật khi màn hình rộng hơn khoảng 2000px.
+- Chưa kiểm tương phản chữ Hero trên 2560px (cả ngày lẫn đêm; lưu ý ban ngày).
+
+**Test**
+- `hero-contrast.spec.ts` nên assert theme đã áp dụng và có lấy được điểm ảnh.
+- Chưa có test: mở trang ban đêm thì không tải tranh cụm cảnh ban ngày.
+
+**Công cụ art (sửa trước đợt art của đợt 4)**
+- `art.mjs align` sai với lớp chỉ phủ một phần dáng (xem mục Quy trình).
+- `art.mjs tile` không có `--quality`; `--size` dưới 128 mà không truyền `--overlap` thì báo lỗi khó hiểu.
+- `remove_bg.py` bỏ kênh alpha của ảnh vào.
+
+**Ngân sách đợt 4**
+- Texture khu tải cùng trang (CSS `background-image`, không lazy): xem lại trước khi thêm texture.
+
+**Hiệu năng và hình**
+- So sánh FPS chỉ đạt theo cách đo của spec đợt 3 (mục T1).
+- Tiệm lặp một tranh; trên mobile khu chợ chủ yếu là tiệm.
+- Biển "BAKERY" bị cắt ở 1440.
+- Bánh sau của sprite xe dùng ảnh có đĩa phanh của bánh trước (D40).

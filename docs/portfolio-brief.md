@@ -212,7 +212,7 @@ Máy hiện tại: GTX 1650 4GB, chỉ dùng cho việc nhẹ.
 | 5. Xóa nền | rembg / BiRefNet (MIT) | Máy local (CPU) |
 | 6. Upscale | Real-ESRGAN (model anime) | Máy local |
 
-> Prompt luôn ghi "không chữ, không biển hiệu có ký tự, không vẽ đường". Cụm cảnh và tranh lớn làm mờ mép (mask) khi xuất ảnh.
+> Prompt luôn ghi "không vẽ đường". Chữ trong ảnh theo D30: tranh cảnh được có chữ trang trí tiếng Anh; ảnh project, bản đồ, texture, cây và xe ghi "không chữ". Cụm cảnh và tranh lớn làm mờ mép (mask) khi xuất ảnh.
 > Ghi chú: kiểm tra watermark hiển thị của các app; đọc điều khoản Kaggle về chạy web UI; tránh RMBG-2.0 (giấy phép phi thương mại).
 
 ## 8. Lộ trình
