@@ -40,7 +40,7 @@ Chiều cao bằng chiều cao card hoặc bảng, đổi theo nội dung và ng
 
 ## Kết quả thử art đợt 3
 
-Đo ngày 2026-12-14 (commit `b76e258`), tiêu chí ở spec đợt 3 §9. Chi tiết số đo hiệu năng và tương phản: [performance-a11y.md](performance-a11y.md), mục "Sau phần B". Ảnh duyệt ở `local/art/shots/` (gitignored), chụp lại bằng:
+Đo ngày 2026-12-14 (commit `b76e258`), tiêu chí ở spec đợt 3 §9. Chi tiết số đo hiệu năng và tương phản: [performance-a11y.md](performance-a11y.md), mục "Sau phần B". Ảnh duyệt ở `local/art/shots/` (gitignored), chụp lại bằng lệnh dưới đây (cần `local/art/work/bike/full.png`, file gitignored, tạo theo bước 8 ở mục "Quy trình"):
 
 ```bash
 SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.config.ts art-shots
@@ -50,7 +50,7 @@ SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.
 
 | # | Tiêu chí | Số đo | Kết quả |
 |---|---|---|---|
-| T1 | Ngân sách spec §8 | LCP ngày 1,81s, đêm 2,12s; CLS 0; ảnh ban đầu nhiều nhất 369,4KB; JS 186,3KB; FPS 390×844 -7% (blur) và -4% (không blur), 1440×900 +17% và -3% so mốc | Đạt |
+| T1 | Ngân sách spec §8 | LCP ngày 1,81s, đêm 2,12s; CLS 0; ảnh ban đầu nhiều nhất 369,4KB; JS 186,3KB; FPS 390×844 -7% (blur) và -4% (không blur), 1440×900 +17% và -3% so mốc. Mốc cuộn quãng dài hơn 1,5 đến 2,3 lần trong cùng 5 giây, nên số FPS không cho thấy chi phí cuộn trên mỗi điểm ảnh không tăng | Đạt theo cách đo của spec §8, riêng FPS cần chủ dự án cân |
 | T2 | Dung lượng từng ảnh (gửi về, kể cả header) | Hero ngày 150,6KB desktop DPR 2, 53,0KB mobile; Hero đêm 154,5 / 55,3KB (≤ 180 / 70); đèn Hero 16,7KB (≤ 40); texture 29,3KB (≤ 50); cụm cảnh ngày 85,2KB, đêm 76,8KB (≤ 90), đèn 27,1KB (≤ 30); cây 9,4 và 9,8KB (≤ 10); tòa nhà 11,7KB (≤ 12); 5 lớp xe 34,2KB (≤ 35). Ảnh project: không áp dụng (D41) | Đạt |
 | T3 | ΔE mép cụm cảnh và nền (≤ 0,08) | Ngày 0,013. Đêm (nền đã chồng `--night-overlay`) 0,044. Mép tranh Hero không thuộc T3: ngày 0,212, đêm 0,103, chủ dự án đã chấp nhận | Đạt |
 | T4 | Texture liền mạch (tỉ lệ ≤ 1,5) | Cột 0,62, hàng 0,31 | Đạt |
@@ -67,9 +67,9 @@ SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.
 | M2 | Cảnh chéo ~45°, texture từ trên xuống, xe nhìn ngang | `*-market-full.png`, `tiles-3x3.png` | |
 | M3 | Cùng tông với `style-ref`, không ảnh nào xỉn hoặc rực hơn rõ rệt | `*-hero.png`, `*-market.png` | |
 | M4 | Không lòng đường, làn xe, vạch kẻ, đường ray hay xe đang chạy trong ảnh | `*-hero.png`, `*-market-full.png`, `*-overlay.png` | |
-| M5 | Chữ chỉ tiếng Anh, đúng chính tả, không thương hiệu; không chữ ở texture, cây, xe | `*-hero.png`, `*-market-full.png` | |
+| M5 | Chỉ tiếng Anh, đọc được, đúng chính tả, không thương hiệu; không chữ ở ảnh project, texture, cây, xe | `*-hero.png`, `*-market-full.png` | |
 | M6 | Không có watermark | tất cả | |
-| M7 | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà cùng thước đo | `*-market-full.png` | |
+| M7 | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà trong cụm cảnh cùng thước đo (cửa nhà cao hơn xe tay ga, ô tô không to hơn mặt tiền một cửa hàng, cây không nhỏ hơn bảng) | `*-market-full.png` | |
 | M8 | Xe đọc được ở 72px và 45px | `1440-*-hero.png`, `390-*-hero.png` | |
 | M9 | Z2 đúng: bình giọt nước, đèn tròn, yên phẳng, pô crôm; không chi tiết sai | `bike-composite-vs-full.png` | |
 | M10 | Ảnh project (không áp dụng trong đợt 3: giữ placeholder, D41) | | |

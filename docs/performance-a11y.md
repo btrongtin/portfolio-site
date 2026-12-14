@@ -249,7 +249,8 @@ Mốc `3e6847a` (build trong git worktree tạm ngoài repo, `npm ci` riêng, đ
 | 1440×900, có blur | 56,3 (41,8; 55,5; 54,8; 57; 64; 63,7) | 65,6 (42,3; 65,7; 66,2; 61,7; 65,5; 66,6) | +17% | +20%; +3% | 0–2 / 0–3 |
 | 1440×900, không blur | 69,0 (51,7; 69; 69,1; 68,9; 67,5; 69,7) | 67,2 (53,8; 67,6; 63,5; 68,7; 66,8; 67,5) | -3% | -8%; -2% | 0 / 0–1 |
 
-- Đạt ngưỡng (không thấp hơn mốc quá 10%), nên không cần tách nguyên nhân bằng cách ẩn từng lớp.
+- **Hai bản cuộn quãng đường rất khác nhau trong cùng 5 giây.** Quãng cuộn (`scrollHeight` trừ chiều cao cửa sổ) của mốc là 9494px ở 1440×900 và 10237px ở 390×844, của bản hiện tại là 4206px và 6846px. Mốc phải đi nhiều điểm ảnh mỗi giây hơn khoảng 2,3 lần (desktop) và 1,5 lần (mobile), nên phép so có lợi cho bản hiện tại. Điều này có thể giải thích mức +17% ở 1440×900 có blur, và có thể che một mức tụt lớn hơn 10%.
+- "Đạt ngưỡng" (không thấp hơn mốc quá 10%) đúng theo cách đo của spec đợt 3 §8, nhưng **không cho thấy chi phí cuộn trên mỗi điểm ảnh không tăng**. Ngưỡng không bị chạm nên chưa tách nguyên nhân bằng cách ẩn từng lớp.
 - Mức tụt -15% và -23% ở 390×844 trong mục "Sau cây và tòa nhà nhỏ" **không lặp lại** khi đo lưng kề lưng: lần đó so với số của một phiên khác. Cùng commit mốc, 390×844 đo được 101,8 ở phiên trưa và 130,6 ở phiên này.
 
 #### Lighthouse 13.8.0 (mobile, `/vi`, hai theme)
@@ -266,7 +267,7 @@ Theme ép bằng múi giờ của trang (Node API, `page.emulateTimezone`): ngà
 | Ảnh tải về | 109,0KB | giống nhau | 114,5KB | giống nhau | | |
 | Tổng tải về | 436,7KB | giống nhau | 434,9KB | giống nhau | | |
 
-Số LCP đêm thấp hơn khoảng 2,50s ghi ở mục trước; hai lần đo khác phiên nên chưa kết luận là trang nhanh hơn. Vẫn cần đo lại trên bản deploy.
+Số LCP đêm thấp hơn khoảng 2,50s ghi ở mục "Sau cây và tòa nhà nhỏ khu phố chợ"; hai lần đo khác phiên nên chưa kết luận là trang nhanh hơn. Vẫn cần đo lại trên bản deploy.
 
 #### Ảnh tải ban đầu (`/vi`, không cuộn)
 
