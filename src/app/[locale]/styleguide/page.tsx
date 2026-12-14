@@ -100,7 +100,7 @@ const COLOR_TOKENS = [
 const TYPE_SCALE = [
   ["Hero h1", "text-6xl font-bold md:text-7xl"],
   ["Section h2", "text-2xl font-semibold md:text-3xl"],
-  ["Project h3", "text-lg font-semibold"],
+  ["Project h3", "text-base font-semibold"],
   ["Body", "text-base leading-relaxed"],
   ["Secondary", "text-sm text-muted-foreground"],
   ["Chip", "text-xs font-medium"],
