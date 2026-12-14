@@ -18,21 +18,21 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Chưa asset nào được l
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
 | Logo 3 công ty | | chưa làm | | | |
 | Balo mở | 1 | chưa làm | | | |
-| Ảnh minh họa project private | | chưa làm | | | |
+| Ảnh minh họa project private | | chưa làm (đang là placeholder CSS) | | | |
 | Icon mặt trời/mặt trăng, ảnh OG, favicon | | chưa làm | | | |
 
 Không vẽ đường trong bất kỳ tranh nào (D1, D20). Không có chữ trong ảnh.
 
 ## Kích thước vùng cụm cảnh
 
-Đo ngày 2026-12-13 trên `/vi`, viewport cao 900, đơn vị px CSS (rộng × cao). Mobile không có vùng cụm cảnh. Khu nhà không có vùng vì đụng thân nhà.
+Đo ngày 2026-12-14 (commit `48b1181`, sau khi đổi sang bảng thông báo) trên `/vi`, viewport cao 900, đơn vị px CSS (rộng × cao). Mobile không có vùng cụm cảnh. Khu nhà không có vùng vì đụng thân nhà.
 
 | Khu | 1280 | 1440 | 1920 |
 |---|---|---|---|
-| Công viên | 324 × 597 | 398 × 597 | 631 × 597 |
-| Phố chợ | 324 × 2334 | 398 × 2334 | 631 × 2334 |
-| Vui chơi | 324 × 2406 | 398 × 2406 | 631 × 2406 |
-| Thành phố | 324 × 2458 | 398 × 2458 | 631 × 2458 |
-| Công trường | 324 × 365 | 398 × 365 | 631 × 365 |
+| Công viên | 324 × 555 | 398 × 555 | 631 × 555 |
+| Phố chợ | 324 × 636 | 398 × 636 | 631 × 636 |
+| Vui chơi | 324 × 660 | 398 × 660 | 631 × 660 |
+| Thành phố | 324 × 660 | 398 × 660 | 631 × 660 |
+| Công trường | 324 × 323 | 398 × 323 | 631 × 323 |
 
-Chiều cao bằng chiều cao card, đổi theo nội dung và ngôn ngữ. Ba khu công ty cao khoảng 2400px, nên cụm cảnh cần đặt thành vài mảnh rời (ví dụ 2 cụm/khu), không phải một ảnh dọc.
+Chiều cao bằng chiều cao card hoặc bảng, đổi theo nội dung và ngôn ngữ (bản `en` lệch nhiều nhất 29px). Ba khu công ty (Phố chợ, Vui chơi, Thành phố) giờ cao 636 đến 660px, dưới mức dừng 1100px của spec đợt 3 §5.7; đợt 3 dùng một cụm cảnh cho mỗi vùng.

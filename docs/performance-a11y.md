@@ -6,7 +6,7 @@
 |---|---|
 | LCP (4G) | < 2,5s |
 | CLS | < 0,1 |
-| JS trang chính | ≤ ~100KB gzip |
+| JS trang chính | ≤ ~190KB gzip tới hết đợt 4 (D31, sửa D5; trước đó ~100KB) |
 | JS riêng của lớp đảo | ≤ ~12KB gzip (spec đợt 2 §13) |
 | Ảnh nền ban đầu | ≤ ~400KB mỗi bố cục (đợt 2 chưa có ảnh) |
 
@@ -74,14 +74,14 @@ CPU 4×, 2 lượt, đo cùng một phiên:
 
 ## Đợt 3
 
-### Mốc ban đầu (2026-12-14, commit `3e6847a`)
+### Mốc ban đầu chạy pin (2026-12-14, commit `3e6847a`, chỉ để tham khảo)
+
+Lần đo này chạy pin nên **không dùng để so sánh**; mốc dùng để so là bản đo lại cắm sạc bên dưới.
 
 Máy đo: Windows 11, AMD Ryzen 5 5600H, 15,3GB RAM, Chromium vẽ bằng GPU AMD Radeon tích hợp. Trong lúc đo:
 
 - Máy **chạy pin** (còn khoảng 67%), power plan "HP Recommended".
 - Có một `npm run dev` (không có thao tác) giữ cổng 3000, nên bản production chạy ở cổng 3100 (`PERF_PORT=3100`).
-
-Số đo sau đợt 3 chỉ so trực tiếp được với mốc này khi đo cùng điều kiện nguồn điện.
 
 #### FPS khi cuộn, CPU chậm 4× (3 lượt)
 
@@ -90,7 +90,7 @@ Số đo sau đợt 3 chỉ so trực tiếp được với mốc này khi đo c
 | 390×844 | 66,6; 70,2; 70,7 | 68,9; 69,8; 61,3 | 0 / 0 |
 | 1440×900 | 32,0; 26,6; 27,7 | 42,5; 45,2; 42,6 | 8–15 / 1 |
 
-Số ở 1440×900 có blur thấp hơn rõ so với đợt 2 (42,0–44,2). Chưa xác định nguyên nhân; hai lần đo khác điều kiện máy nên không so thẳng được. Ngưỡng bỏ blur ở mobile vẫn chưa chạm.
+Ở lần chạy pin, **mọi chế độ** đều thấp hơn đợt 2, không chỉ 1440×900 có blur (cả 1440 không blur và hai chế độ 390×844). Đo lại cắm sạc ở cùng commit cho số cao hơn hẳn, nên chênh lệch này đến từ điều kiện nguồn điện, không phải từ code.
 
 #### Lighthouse 13.8.0 (mobile, 3 lượt)
 
@@ -103,6 +103,58 @@ Số ở 1440×900 có blur thấp hơn rõ so với đợt 2 (42,0–44,2). Ch�
 | JS tải về | 178,4KB | giống nhau | **Không đạt** (≤ ~100KB) |
 | Tổng tải về | 316,9KB | giống nhau | |
 
+(Cột "Đạt ngân sách" của JS ở bảng này so với mức ~100KB cũ; theo D31 thì 178,4KB đạt.)
+
+### Cách đo hai mốc dưới đây
+
+Cùng một phiên (2026-12-14, 13:21 đến 13:28), cùng máy như trên, **cắm sạc** (`Win32_Battery.BatteryStatus` = 2 trước và sau mỗi phần đo, pin 67% lên 73%), power plan "HP Recommended", không có `npm run dev` chạy song song. Server production ở cổng 3100; một script chạy lần lượt: Lighthouse 3 lượt, rồi FPS `--repeat-each=3`. Mốc ban đầu build trong một git worktree tạm ngoài repo (`npm ci` riêng). Bảng ghi trung vị, kèm 3 lượt.
+
+### Mốc ban đầu (đo lại, cắm sạc), commit `3e6847a`
+
+FPS khi cuộn, CPU chậm 4×:
+
+| Màn hình | Có blur | Không blur | Khung > 50ms (có / không blur) |
+|---|---|---|---|
+| 390×844 | 101,8 (99,2; 101,8; 105,7) | 121,2 (121,8; 121,2; 116,8) | 0 / 0 |
+| 1440×900 | 43,5 (44,1; 43,5; 42,5) | 59,1 (59,4; 59,1; 58,7) | 1–4 / 0 |
+
+Lighthouse 13.8.0 (mobile):
+
+| Chỉ số | Trung vị | 3 lượt |
+|---|---|---|
+| Điểm performance | 93 | 94; 92; 93 |
+| LCP | 2,30s | 2,30; 2,37; 2,29s |
+| CLS | 0 | 0; 0; 0 |
+| TBT | 196ms | 150; 201; 196ms |
+| JS tải về | 178,4KB | giống nhau |
+| Tổng tải về | 316,9KB | giống nhau |
+
+### Sau phần A (bảng thông báo và dialog), commit `48b1181`
+
+FPS khi cuộn, CPU chậm 4×:
+
+| Màn hình | Có blur | So mốc | Không blur | So mốc | Khung > 50ms (có / không blur) |
+|---|---|---|---|---|---|
+| 390×844 | 126,1 (126,1; 126,4; 106,6) | +24% | 128,0 (122,0; 132,5; 128,0) | +6% | 0 / 0 |
+| 1440×900 | 58,8 (58,8; 59,5; 56,3) | +35% | 67,4 (66,7; 67,4; 68,1) | +14% | 3 / 0 |
+
+Lighthouse 13.8.0 (mobile):
+
+| Chỉ số | Trung vị | 3 lượt | Ngưỡng (spec đợt 3 §8) | Đạt |
+|---|---|---|---|---|
+| Điểm performance | 96 | 92; 96; 96 | | |
+| LCP | 2,15s | 2,33; 2,15; 2,15s | < 2,5s | Đạt |
+| CLS | 0 | 0; 0; 0 | < 0,1 | Đạt |
+| TBT | 100ms | 195; 98; 100ms | | |
+| JS tải về | 186,0KB | giống nhau | ≤ ~190KB | Đạt, còn khoảng 4KB |
+| Tổng tải về | 323,4KB | giống nhau | | |
+
+- FPS không chế độ nào thấp hơn mốc (ngưỡng: không thấp hơn quá 10%). Ba bảng công ty không còn `backdrop-filter`.
+- Ảnh tải ban đầu ở cả hai bố cục: 0KB (project chưa có ảnh, dùng placeholder CSS).
+- JS tăng 7,6KB so với mốc. Code của dialog tải riêng ở lần mở đầu tiên nên không nằm trong số này. Dư địa tới ngưỡng rất ít.
+- LCP và TBT dao động nhiều giữa các lượt (lượt đầu 2,33s và 195ms), nên chưa kết luận được phần A làm trang tải nhanh hơn; chỉ kết luận là không chậm đi.
+- Toàn bộ e2e: 137/137 đạt.
+
 ## Checklist accessibility
 
 | Mục | Kết quả |
@@ -113,6 +165,10 @@ Số ở 1440×900 có blur thấp hơn rõ so với đợt 2 (42,0–44,2). Ch�
 | Giảm chuyển động: xe nhảy thẳng, không khói, không rung, không đung đưa, đèn sáng cố định | Đạt (e2e) |
 | Tab ẩn thì dừng rAF và loop CSS | rAF và cờ `data-tab-hidden`: đạt (e2e). Loop CSS tạm dừng theo cờ: reviewer đã kiểm, chưa có test |
 | axe (wcag2a, wcag2aa), VI/EN, ngày/đêm | 0 vi phạm (e2e) |
+| Tờ giấy project là nút; bàn phím đi theo thứ tự project, có vòng focus, không lắc | Đạt (e2e) |
+| Giảm chuyển động: tờ giấy không lắc, dialog mở không hiệu ứng | Đạt (e2e) |
+| Dialog: mở bằng chuột và bàn phím, đóng thì focus về tờ giấy của project đang xem | Đạt (e2e) |
+| axe khi dialog mở, VI/EN, ngày/đêm | 0 vi phạm (e2e) |
 
 Tương phản tính tay (axe không tính được lớp kính), chồng kính lên màu khu xấu nhất:
 
@@ -120,3 +176,5 @@ Tương phản tính tay (axe không tính được lớp kính), chồng kính 
 |---|---|---|
 | Chữ thấp nhất (chữ phụ ở Hero trên `--zone-park`) | 5,01:1 | 4,81:1 |
 | Vòng focus thấp nhất trên nền khu/biển | 3,73:1 | 5,06:1 |
+
+Chữ và vòng focus trên bảng gỗ, giấy (nền đục): xem [design.md](design.md) mục "Bảng gỗ và giấy".
