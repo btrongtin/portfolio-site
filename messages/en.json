@@ -60,7 +60,8 @@
     "linkedin": "LinkedIn"
   },
   "footer": {
-    "copyright": "© {year} Tín"
+    "copyright": "© {year} Tín",
+    "aiCredit": "Illustrations generated with AI (Gemini)"
   },
   "meta": {
     "title": "Tín, Frontend Engineer",

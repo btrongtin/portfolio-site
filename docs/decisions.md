@@ -240,3 +240,23 @@
 
 - Ở Việt Nam, gói Gemini miễn phí không tắt được watermark hiển thị. Ảnh lên trang được cắt 15% mép phải và 15% mép dưới; footer ghi "Tranh minh họa được tạo bằng AI (Gemini)" (VI và EN). SynthID vẫn còn trong ảnh.
 - **Lý do:** trang không lộ dấu ở góc tranh mà người xem vẫn biết tranh do AI tạo. Chủ dự án đã được báo rằng quy định ghi nhãn sản phẩm AI có thể liên quan tới việc cắt dấu (chưa tra kỹ luật) và chọn phương án này.
+
+## D35, 2026-12-14: AVIF cho `next/image`
+
+- `images.formats` là `["image/avif", "image/webp"]` trong `next.config.ts`.
+- **Lý do:** bằng WebP, Hero trên điện thoại DPR 3 nặng khoảng 93KB (ngưỡng 70KB). Bằng AVIF còn 53KB ở điện thoại, 150 đến 154KB ở desktop DPR 2 (ngưỡng 180KB). Đổi lại: lần mã hóa đầu chậm hơn, và mỗi ảnh có thêm một biến thể trong hạn mức tối ưu ảnh của Vercel (D7); trang ít ảnh nên chấp nhận được.
+
+## D36, 2026-12-14: Preload tranh Hero theo theme
+
+- Hai tranh Hero `loading="lazy"` nên tranh của theme kia không bị tải. Một script `<script type="module" async>` trong `<head>` thêm `<link rel="preload" as="image">` cho tranh đúng theme, lấy `srcset` từ thuộc tính `data-hero-*` trên `<html>` (tạo bằng `getImageProps`, cùng props với ảnh).
+- Script này là module `async` vì script inline thường phải chờ stylesheet tải xong, còn module `async` thì không.
+- Code chạy trước hydrate chuyển từ `src/lib/theme.ts` sang `src/lib/theme-init.ts`, để mã nguồn của nó không nằm trong bundle JS.
+- **Lý do:** LCP trung vị (mobile) là 3,87s khi chưa preload, 2,50s khi preload từ script chặn, 2,41s với module `async`. Mốc trước đợt 3 là 2,30s.
+
+## D37, 2026-12-14: Khung tranh Hero khác spec §7.4
+
+- **Desktop:** tranh không neo cứng `left bottom`. `object-position` ngang được tính theo cỡ khung (đơn vị `cqw`, `cqh`) để xe đậu luôn ở khoảng 43,8% chiều ngang tranh, trên bãi lát. Neo trái thì ở 1440px mất biển SURF và ô tô, ở 768px xe đậu lên bụi cây góc dưới trái.
+- **Mobile:** giữ `left bottom`, thêm mờ mép dưới 12% (trước chỉ mờ mép trên) vì mép dưới bị cắt cứng (tiêu chí M11).
+- **`--zone-beach` ban đêm:** đổi từ `oklch(0.37 0.035 88)` sang `oklch(0.41 0.035 250)` cho hợp tranh đêm. Ban ngày giữ nguyên.
+- **Tiêu chí ΔE ≤ 0,08 không đạt khi so cả viền tranh** (ngày 0,212, đêm 0,103): viền trên là trời, và giá trị đêm gần hơn nữa thì chữ phụ dưới 4,5:1. Ban ngày, phần cát ở mép trái (chỗ tranh gặp nền) đạt 0,039.
+- **Lý do:** giữ xe đậu đúng chỗ và nhà cửa trong tranh còn thấy được, không đổi hằng số đường.

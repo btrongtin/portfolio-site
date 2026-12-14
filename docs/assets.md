@@ -1,18 +1,18 @@
 # Asset
 
-Danh sách theo [brief mục 5](portfolio-brief.md). Chưa asset nào được làm; đợt 2 chỉ có placeholder vẽ bằng code.
+Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách và Hero; phần còn lại vẫn là placeholder vẽ bằng code.
 
 | Asset | Biến thể | Trạng thái | Nguồn | Prompt | Giấy phép |
 |---|---|---|---|---|---|
-| Tranh "chuẩn phong cách" | 1 | chưa làm | | | |
-| Tranh Hero bãi biển | ngày + đêm | chưa làm | | | |
+| Tranh "chuẩn phong cách" | 1 | xong, không lên trang | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S0 | Theo điều khoản Gemini Apps |
+| Tranh Hero bãi biển | ngày + đêm | xong (`src/assets/art/hero/`); hậu kỳ: cắt watermark, Real-ESRGAN lên 2400px, `sharp` xuất WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S1, S2 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
 | Ngôi nhà sáng đèn | ngày + đêm | chưa làm | | | |
 | Tranh bản đồ Hành trình | ngày + đêm | chưa làm | | | |
 | Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | chưa làm | | | |
 | Texture nền lặp | 5 | chưa làm | | | |
 | Cây tách lẻ | 3–4 loại | chưa làm | | | |
 | Mây | 3–5 | chưa làm | | | |
-| Lớp ánh đèn đêm | theo tranh lớn | chưa làm | | | |
+| Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
 | Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | chưa làm | | | |
 | Khói pô | 2–3 dạng, hoặc CSS | chưa làm (đang là CSS) | | | |
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
@@ -21,7 +21,7 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Chưa asset nào được l
 | Ảnh minh họa project private | | chưa làm (đang là placeholder CSS) | | | |
 | Icon mặt trời/mặt trăng, ảnh OG, favicon | | chưa làm | | | |
 
-Không vẽ đường trong bất kỳ tranh nào (D1, D20). Không có chữ trong ảnh.
+Không vẽ đường trong bất kỳ tranh nào (D1, D20). Chữ trong ảnh theo D30.
 
 ## Kích thước vùng cụm cảnh
 
@@ -111,6 +111,8 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
    ```
 
 Các việc khác (texture liền mạch, lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
+
+Ngân sách dung lượng của spec §7.3 tính trên file trình duyệt nhận được sau `next/image` (AVIF, D35), không phải file nguồn trong repo. Ví dụ `hero-night-lights.webp` nặng 104KB ở nguồn nhưng gửi đi nhiều nhất 16KB.
 
 ### Tên file trong `local/art/raw/`
 

@@ -70,7 +70,9 @@ Không đặt chữ phụ lên `--muted` của giấy: ban đêm chỉ đạt 4,
 
 Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo cùng tông; `--chart-*` và `--sidebar-*` giữ mặc định, chưa dùng.
 
-**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên card, giấy, Hero, header và biển ở cả hai theme; vòng focus đạt 3:1. Giá trị thấp nhất: ngày 5,01:1, đêm 4,81:1 (chữ phụ ở Hero trên `--zone-park`).
+**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên card, giấy, Hero, header và biển ở cả hai theme; vòng focus đạt 3:1. Giá trị thấp nhất: ngày 5,01:1 (chữ phụ ở Hero trên `--zone-park`), đêm 4,71:1 (chữ phụ ở Hero trên `--zone-beach`).
+
+`--zone-beach` là màu nền quanh tranh Hero: ngày theo màu cát trong tranh, đêm là xám xanh `oklch(0.41 0.035 250)` theo tranh đêm (D37).
 
 > axe không tính được lớp kính, nó so chữ với `--background`. Khi đổi màu, phải tự tính tương phản sau khi chồng `--glass-bg` lên màu khu xấu nhất.
 
@@ -169,6 +171,7 @@ Các khối đường cần biết mang `data-route` (`card` + `data-side`, `her
 - **Chip stack:** shadcn `Badge`, cho phép xuống dòng.
 - **Nút:** shadcn `Button`. Link trông như nút dùng `<a className={buttonVariants(...)}>`.
 - **Link ngoài:** `ExternalLink` (`target="_blank"`, có chữ ẩn "(mở tab mới)"). Đừng đặt `aria-label` lên nó, vì sẽ che mất chữ ẩn; dùng `<span className="sr-only">` bên trong.
+- **Tranh Hero (`.hero-art`):** ba `next/image` cùng khung: ngày, đêm và lớp ánh đèn; CSS `.dark` chọn ảnh nào hiện. `object-fit: cover`, neo dưới; desktop tính vị trí ngang theo cỡ khung để xe đậu trên bãi lát (D37). Mờ mép bằng `mask-image`: mép trên (mobile) hoặc mép trái 26% (desktop), cộng mép dưới 12%. Đổi tranh thì kiểm lại `e2e/art.spec.ts`.
 
 ## 9. Không làm
 

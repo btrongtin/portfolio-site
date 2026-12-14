@@ -1,44 +1,64 @@
-/** Placeholder for the painted beach scene; the bike parks inside it. */
+import Image, { getImageProps } from "next/image"
+
+import dayArt from "@/assets/art/hero/hero-day.webp"
+import lightsArt from "@/assets/art/hero/hero-night-lights.webp"
+import nightArt from "@/assets/art/hero/hero-night.webp"
+
+/*
+ * The frame is taller than the painting's ratio on wide screens, so the file is
+ * drawn wider than the frame: `sizes` follows the drawn width, not 58vw.
+ */
+const SIZES = "(min-width: 48rem) 72rem, 100vw"
+/* The lights are a soft glow, so half the pixels are enough. */
+const LIGHT_SIZES = "(min-width: 48rem) 36rem, 50vw"
+
+/**
+ * Attributes for <html>: the theme script preloads the right painting from
+ * them. Built with the same props as the images, so both pick the same file.
+ */
+export function heroPreloadData() {
+  const srcSet = (src: typeof dayArt) =>
+    getImageProps({ src, alt: "", fill: true, sizes: SIZES }).props.srcSet
+  return {
+    "data-hero-day": srcSet(dayArt),
+    "data-hero-night": srcSet(nightArt),
+    "data-hero-sizes": SIZES,
+  }
+}
+
+/**
+ * The painted seaside city; the bike parks on the open paving in it. CSS shows
+ * one theme's images, and the hidden lazy ones are never requested.
+ */
 export function HeroArt() {
   return (
     <div data-route="hero-art" aria-hidden="true" className="hero-art">
-      <svg
-        viewBox="0 0 700 640"
-        preserveAspectRatio="xMidYMid slice"
-        focusable="false"
-        className="size-full"
-      >
-        <path
-          d="M700 0H250c50 60 130 90 220 120s170 90 230 140Z"
-          className="fill-sea"
-        />
-        <path
-          d="M250 0c50 60 130 90 220 120s170 90 230 140"
-          fill="none"
-          strokeWidth="10"
-          strokeLinecap="round"
-          className="stroke-sea-foam"
-        />
-        {/* Two palms and a beach umbrella */}
-        <g className="fill-decor-building">
-          <rect x="462" y="262" width="14" height="112" rx="7" />
-          <rect x="604" y="330" width="16" height="130" rx="8" />
-          <rect x="296" y="330" width="8" height="90" rx="4" />
-        </g>
-        <g className="fill-decor-tree">
-          <ellipse cx="430" cy="258" rx="54" ry="20" />
-          <ellipse cx="508" cy="256" rx="54" ry="20" />
-          <ellipse cx="470" cy="230" rx="30" ry="42" />
-          <ellipse cx="570" cy="326" rx="62" ry="22" />
-          <ellipse cx="654" cy="324" rx="56" ry="22" />
-          <ellipse cx="612" cy="294" rx="32" ry="46" />
-        </g>
-        <path d="M232 340a68 46 0 0 1 136 0Z" className="fill-primary" />
-        <g className="fill-window-light">
-          <circle cx="330" cy="556" r="14" />
-          <circle cx="540" cy="580" r="10" />
-        </g>
-      </svg>
+      <Image
+        src={dayArt}
+        alt=""
+        fill
+        sizes={SIZES}
+        loading="lazy"
+        fetchPriority="high"
+        className="hero-art-day"
+      />
+      <Image
+        src={nightArt}
+        alt=""
+        fill
+        sizes={SIZES}
+        loading="lazy"
+        fetchPriority="high"
+        className="hero-art-night"
+      />
+      <Image
+        src={lightsArt}
+        alt=""
+        fill
+        sizes={LIGHT_SIZES}
+        loading="lazy"
+        className="hero-art-lights"
+      />
     </div>
   )
 }

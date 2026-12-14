@@ -155,6 +155,24 @@ Lighthouse 13.8.0 (mobile):
 - LCP và TBT dao động nhiều giữa các lượt (lượt đầu 2,33s và 195ms), nên chưa kết luận được phần A làm trang tải nhanh hơn; chỉ kết luận là không chậm đi.
 - Toàn bộ e2e: 137/137 đạt.
 
+### Sau tranh Hero (2026-12-14)
+
+Cùng máy và cách đo như trên, cắm sạc (`Win32_Battery.BatteryStatus` = 2, pin 94 đến 96%). Cổng 3000 không có server nào. Cache ảnh của `next/image` đã được làm nóng trước khi đo.
+
+| Chỉ số (Lighthouse 13.8.0 mobile) | Trung vị | 3 lượt | So mốc | Đạt |
+|---|---|---|---|---|
+| Điểm performance | 93 | 93; 93; 93 | | |
+| LCP (là tranh Hero) | 2,41s | 2,43; 2,41; 2,41s | +0,11s | Đạt (< 2,5s và ≤ mốc + 0,2s) |
+| CLS | 0 | 0; 0; 0 | | Đạt |
+| TBT | 160ms | 161; 160; 157ms | | |
+| JS tải về | 186,3KB | giống nhau | +0,3KB so phần A | Đạt (≤ ~190KB) |
+| Tổng tải về | 349,6KB | giống nhau | | |
+
+- LCP khi đổi cách tải (trung vị): không preload 3,87s; preload từ script chặn 2,50s; module `async` 2,41s (D36).
+- JS tăng khoảng 0,3KB do Turbopack chia chunk khác đi (mã raw còn ít hơn).
+- Ảnh tải ban đầu (ngày; đêm gồm cả lớp đèn): 390×844 DPR 3: 52,6KB; 63,5KB. 1440×900 DPR 1: 52,6KB; 63,5KB. 1440×900 DPR 2: 150,2KB; 170,3KB. Đạt ≤ 400KB; chưa có texture và sprite xe.
+- FPS chưa đo lại ở bước này.
+
 ## Checklist accessibility
 
 | Mục | Kết quả |
@@ -175,6 +193,8 @@ Tương phản tính tay (axe không tính được lớp kính), chồng kính 
 | | Ngày | Đêm |
 |---|---|---|
 | Chữ thấp nhất (chữ phụ ở Hero trên `--zone-park`) | 5,01:1 | 4,81:1 |
-| Vòng focus thấp nhất trên nền khu/biển | 3,73:1 | 5,06:1 |
+| Vòng focus thấp nhất trên nền khu/biển | 3,73:1 | 4,96:1 |
+
+Từ tranh Hero (D37), chữ phụ đêm thấp nhất là 4,71:1 (trên `--zone-beach` mới).
 
 Chữ và vòng focus trên bảng gỗ, giấy (nền đục): xem [design.md](design.md) mục "Bảng gỗ và giấy".

@@ -4,12 +4,13 @@ import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
+import { heroPreloadData } from "@/components/island/hero-art"
 import { InlineScript } from "@/components/layout/inline-script"
 import { SiteHeader } from "@/components/layout/site-header"
 import { SkipLink } from "@/components/layout/skip-link"
 import { ThemeSync } from "@/components/layout/theme-sync"
 import { routing } from "@/i18n/routing"
-import { themeInitScript } from "@/lib/theme"
+import { heroPreloadScript, themeInitScript } from "@/lib/theme-init"
 
 import "../globals.css"
 
@@ -56,8 +57,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className={`antialiased ${font.variable}`}
+      {...heroPreloadData()}
     >
       <head>
+        {/* Before the blocking script below, which waits for the CSS. */}
+        <InlineScript html={heroPreloadScript} asyncModule />
         {/* Sets the theme before the first paint; needs no JS bundle. */}
         <InlineScript html={themeInitScript} />
       </head>
