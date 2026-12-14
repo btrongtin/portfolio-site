@@ -264,6 +264,8 @@ characters, no brand names, no logos, no watermark.
 | S10 | `bike-no-rider.png`, `bike-rider.png`, `bike-no-wheels.png`, `bike-rider-no-hair.png` | giữ nguyên | bike-full | Sửa từ S9 để tách lớp |
 | S11 | `project-transaction-map.png`, `project-onboarding-sdk.png`, `project-anti-fraud-detections.png` | 4:3 | style-ref | Không chữ |
 
+S11 không làm ở đợt 3: project giữ placeholder, sau này dùng ảnh chụp giao diện mock (D41).
+
 **Style lưu sẵn trong Gemini (gọi bằng `@tên`).** Phần "Nguyên tắc" chỉ tả **nét vẽ**, không tả nội dung cảnh, góc nhìn hay giờ trong ngày (những thứ đó nằm trong từng prompt), vì nội dung cảnh sẽ lẫn vào texture, cây, xe và ảnh project:
 
 ```

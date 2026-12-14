@@ -289,3 +289,10 @@
 - **Ban đêm (spec §7.7):** sprite sáng rõ hơn cảnh nên thêm token `--bike-night-dim` (ngày 1, đêm 0,8) qua `filter: brightness()` tĩnh trên `.bike-frame`.
 - **Lý do:** có các lớp sạch, thẳng hàng với `bike-full` (T5 0,98) mà không phải sửa tay.
 
+
+## D41, 2026-12-14: Ảnh minh họa project giữ placeholder
+
+- **Quyết định:** đợt 3 không tạo ảnh S11 và không làm Task 14 của plan. Cả 9 project tiếp tục dùng khối placeholder với nhãn "Ảnh minh họa".
+- **Về sau:** chủ dự án tự code giao diện mock rồi chụp lại. Ảnh này cần giống sản phẩm thật, không theo phong cách anime (thay spec đợt 3 §6.6 S11).
+- **Giữ nguyên:** nhãn *illustration* và luật NDA. Giao diện mock không được mô phỏng UI, luồng hay dữ liệu của sản phẩm thật.
+- **Lý do:** ảnh minh họa project nên trông như phần mềm thật, tranh anime khái niệm không đạt điều đó.

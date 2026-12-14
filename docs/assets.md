@@ -19,7 +19,7 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã c
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
 | Logo 3 công ty | | chưa làm | | | |
 | Balo mở | 1 | chưa làm | | | |
-| Ảnh minh họa project private | | chưa làm (đang là placeholder CSS) | | | |
+| Ảnh minh họa project private | | giữ placeholder CSS, chờ ảnh chụp giao diện mock (D41) | | | |
 | Icon mặt trời/mặt trăng, ảnh OG, favicon | | chưa làm | | | |
 
 Không vẽ đường trong bất kỳ tranh nào (D1, D20). Chữ trong ảnh theo D30.
