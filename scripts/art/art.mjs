@@ -8,6 +8,7 @@ import sharp from "sharp"
 
 import { deltaEOk, meanRgb, srgbToOklab } from "./lib/color.mjs"
 import { lightAlpha } from "./lib/lights.mjs"
+import { assertSafeOutput } from "./lib/paths.mjs"
 import { cropKeepSize, makeSeamless, seamScore } from "./lib/tile.mjs"
 
 // Limits from the art trial spec, section 9.1.
@@ -257,12 +258,14 @@ async function sizes(files, values) {
   }
 }
 
+// `writes`: the last path is an output file.
 const COMMANDS = {
   "crop-mark": {
     usage: "<in> <out> [--keep 0.85]",
     help: "keep the top-left part, drop the watermark, write PNG",
     files: 2,
     options: { keep: { type: "string" } },
+    writes: true,
     run: cropMark,
   },
   export: {
@@ -274,6 +277,7 @@ const COMMANDS = {
       quality: { type: "string" },
       alpha: { type: "boolean" },
     },
+    writes: true,
     run: exportWebp,
   },
   tile: {
@@ -281,6 +285,7 @@ const COMMANDS = {
     help: "make a seamless square tile",
     files: 2,
     options: { size: { type: "string" }, overlap: { type: "string" } },
+    writes: true,
     run: tile,
   },
   "check-seam": {
@@ -288,6 +293,7 @@ const COMMANDS = {
     help: "T4 seam score and a 3x3 preview",
     files: 2,
     options: {},
+    writes: true,
     run: checkSeam,
   },
   "check-edge": {
@@ -302,6 +308,7 @@ const COMMANDS = {
     help: "warm light layer of a night painting, WebP with alpha",
     files: 2,
     options: { threshold: { type: "string" } },
+    writes: true,
     run: lights,
   },
   overlay: {
@@ -309,6 +316,7 @@ const COMMANDS = {
     help: "50% overlay to review T6",
     files: 3,
     options: {},
+    writes: true,
     run: overlay,
   },
   sizes: {
@@ -352,6 +360,8 @@ async function main([name, ...args]) {
       ? positionals.length > 0
       : positionals.length === command.files
   if (!complete) throw new Error(usage)
+  if (command.writes)
+    assertSafeOutput(positionals.slice(0, -1), positionals.at(-1))
   await command.run(positionals, values)
 }
 

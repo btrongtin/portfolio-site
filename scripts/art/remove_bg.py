@@ -14,6 +14,22 @@ from PIL import Image
 INPUT_SHAPE = [1, 3, 1024, 1024]
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+RAW_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "local", "art", "raw")
+
+
+def output_problem(source, target):
+    """Why `target` must not be written, or None. Same rules as lib/paths.mjs."""
+
+    def canonical(file):
+        return os.path.normcase(os.path.realpath(file))
+
+    output = canonical(target)
+    if output == canonical(source):
+        return f"input and output are the same file: {target}"
+    raw = canonical(RAW_DIR)
+    if output == raw or output.startswith(raw + os.sep):
+        return f"local/art/raw/ is read-only, choose another output: {target}"
+    return None
 
 
 def load_session(model_path):
@@ -44,6 +60,8 @@ def main(args):
     if len(args) != 2 or not args[1].lower().endswith(".png"):
         sys.exit("usage: remove_bg.py <in> <out.png>")
     source, target = args
+    if problem := output_problem(source, target):
+        sys.exit(problem)
     model_path = os.environ.get("BIREFNET_MODEL")
     if not model_path or not os.path.isfile(model_path):
         sys.exit("set BIREFNET_MODEL to the BiRefNet ONNX file")

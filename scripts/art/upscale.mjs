@@ -9,6 +9,8 @@ import { parseArgs } from "node:util"
 
 import sharp from "sharp"
 
+import { assertSafeOutput } from "./lib/paths.mjs"
+
 const MODEL = "realesrgan-x4plus-anime"
 const SCALE = 4
 const USAGE = "usage: upscale.mjs <in> <out.png> --target-width <px>"
@@ -47,6 +49,7 @@ async function main(args) {
   )
     throw new Error(USAGE)
   const [input, output] = positionals.map((file) => path.resolve(file))
+  assertSafeOutput([input], output)
   const source = await sharp(input).metadata()
   const directory = path.dirname(output)
   await mkdir(directory, { recursive: true })

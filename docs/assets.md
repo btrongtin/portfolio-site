@@ -81,7 +81,7 @@ File đã tải ngày 2026-12-14:
 
 ### Các bước
 
-Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách nền) → export. `local/art/raw/` chỉ đọc, ảnh trung gian nằm ở `local/art/work/`.
+Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách nền) → export. `local/art/raw/` chỉ đọc, ảnh trung gian nằm ở `local/art/work/`. Các script từ chối ghi vào `local/art/raw/` hoặc ghi đè ảnh đầu vào.
 
 1. Cắt watermark (D34): giữ 85% từ góc trên trái, làm trước mọi bước khác. `style-ref` không cần cắt. Cặp ngày/đêm và các lớp xe cắt giống hệt nhau.
 
