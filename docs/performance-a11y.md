@@ -294,14 +294,15 @@ Tính từ token như đợt 2 (chồng `--glass-bg` lên màu khu xấu nhất)
 
 Đo thêm trên điểm ảnh thật phía sau từng dòng chữ (390 và 1440): ngày thấp nhất 5,63 (Hero), 6,41 (card), 7,09 (giấy, dialog); đêm 8,40 (card), 5,75 (giấy, dialog).
 
-**Không đạt: đoạn giới thiệu ở Hero, theme đêm, từ 768px.** Đầu bên phải của dòng chữ lấn lên mép mờ của tranh Hero, chỗ cách tính từ token không thấy được:
+**Đã sửa (D42).** Lần đo đầu (commit `b76e258`), đoạn giới thiệu đêm từ 768px lấn lên mép mờ của tranh Hero, chỗ cách tính từ token và axe không thấy được. Số đo lại bằng `e2e/hero-contrast.spec.ts` (mọi dòng chữ Hero, VI và EN, lấy giá trị thấp nhất):
 
-| Bề rộng | 390 | 768 | 1024 | 1280 | 1440 | 1920 |
-|---|---|---|---|---|---|---|
-| Thấp nhất | 4,65 | 3,54 | 3,40 | 3,26 | 2,82 | 2,25 |
-| Điểm ảnh nền của đoạn dưới 4,5:1 | 0% | 0,8% | 2,7% | 3,6% | 6,6% | 15,8% |
+| Bề rộng | 390 | 768 | 1024 | 1280 | 1440 | 1920 | 2560 |
+|---|---|---|---|---|---|---|---|
+| Đêm, trước | 4,65 | 3,54 | 3,40 | 3,26 | 2,82 | 2,25 | 2,38 |
+| Đêm, sau | 4,64 | 4,64 | 4,64 | 4,64 | 4,64 | 4,64 | 4,64 |
+| Ngày, sau | 5,64 | 5,67 | 5,80 | 5,75 | 5,65 | 5,21 | 4,81 |
 
-Ở 1920, dòng "Frontend Engineer" cũng có 0,02% điểm ảnh dưới ngưỡng (thấp nhất 4,12). Chưa sửa, chờ chủ dự án quyết.
+Cửa sổ thấp (844×390, 1024×500) sau khi sửa: đêm 4,64, ngày thấp nhất 5,60. Ở cửa sổ thấp và ở 768px, dòng chào đêm trước đó còn chạm viền cát ở góc bo của đảo (3,33 đến 3,59).
 
 ## Checklist accessibility
 
@@ -325,6 +326,6 @@ Tương phản tính tay (axe không tính được lớp kính), chồng kính 
 | Chữ thấp nhất (chữ phụ ở Hero trên `--zone-park`) | 5,01:1 | 4,81:1 |
 | Vòng focus thấp nhất trên nền khu/biển | 3,73:1 | 4,96:1 |
 
-Từ tranh Hero (D37), chữ phụ đêm thấp nhất là 4,71:1 (trên `--zone-beach` mới).
+Từ tranh Hero (D37), đo trên điểm ảnh thật (D42): chữ phụ đêm thấp nhất là 4,64:1 (trên `--zone-beach` mới; tính từ token là 4,71), chữ phụ ngày thấp nhất 4,81:1 (đoạn giới thiệu ở 2560px).
 
 Chữ và vòng focus trên bảng gỗ, giấy (nền đục): xem [design.md](design.md) mục "Bảng gỗ và giấy".

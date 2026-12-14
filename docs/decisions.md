@@ -296,3 +296,11 @@
 - **Về sau:** chủ dự án tự code giao diện mock rồi chụp lại. Ảnh này cần giống sản phẩm thật, không theo phong cách anime (thay spec đợt 3 §6.6 S11).
 - **Giữ nguyên:** nhãn *illustration* và luật NDA. Giao diện mock không được mô phỏng UI, luồng hay dữ liệu của sản phẩm thật.
 - **Lý do:** ảnh minh họa project nên trông như phần mềm thật, tranh anime khái niệm không đạt điều đó.
+
+## D42, 2026-12-14: Mờ mép trái tranh Hero rộng hơn vào ban đêm
+
+- **Lỗi:** từ 768px, ban đêm, đoạn giới thiệu ở Hero nằm trên mép mờ của tranh; đo trên điểm ảnh thật chỉ còn 2,25 đến 3,54 (spec đợt 3 T7, cần 4,5:1). Phép tính từ token và axe không phát hiện được.
+- **Mép tranh:** dải mờ ngang của desktop lấy từ token `--hero-fade-from`, `--hero-fade-to`. Ngày giữ 0% đến 26%; đêm là 12% đến 36% (chữ lấn vào khung tranh nhiều nhất 11,6%, ở 2560px). Khung tranh, `object-position` và chỗ xe đậu không đổi (D37). Nền quanh chỗ xe đậu ban đêm vì thế mờ đi một phần.
+- **Góc đảo:** cột Hero desktop đổi padding từ 2rem trên, 2rem dưới sang 3rem trên, 1rem dưới, để dòng chào không nằm trên viền cát ở góc bo. Chiều cao khu không đổi.
+- **Kiểm:** `e2e/hero-contrast.spec.ts` ẩn chữ, chụp màn hình và so từng điểm ảnh sau mỗi dòng với màu chữ.
+- **Lý do:** tranh vẫn thấy rõ và mép vẫn mềm (M11), không phải thêm tấm che sau chữ hay đổi màu chữ.

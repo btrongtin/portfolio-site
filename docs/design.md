@@ -38,6 +38,7 @@ Token của đảo (giá trị ở `globals.css`, đều là `oklch`):
 | `--decor-tree`, `--decor-building`, `--vignette-placeholder` | Trang trí placeholder |
 | `--smoke` | Khói pô (sprite xe là ảnh tách lớp) |
 | `--bike-night-dim` | Độ sáng sprite xe: ngày 1, đêm 0,8 (`filter: brightness()` tĩnh) |
+| `--hero-fade-from`, `--hero-fade-to` | Mép trái tranh Hero desktop: điểm bắt đầu hiện và điểm hiện đủ (ngày 0% và 26%, đêm 12% và 36%) |
 | `--card-shadow` | Bóng của card, điểm dừng bản đồ, bảng, giấy và đinh |
 
 ### Bảng gỗ và giấy (đợt 3)
@@ -71,7 +72,7 @@ Không đặt chữ phụ lên `--muted` của giấy: ban đêm chỉ đạt 4,
 
 Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo cùng tông; `--chart-*` và `--sidebar-*` giữ mặc định, chưa dùng.
 
-**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên card, giấy, Hero, header và biển ở cả hai theme; vòng focus đạt 3:1. Giá trị thấp nhất: ngày 5,01:1 (chữ phụ ở Hero trên `--zone-park`), đêm 4,71:1 (chữ phụ ở Hero trên `--zone-beach`).
+**Yêu cầu tương phản:** chữ đạt WCAG AA 4.5:1 trên card, giấy, Hero, header và biển ở cả hai theme; vòng focus đạt 3:1. Giá trị thấp nhất, đo trên điểm ảnh thật phía sau chữ Hero (`e2e/hero-contrast.spec.ts`): ngày 4,81:1 (đoạn giới thiệu ở 2560px, lấn lên mép mờ của tranh), đêm 4,64:1 (chữ phụ trên `--zone-beach`). Khi đổi nền, tranh Hero hay bố cục Hero, chạy lại test này: phép tính từ token và axe không thấy tranh.
 
 `--zone-beach` là màu nền quanh tranh Hero: ngày theo màu cát trong tranh, đêm là xám xanh `oklch(0.41 0.035 250)` theo tranh đêm (D37).
 
@@ -172,7 +173,7 @@ Các khối đường cần biết mang `data-route` (`card` + `data-side`, `her
 - **Chip stack:** shadcn `Badge`, cho phép xuống dòng.
 - **Nút:** shadcn `Button`. Link trông như nút dùng `<a className={buttonVariants(...)}>`.
 - **Link ngoài:** `ExternalLink` (`target="_blank"`, có chữ ẩn "(mở tab mới)"). Đừng đặt `aria-label` lên nó, vì sẽ che mất chữ ẩn; dùng `<span className="sr-only">` bên trong.
-- **Tranh Hero (`.hero-art`):** ba `next/image` cùng khung: ngày, đêm và lớp ánh đèn; CSS `.dark` chọn ảnh nào hiện. `object-fit: cover`, neo dưới; vị trí ngang tính theo cỡ khung để xe đậu trên bãi lát hoặc gạch lát, `--hero-lift` nâng tranh khỏi đáy khung (1rem trên mobile, 1,5rem khi cửa sổ thấp, 0 trên desktop) (D37). Mờ mép bằng `mask-image`: mép trên (mobile) hoặc mép trái 26% (desktop), cộng mép dưới (8% trên mobile, 12% trên desktop). Đổi tranh thì kiểm lại `e2e/art.spec.ts`.
+- **Tranh Hero (`.hero-art`):** ba `next/image` cùng khung: ngày, đêm và lớp ánh đèn; CSS `.dark` chọn ảnh nào hiện. `object-fit: cover`, neo dưới; vị trí ngang tính theo cỡ khung để xe đậu trên bãi lát hoặc gạch lát, `--hero-lift` nâng tranh khỏi đáy khung (1rem trên mobile, 1,5rem khi cửa sổ thấp, 0 trên desktop) (D37). Mờ mép bằng `mask-image`: mép trên (mobile) hoặc mép trái (desktop, từ `--hero-fade-from` đến `--hero-fade-to`: ngày 0% đến 26%, đêm 12% đến 36%, D42), cộng mép dưới (8% trên mobile, 12% trên desktop). Đổi tranh thì kiểm lại `e2e/art.spec.ts`.
 
 ## 9. Không làm
 

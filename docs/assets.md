@@ -56,7 +56,7 @@ SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.
 | T4 | Texture liền mạch (tỉ lệ ≤ 1,5) | Cột 0,62, hàng 0,31 | Đạt |
 | T5 | Xe ghép đúng (≥ 97%) | 97,95% | Đạt |
 | T6 | Bản đêm không lệch bố cục (≤ 8px) | Soát bằng mắt `hero-overlay.png` và `market-vignette-overlay.png`: cạnh mái, nhà, xe đỗ không bị nhân đôi | Đạt |
-| T7 | Tương phản ≥ 4,5:1 | Giấy và card đạt ở cả hai theme (thấp nhất 5,75). Hero ngày 5,02. **Hero đêm từ 768px: đoạn giới thiệu lấn lên tranh, thấp nhất 3,54 (768), 2,82 (1440), 2,25 (1920)** | **Không đạt** |
+| T7 | Tương phản ≥ 4,5:1 | Giấy và card đạt ở cả hai theme (thấp nhất 5,75). Hero, đo trên điểm ảnh thật sau khi sửa (D42), 390 và 768 đến 2560px, VI và EN: ngày thấp nhất 4,81 (2560px), đêm 4,64 ở mọi bề rộng (`e2e/hero-contrast.spec.ts`) | Đạt |
 | T8 | Đường không đè bảng, test sẵn có | `test:e2e` 164/164 đạt | Đạt |
 
 ### Soát bằng mắt
