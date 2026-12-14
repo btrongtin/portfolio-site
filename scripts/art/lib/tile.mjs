@@ -8,11 +8,22 @@ export function blendWeight(i, n) {
   return (i + 0.5) / n
 }
 
-/** Size left after keeping `keep` of each side from the top-left corner (D34). */
-export function cropKeepSize(width, height, keep = 0.85) {
+/**
+ * Size left after keeping a share of each side from the top-left corner (D34).
+ * One share covers both sides unless the height gets its own.
+ */
+export function cropKeepSize(
+  width,
+  height,
+  keepWidth = 0.85,
+  keepHeight = keepWidth
+) {
   // The epsilon stops 100 * 0.29 = 28.999999999999996 from losing a pixel.
-  const side = (length) => Math.floor(length * keep + 1e-9)
-  return { width: side(width), height: side(height) }
+  const side = (length, keep) => Math.floor(length * keep + 1e-9)
+  return {
+    width: side(width, keepWidth),
+    height: side(height, keepHeight),
+  }
 }
 
 /** Shifts by half along one axis and fills the resulting seam from `data`. */

@@ -106,3 +106,6 @@ export const SHAKE = {
 }
 
 export const VIGNETTE = { gap: 24, edge: 24, minWidth: 220 }
+
+/* Zones with painted scenery; the others keep the placeholders. */
+export const ART_ZONES: readonly ZoneName[] = ["market"]

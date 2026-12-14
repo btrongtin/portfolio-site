@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 import { SMOKE } from "@/lib/route/config"
+import type { ZoneName } from "@/lib/route/types"
 
 import { BikeSprite } from "./bike-sprite"
 import { DecorShape } from "./decor-shape"
@@ -10,12 +11,16 @@ import { measureIsland } from "./measure"
 import { createRide } from "./ride"
 import { buildScene, type Scene } from "./scene"
 
+type ZoneArt = Partial<Record<ZoneName, React.ReactNode>>
+
 /**
  * Everything drawn from the real card positions: the road, lamps, decor,
  * scenery slots and the bike. Purely decorative, rendered after hydration,
  * out of flow.
+ * `art` holds the paintings, rendered on the server so that their import data
+ * stays out of the client bundle.
  */
-export function IslandOverlay() {
+export function IslandOverlay({ art }: { art: ZoneArt }) {
   const root = useRef<HTMLDivElement>(null)
   const bike = useRef<HTMLDivElement>(null)
   const sprite = useRef<HTMLDivElement>(null)
@@ -90,7 +95,7 @@ export function IslandOverlay() {
 
   return (
     <div ref={root} className="island-overlay" aria-hidden="true">
-      {scene && <SceneLayers scene={scene} />}
+      {scene && <SceneLayers scene={scene} art={art} />}
       <div ref={smoke} data-smoke>
         {Array.from({ length: SMOKE.pool }, (_, index) => (
           <span key={index} className="puff" />
@@ -112,24 +117,30 @@ export function IslandOverlay() {
   )
 }
 
-function SceneLayers({ scene }: { scene: Scene }) {
+function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
   const { width, height, roadWidth, layout, d } = scene
 
   return (
     <>
-      {scene.vignettes.map((slot) => (
-        <div
-          key={slot.top}
-          data-vignette
-          className="vignette"
-          style={{
-            left: slot.left,
-            top: slot.top,
-            width: slot.right - slot.left,
-            height: slot.bottom - slot.top,
-          }}
-        />
-      ))}
+      {scene.vignettes.map((slot) => {
+        const painting = slot.zone && art[slot.zone]
+        return (
+          <div
+            key={slot.top}
+            // Not data-zone: that marks the zones measureIsland reads.
+            data-vignette={slot.zone ?? ""}
+            className={painting ? "vignette vignette-painted" : "vignette"}
+            style={{
+              left: slot.left,
+              top: slot.top,
+              width: slot.right - slot.left,
+              height: slot.bottom - slot.top,
+            }}
+          >
+            {painting}
+          </div>
+        )
+      })}
       <svg
         data-road
         aria-hidden="true"

@@ -8,11 +8,11 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã c
 | Tranh Hero bãi biển | ngày + đêm | xong (`src/assets/art/hero/`); hậu kỳ: cắt watermark, Real-ESRGAN lên 2400px, `sharp` xuất WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S1, S2 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
 | Ngôi nhà sáng đèn | ngày + đêm | chưa làm | | | |
 | Tranh bản đồ Hành trình | ngày + đêm | chưa làm | | | |
-| Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | chưa làm | | | |
+| Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | 1 cụm: phố mua sắm xong (`src/assets/art/market/`, 1024×1161); hậu kỳ: cắt đáy bỏ watermark (D38), Real-ESRGAN, `sharp` tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S4, S5 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
 | Texture nền lặp | 5 | 1/5: gạch lát khu phố chợ xong (`public/art/textures/market-tiles.webp`, 512×512, 29KB, T4 0,62); hậu kỳ: cắt watermark, cắt đúng chu kỳ hoa văn, WebP q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S3 | Theo điều khoản Gemini Apps; `sharp` Apache-2.0 |
 | Cây tách lẻ | 3–4 loại | chưa làm | | | |
 | Mây | 3–5 | chưa làm | | | |
-| Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
+| Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) và cụm cảnh phố chợ (`vignette-a-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
 | Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | chưa làm | | | |
 | Khói pô | 2–3 dạng, hoặc CSS | chưa làm (đang là CSS) | | | |
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
@@ -121,6 +121,20 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
    node scripts/art/art.mjs check-seam public/art/textures/market-tiles.webp local/art/work/tiles-3x3.png
    node scripts/art/art.mjs sizes public/art/textures/market-tiles.webp --max 50
    ```
+
+6. Cụm cảnh khu phố chợ (chạy cho cả `day` và `night`; lớp đèn tách từ file đêm đã tăng bão hòa để màu khớp nhau):
+
+   ```bash
+   node scripts/art/art.mjs crop-mark local/art/raw/market-vignette-a-day.png local/art/work/market-vignette-a-day-crop.png --keep-width 1
+   REALESRGAN_BIN="D:/tools/realesrgan/realesrgan-ncnn-vulkan.exe" \
+     node scripts/art/upscale.mjs local/art/work/market-vignette-a-day-crop.png local/art/work/market-vignette-a-day-up.png --target-width 1050
+   node scripts/art/art.mjs export local/art/work/market-vignette-a-day-up.png src/assets/art/market/vignette-a-day.webp --width 1024 --saturation 1.3
+   node scripts/art/art.mjs lights src/assets/art/market/vignette-a-night.webp src/assets/art/market/vignette-a-night-lights.webp --threshold 0.8
+   node scripts/art/art.mjs check-edge src/assets/art/market/vignette-a-day.webp public/art/textures/market-tiles.webp
+   node scripts/art/art.mjs overlay src/assets/art/market/vignette-a-day.webp src/assets/art/market/vignette-a-night.webp local/art/work/market-vignette-a-overlay.png
+   ```
+
+   Dung lượng gửi về (AVIF), DPR 1 / DPR 2: ngày 37 đến 55KB / 85KB; đêm 34 đến 50KB / 76KB; lớp đèn 15 đến 19KB / 27KB.
 
 Các việc khác (lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
 

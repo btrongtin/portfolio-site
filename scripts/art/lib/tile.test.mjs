@@ -42,6 +42,14 @@ describe("cropKeepSize", () => {
     expect(cropKeepSize(100, 20)).toEqual({ width: 85, height: 17 })
     expect(cropKeepSize(100, 100, 0.29)).toEqual({ width: 29, height: 29 })
   })
+
+  it("can keep a different share of the height, for a bottom-only crop", () => {
+    expect(cropKeepSize(864, 1152, 1, 0.85)).toEqual({
+      width: 864,
+      height: 979,
+    })
+    expect(cropKeepSize(100, 200, 0.5, 0.25)).toEqual({ width: 50, height: 50 })
+  })
 })
 
 describe("seamScore", () => {

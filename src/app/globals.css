@@ -1079,6 +1079,35 @@
   mask-image: radial-gradient(ellipse at center, black 45%, transparent 72%);
 }
 
+/*
+ * Painted slots swap files by theme like the Hero. The buildings fill most of
+ * the frame, so the fade starts later than on the placeholders, and a second
+ * fade takes the pale paving above the roofs.
+ */
+.vignette-painted {
+  background: none;
+  mask-image:
+    radial-gradient(ellipse at center, black 58%, transparent 72%),
+    linear-gradient(transparent 3%, black 22%);
+  mask-composite: intersect;
+}
+
+.vignette img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.vignette-night,
+.vignette-lights,
+.dark .vignette-day {
+  display: none;
+}
+
+.dark .vignette-night,
+.dark .vignette-lights {
+  display: block;
+}
+
 .lamp {
   position: absolute;
   width: 0.5625rem;

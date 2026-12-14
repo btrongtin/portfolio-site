@@ -261,3 +261,12 @@
 - **`--zone-beach` ban đêm:** đổi từ `oklch(0.37 0.035 88)` sang `oklch(0.41 0.035 250)` cho hợp tranh đêm. Ban ngày giữ nguyên.
 - **Tiêu chí ΔE ≤ 0,08 không đạt khi so cả viền tranh** (ngày 0,212, đêm 0,103): viền trên là trời, và giá trị đêm gần hơn nữa thì chữ phụ dưới 4,5:1. Ban ngày, phần cát ở mép trái (chỗ tranh gặp nền) đạt 0,039.
 - **Lý do:** giữ xe đậu đúng chỗ và nhà cửa trong tranh còn thấy được, không đổi hằng số đường.
+
+## D38, 2026-12-14: Hậu kỳ cụm cảnh và texture khu phố chợ
+
+- **Cắt watermark của cụm cảnh:** hai tranh `market-vignette-a-*` chỉ cắt mép dưới (`crop-mark --keep-width 1`, từ 864×1152 còn 864×979), ngày và đêm giống hệt nhau, khác mức cắt cả phải và dưới ở D34. Dấu nằm ở khoảng x 715–765, y 1005–1055 nên cắt đáy là đủ, còn cắt 15% mép phải sẽ mất quán cà phê và xe tay ga. Mục đích của D34 không đổi.
+- **Texture gạch:** tạo bằng cách cắt đúng số nguyên chu kỳ hoa văn (`art.mjs tile --cut`, commit f7f1602) thay cho dịch nửa ô rồi trộn mép ở spec §7.2, vì dịch nửa ô làm mạch vữa nhòe thành hai đường.
+- **Màu cụm cảnh:** tranh ngày nhạt hơn Hero nên script tăng bão hòa 1,3 (`export --saturation 1.3`), áp dụng cho cả bản ngày và đêm. ΔE mép sau khi chỉnh: 0,013.
+- **Mask của cụm cảnh có tranh:** radial đổi điểm bắt đầu mờ từ 45% sang 58% (vẫn hết ở 72%), thêm mờ dọc ở mép trên. Ở 45% mép các tòa nhà trong suốt, lộ gạch phía sau.
+- **Cỡ file nguồn:** rộng 1024px thay vì 1050 (spec §7.3), để bản gửi cho màn DPR 2 nằm dưới 90KB (84,7KB; ở 1050 là 91,1KB).
+- **Lý do chung:** tiêu chí M3, M4, M6 và ngân sách dung lượng của spec đợt 3.

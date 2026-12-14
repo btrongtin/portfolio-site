@@ -198,6 +198,7 @@ Lấy từ hai ảnh mẫu `local/vibe-1.jpg`, `local/vibe-2.jpg` (gitignored), 
 ### 6.4 Watermark và giấy phép
 
 - Gemini (D34): ở Việt Nam, gói free không tắt được watermark hiển thị (chỉ AI Ultra có mục Media Watermark). Mọi ảnh lên trang được tạo với lề thừa rồi **cắt 15% mép phải và 15% mép dưới** (giữ 85% từ góc trên trái, giữ nguyên tỉ lệ khung) trước mọi bước hậu kỳ khác. Cặp ngày/đêm và các lớp xe cắt giống hệt nhau. `style-ref` không lên trang nên không cần cắt. Footer ghi "Tranh minh họa được tạo bằng AI (Gemini)" (VI) và "Illustrations generated with AI (Gemini)" (EN). Watermark ẩn SynthID và metadata C2PA luôn có, chấp nhận được; không cần xóa.
+- Ngoại lệ (D38): cụm cảnh A chỉ cắt mép dưới (giữ 864×979), ngày và đêm như nhau, vì dấu nằm sát đáy còn cắt mép phải sẽ mất nội dung.
 - Real-ESRGAN (upscale, brief mục 7 bước 6): giấy phép BSD-3-Clause. Dùng bản `realesrgan-ncnn-vulkan` (chạy GPU qua Vulkan, được trên GTX 1650) với model anime (`realesrgan-x4plus-anime`). Tải về ổ D, ngoài repo.
 - BiRefNet: giấy phép MIT. Dùng file ONNX chính thức `BiRefNet-general-epoch_244.onnx` (bản phát hành v1 trên GitHub của BiRefNet, hoặc bản sao MIT `moonbox-dev/BiRefNet-ONNX` trên Hugging Face). **Không** dùng RMBG-2.0 (phi thương mại).
 - `sharp`: Apache-2.0.

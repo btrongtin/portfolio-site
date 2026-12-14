@@ -63,6 +63,12 @@ test.describe("hero art", () => {
     await page.waitForLoadState("networkidle")
     expect(requests.filter((url) => url.includes("hero-day"))).not.toEqual([])
     expect(requests.filter((url) => url.includes("hero-night"))).toEqual([])
+    expect(
+      requests.filter((url) => url.includes("vignette-a-day"))
+    ).not.toEqual([])
+    expect(requests.filter((url) => url.includes("vignette-a-night"))).toEqual(
+      []
+    )
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
     await page.getByRole("button", { name: vi.theme.toNight }).click()
@@ -214,6 +220,51 @@ test("market zone has its texture", async ({ page }) => {
     return board.contains(hit)
   })
   expect(onTop).toBe(true)
+})
+
+test("market vignette is painted", async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await setTheme(page, "day")
+  await page.goto("/vi")
+  const vignette = page.locator('[data-vignette="market"]')
+  const painting = vignette.locator("img.vignette-day")
+  const dark = vignette.locator("img.vignette-night")
+  const glow = vignette.locator("img.vignette-lights")
+  await vignette.scrollIntoViewIfNeeded()
+
+  await loaded(painting)
+  await expect(painting).toBeVisible()
+  expect(await currentSrc(painting)).toContain("vignette-a-day")
+  await expect(dark).toHaveCSS("display", "none")
+  await expect(glow).toHaveCSS("display", "none")
+  await expect(vignette.locator("img")).toHaveCount(3)
+  for (const image of await vignette.locator("img").all()) {
+    await expect(image).toHaveAttribute("alt", "")
+    await expect(image).toHaveAttribute("loading", "lazy")
+    await expect(image).toHaveCSS("object-fit", "cover")
+  }
+  await expect(
+    page.locator('[aria-hidden="true"]').filter({ has: vignette })
+  ).not.toHaveCount(0)
+  // The painting replaces the placeholder tint, and stays masked.
+  await expect(vignette).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
+  await expect(vignette).toHaveCSS("mask-image", /radial-gradient/)
+  // Only the market has art so far.
+  await expect(
+    page.locator('[data-vignette]:not([data-vignette="market"]) img')
+  ).toHaveCount(0)
+  expect(
+    await page.locator('[data-vignette]:not([data-vignette="market"])').count()
+  ).toBeGreaterThan(0)
+
+  await page.getByRole("button", { name: vi.theme.toNight }).click()
+  await loaded(dark)
+  await loaded(glow)
+  await expect(dark).toBeVisible()
+  await expect(glow).toBeVisible()
+  expect(await currentSrc(dark)).toContain("vignette-a-night")
+  expect(await currentSrc(glow)).toContain("vignette-a-night-lights")
+  await expect(painting).toHaveCSS("display", "none")
 })
 
 for (const [locale, messages] of [

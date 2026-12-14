@@ -63,13 +63,16 @@ async function save(image, file) {
 }
 
 async function cropMark([input, output], values) {
-  const keep = numberOption(values, "keep", {
-    fallback: 0.85,
-    min: 0.1,
-    max: 1,
-  })
+  const share = (name, fallback) =>
+    numberOption(values, name, { fallback, min: 0.1, max: 1 })
+  const keep = share("keep", 0.85)
   const source = await sharp(input).metadata()
-  const size = cropKeepSize(source.width, source.height, keep)
+  const size = cropKeepSize(
+    source.width,
+    source.height,
+    share("keep-width", keep),
+    share("keep-height", keep)
+  )
   await save(
     sharp(input)
       .extract({ left: 0, top: 0, ...size })
@@ -95,7 +98,13 @@ async function exportWebp([input, output], values) {
     console.warn(
       `warning: enlarging ${source.width}px to ${width}px; upscale first`
     )
+  const saturation = numberOption(values, "saturation", {
+    fallback: 1,
+    min: 0,
+    max: 3,
+  })
   const image = sharp(input).resize({ width })
+  if (saturation !== 1) image.modulate({ saturation })
   if (!values.alpha) image.removeAlpha()
   await save(image.webp({ quality }), output)
 }
@@ -291,20 +300,27 @@ async function sizes(files, values) {
 // `writes`: the last path is an output file.
 const COMMANDS = {
   "crop-mark": {
-    usage: "<in> <out> [--keep 0.85]",
-    help: "keep the top-left part, drop the watermark, write PNG",
+    usage: "<in> <out> [--keep 0.85] [--keep-width <n>] [--keep-height <n>]",
+    help:
+      "keep the top-left part, drop the watermark, write PNG; --keep-width 1 " +
+      "crops the bottom only",
     files: 2,
-    options: { keep: { type: "string" } },
+    options: {
+      keep: { type: "string" },
+      "keep-width": { type: "string" },
+      "keep-height": { type: "string" },
+    },
     writes: true,
     run: cropMark,
   },
   export: {
-    usage: "<in> <out> --width <px> [--quality 90] [--alpha]",
-    help: "resize by width, write WebP",
+    usage: "<in> <out> --width <px> [--quality 90] [--saturation 1] [--alpha]",
+    help: "resize by width, write WebP; --saturation lifts pale paintings",
     files: 2,
     options: {
       width: { type: "string" },
       quality: { type: "string" },
+      saturation: { type: "string" },
       alpha: { type: "boolean" },
     },
     writes: true,
