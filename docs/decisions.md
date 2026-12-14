@@ -199,3 +199,32 @@
 - **Màn hình thấp:** điểm bắt đầu kéo lên cho xe nằm trong màn hình đầu (spec §6.2), và tính lại khi chỉ chiều cao cửa sổ đổi.
 - **Chỉ 1 trong 8 cây đung đưa** (spec §8.2). Cho cả ~160 cây đung đưa làm desktop yếu giật.
 - **Lý do:** chủ dự án yêu cầu sau khi xem bản greybox.
+
+## D29, 2026-12-13: Project trên bảng thông báo
+
+- Card ba công ty thành bảng thông báo gỗ đứng trên đảo (không kính). Project là tờ giấy chỉ hiện ảnh minh họa, tên và một dòng impact; chi tiết nằm trong dialog hai cột có Trước/Tiếp.
+- Bỏ nhãn khu ở mọi card.
+- Thay cách hiện project ở brief mục 3.2.
+- **Lý do:** trang ngắn lại, hợp chủ đề đi phượt, bớt `backdrop-filter`.
+
+## D30, 2026-12-13: Chữ trang trí trong ảnh
+
+- Thay luật "không có chữ trong ảnh": cho phép chữ trang trí tiếng Anh theo spec đợt 3 §6.3 (từ ngắn, đúng chính tả; không thông tin nội dung, không thương hiệu hay logo; bản đêm giữ đúng chữ của bản ngày).
+- Ảnh project, bản đồ, texture, cây và xe vẫn không có chữ.
+- **Lý do:** ảnh không chữ trông chung chung; nội dung thật vẫn là chữ DOM.
+
+## D31, 2026-12-13: Ngân sách JS
+
+- Sửa D5: tổng JS trang chính ≤ ~190KB gzip tới hết đợt 4. Đợt 5 tối ưu (lucide, next-intl phía client) và đặt lại mục tiêu.
+- **Lý do:** riêng framework Next App Router đã ~160KB gzip, mức 100KB không đạt được với stack đã chốt (D7, D21).
+
+## D32, 2026-12-13: Quy trình art
+
+- Gemini (Nano Banana) là công cụ chính, chủ dự án tạo ảnh.
+- Hậu kỳ bằng script trên máy (`sharp`, BiRefNet ONNX).
+- Upscale bằng Real-ESRGAN khi ảnh Gemini nhỏ hơn kích thước nguồn (spec §7.2).
+- Mờ mép bằng CSS mask.
+- Góc nhìn chéo ~45°, sáng từ trên-trái.
+- Chibi tạo từ mô tả, không dùng ảnh thật.
+- Ban đêm ở đợt 3 làm ở mức vừa đủ (spec §7.7).
+- **Lý do:** Gemini kèm script cần ít setup và giữ được phong cách đồng bộ hơn mua asset hay thuê vẽ; tạo chibi từ mô tả để không gửi ảnh cá nhân ra ngoài.
