@@ -9,7 +9,7 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã c
 | Ngôi nhà sáng đèn | ngày + đêm | chưa làm | | | |
 | Tranh bản đồ Hành trình | ngày + đêm | chưa làm | | | |
 | Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | chưa làm | | | |
-| Texture nền lặp | 5 | chưa làm | | | |
+| Texture nền lặp | 5 | 1/5: gạch lát khu phố chợ xong (`public/art/textures/market-tiles.webp`, 512×512, 29KB, T4 0,62); hậu kỳ: cắt watermark, cắt đúng chu kỳ hoa văn, WebP q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S3 | Theo điều khoản Gemini Apps; `sharp` Apache-2.0 |
 | Cây tách lẻ | 3–4 loại | chưa làm | | | |
 | Mây | 3–5 | chưa làm | | | |
 | Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
@@ -110,7 +110,19 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
    node scripts/art/art.mjs export local/art/work/tree-round-cut.png <đích>.webp --width 128 --alpha
    ```
 
-Các việc khác (texture liền mạch, lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
+5. Texture lặp: kiểm T4 trên file WebP cuối và luôn xem ảnh ghép 3×3 bằng mắt. `tile` mặc định (dịch nửa ô, trộn mép) hợp với hoa văn ngẫu nhiên. Với gạch hoặc ô lưới, cách đó làm mạch vữa nhòe thành hai đường dù T4 vẫn đạt, nên dùng `--cut`: cắt một ô vuông đúng bằng số nguyên chu kỳ hoa văn (pixel của ảnh nguồn) từ (`--left`, `--top`), rồi trộn `--fade` pixel của chu kỳ kế tiếp vào mép trái và mép trên.
+
+   Texture gạch khu phố chợ (ô 819px là 8 chu kỳ gạch):
+
+   ```bash
+   node scripts/art/art.mjs crop-mark local/art/raw/market-tiles.png local/art/work/market-tiles-crop.png
+   node scripts/art/art.mjs tile local/art/work/market-tiles-crop.png local/art/work/market-tiles-tile.png --cut 819 --left 25 --top 25 --fade 26
+   node scripts/art/art.mjs export local/art/work/market-tiles-tile.png public/art/textures/market-tiles.webp --width 512 --quality 85
+   node scripts/art/art.mjs check-seam public/art/textures/market-tiles.webp local/art/work/tiles-3x3.png
+   node scripts/art/art.mjs sizes public/art/textures/market-tiles.webp --max 50
+   ```
+
+Các việc khác (lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
 
 Ngân sách dung lượng của spec §7.3 tính trên file trình duyệt nhận được sau `next/image` (AVIF, D35), không phải file nguồn trong repo. Ví dụ `hero-night-lights.webp` nặng 104KB ở nguồn nhưng gửi đi nhiều nhất 16KB.
 

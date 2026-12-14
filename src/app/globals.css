@@ -407,6 +407,19 @@
   );
 }
 
+/*
+ * Brick paving over the market gradient (phase 3 spec, section 7.6): under the
+ * overlay and the board, faded out at both ends into the neighbouring zones.
+ */
+[data-zone="market"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/art/textures/market-tiles.webp) 0 0 / 16rem 16rem repeat;
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+  pointer-events: none;
+}
+
 [data-zone="fun"] {
   background: var(--zone-fun);
 }

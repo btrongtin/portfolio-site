@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest"
 
-import { blendWeight, cropKeepSize, makeSeamless, seamScore } from "./tile.mjs"
+import {
+  blendWeight,
+  cropKeepSize,
+  makeSeamless,
+  periodicCut,
+  seamScore,
+} from "./tile.mjs"
 
 /** A square that brightens left to right and top to bottom: it cannot tile. */
 function gradient(size) {
@@ -86,5 +92,89 @@ describe("makeSeamless", () => {
 
   it("rejects an overlap wider than half the tile", () => {
     expect(() => makeSeamless(gradient(16), 16, 16, 3, 9)).toThrow(/overlap/)
+  })
+})
+
+/**
+ * A pattern repeating every 16px both ways, plus `drift` brightness per pixel so
+ * that one period is not quite the colour of the next.
+ */
+function bricks(width, height, drift = 0) {
+  const data = new Uint8Array(width * height * 3)
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      data.fill(
+        (x % 16) * 4 + (y % 16) * 2 + Math.round((x + y) * drift),
+        (y * width + x) * 3,
+        (y * width + x) * 3 + 3
+      )
+  return data
+}
+
+/** The plain square, no blending. */
+function crop(data, width, left, top, size) {
+  const out = new Uint8Array(size * size * 3)
+  for (let y = 0; y < size; y++) {
+    const from = ((top + y) * width + left) * 3
+    out.set(data.subarray(from, from + size * 3), y * size * 3)
+  }
+  return out
+}
+
+describe("periodicCut", () => {
+  const cut = { left: 3, top: 5, size: 48, fade: 8 }
+
+  it("returns the square untouched when the pattern repeats exactly", () => {
+    const source = bricks(64, 70)
+    const out = periodicCut(source, 64, 70, 3, cut)
+    expect(out).toEqual(crop(source, 64, 3, 5, 48))
+    const score = seamScore(out, 48, 48, 3)
+    expect(score.column.ratio).toBeLessThanOrEqual(1.5)
+    expect(score.row.ratio).toBeLessThanOrEqual(1.5)
+  })
+
+  it("hides a colour drift between periods", () => {
+    const source = bricks(64, 70, 1)
+    const hard = seamScore(crop(source, 64, 3, 5, 48), 48, 48, 3)
+    const score = seamScore(periodicCut(source, 64, 70, 3, cut), 48, 48, 3)
+    for (const axis of ["column", "row"])
+      expect(score[axis].seam).toBeLessThan(hard[axis].seam / 2)
+    expect(source).toEqual(bricks(64, 70, 1))
+  })
+
+  it("only changes the left and top fade bands", () => {
+    const source = bricks(64, 70, 1)
+    const out = periodicCut(source, 64, 70, 3, cut)
+    const plain = crop(source, 64, 3, 5, 48)
+    for (let y = 8; y < 48; y++)
+      expect(out.subarray((y * 48 + 8) * 3, (y + 1) * 48 * 3)).toEqual(
+        plain.subarray((y * 48 + 8) * 3, (y + 1) * 48 * 3)
+      )
+    expect(out).not.toEqual(plain)
+  })
+
+  it("cuts without blending when the fade is 0", () => {
+    const source = bricks(64, 70, 1)
+    expect(periodicCut(source, 64, 70, 3, { ...cut, fade: 0 })).toEqual(
+      crop(source, 64, 3, 5, 48)
+    )
+  })
+
+  it("accepts a cut that ends exactly on the border", () => {
+    expect(() => periodicCut(bricks(59, 61), 59, 61, 3, cut)).not.toThrow()
+  })
+
+  it("rejects a cut plus fade that leaves the image", () => {
+    const source = bricks(64, 70)
+    for (const bad of [{ left: 9 }, { top: 15 }, { size: 54 }, { left: -1 }])
+      expect(() => periodicCut(source, 64, 70, 3, { ...cut, ...bad })).toThrow(
+        /inside/
+      )
+  })
+
+  it("rejects a fade wider than the cut", () => {
+    expect(() =>
+      periodicCut(bricks(64, 70), 64, 70, 3, { ...cut, size: 4 })
+    ).toThrow(/fade/)
   })
 })

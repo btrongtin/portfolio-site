@@ -180,6 +180,42 @@ test.describe("hero art", () => {
   }
 })
 
+test("market zone has its texture", async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto("/vi")
+  const zone = page.locator('[data-zone="market"]')
+  const texture = await zone.evaluate((element) => {
+    const style = getComputedStyle(element, "::before")
+    return {
+      image: style.backgroundImage,
+      size: style.backgroundSize,
+      pointerEvents: style.pointerEvents,
+    }
+  })
+  expect(texture.image).toContain("/art/textures/market-tiles.webp")
+  expect(texture.size).toBe("256px 256px")
+  expect(texture.pointerEvents).toBe("none")
+  // The zone gradient stays underneath, and the file is really there.
+  await expect(zone).toHaveCSS("background-image", /linear-gradient/)
+  const file = await page.request.get("/art/textures/market-tiles.webp")
+  expect(file.headers()["content-type"]).toBe("image/webp")
+
+  // Let the texture take hits, so elementFromPoint sees the painting order.
+  await page.addStyleTag({
+    content: '[data-zone="market"]::before { pointer-events: auto !important }',
+  })
+  const onTop = await zone.locator("[data-board]").evaluate((board) => {
+    board.scrollIntoView({ block: "center", behavior: "instant" })
+    const paper = board.querySelector(".board-paper")!.getBoundingClientRect()
+    const hit = document.elementFromPoint(
+      paper.left + paper.width / 2,
+      Math.min(paper.top + paper.height / 2, window.innerHeight - 1)
+    )
+    return board.contains(hit)
+  })
+  expect(onTop).toBe(true)
+})
+
 for (const [locale, messages] of [
   ["vi", vi],
   ["en", en],

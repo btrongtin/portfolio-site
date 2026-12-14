@@ -9,7 +9,12 @@ import sharp from "sharp"
 import { deltaEOk, meanRgb, srgbToOklab } from "./lib/color.mjs"
 import { lightAlpha } from "./lib/lights.mjs"
 import { assertSafeOutput } from "./lib/paths.mjs"
-import { cropKeepSize, makeSeamless, seamScore } from "./lib/tile.mjs"
+import {
+  cropKeepSize,
+  makeSeamless,
+  periodicCut,
+  seamScore,
+} from "./lib/tile.mjs"
 
 // Limits from the art trial spec, section 9.1.
 const MAX_SEAM_RATIO = 1.5
@@ -95,6 +100,45 @@ async function exportWebp([input, output], values) {
   await save(image.webp({ quality }), output)
 }
 
+/** Resizes a square that wraps to `size` and saves it. */
+async function saveTile(square, side, size, output) {
+  // Resizing clamps at the borders, so resize a 3x3 repeat and keep the middle.
+  const repeated = await readPixels(
+    await fromPixels(square, side, side, 3)
+      .extend({
+        top: side,
+        bottom: side,
+        left: side,
+        right: side,
+        extendWith: "repeat",
+      })
+      .png()
+      .toBuffer()
+  )
+  await save(
+    fromPixels(repeated.data, repeated.width, repeated.height, 3)
+      .resize(size * 3, size * 3)
+      .extract({ left: size, top: size, width: size, height: size }),
+    output
+  )
+}
+
+/** `tile --cut`: a whole number of pattern periods, for bricks and grids. */
+async function tileFromCut(input, output, values, size) {
+  if (values.overlap !== undefined)
+    throw new Error("--overlap does not go with --cut, use --fade")
+  const whole = { min: 0, max: 16383, integer: true }
+  const cut = {
+    size: numberOption(values, "cut", { ...whole, min: 2 }),
+    left: numberOption(values, "left", { ...whole, fallback: 0 }),
+    top: numberOption(values, "top", { ...whole, fallback: 0 }),
+    fade: numberOption(values, "fade", { ...whole, fallback: 0 }),
+  }
+  const { data, width, height } = await readPixels(input)
+  const square = periodicCut(data, width, height, 3, cut)
+  await saveTile(square, cut.size, size, output)
+}
+
 async function tile([input, output], values) {
   const size = numberOption(values, "size", {
     fallback: 512,
@@ -102,6 +146,10 @@ async function tile([input, output], values) {
     max: 4096,
     integer: true,
   })
+  if (values.cut !== undefined) return tileFromCut(input, output, values, size)
+  for (const name of ["left", "top", "fade"])
+    if (values[name] !== undefined)
+      throw new Error(`--${name} only goes with --cut`)
   const overlap = numberOption(values, "overlap", {
     fallback: 64,
     min: 1,
@@ -127,25 +175,7 @@ async function tile([input, output], values) {
     Math.min(Math.floor(side / 2), Math.round((overlap * side) / size))
   )
   const seamless = makeSeamless(square.data, side, side, 3, band)
-  // Resizing clamps at the borders, so resize a 3x3 repeat and keep the middle.
-  const repeated = await readPixels(
-    await fromPixels(seamless, side, side, 3)
-      .extend({
-        top: side,
-        bottom: side,
-        left: side,
-        right: side,
-        extendWith: "repeat",
-      })
-      .png()
-      .toBuffer()
-  )
-  await save(
-    fromPixels(repeated.data, repeated.width, repeated.height, 3)
-      .resize(size * 3, size * 3)
-      .extract({ left: size, top: size, width: size, height: size }),
-    output
-  )
+  await saveTile(seamless, side, size, output)
 }
 
 async function checkSeam([input, previewOutput]) {
@@ -281,10 +311,21 @@ const COMMANDS = {
     run: exportWebp,
   },
   tile: {
-    usage: "<in> <out> [--size 512] [--overlap 64]",
-    help: "make a seamless square tile",
+    usage:
+      "<in> <out> [--size 512] [--overlap 64 | " +
+      "--cut <px> [--left 0] [--top 0] [--fade 0]]",
+    help:
+      "make a seamless square tile; --cut takes a whole number of pattern " +
+      "periods (source pixels)",
     files: 2,
-    options: { size: { type: "string" }, overlap: { type: "string" } },
+    options: {
+      size: { type: "string" },
+      overlap: { type: "string" },
+      cut: { type: "string" },
+      left: { type: "string" },
+      top: { type: "string" },
+      fade: { type: "string" },
+    },
     writes: true,
     run: tile,
   },
