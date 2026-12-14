@@ -6,7 +6,7 @@ import { SMOKE } from "@/lib/route/config"
 import type { ZoneName } from "@/lib/route/types"
 
 import { BikeSprite } from "./bike-sprite"
-import { DecorShape } from "./decor-shape"
+import { DecorShape, type DecorArt } from "./decor-shape"
 import { measureIsland } from "./measure"
 import { createRide } from "./ride"
 import { buildScene, type Scene } from "./scene"
@@ -18,9 +18,15 @@ type ZoneArt = Partial<Record<ZoneName, React.ReactNode>>
  * scenery slots and the bike. Purely decorative, rendered after hydration,
  * out of flow.
  * `art` holds the paintings, rendered on the server so that their import data
- * stays out of the client bundle.
+ * stays out of the client bundle; `decorArt` is URLs only, for the same reason.
  */
-export function IslandOverlay({ art }: { art: ZoneArt }) {
+export function IslandOverlay({
+  art,
+  decorArt,
+}: {
+  art: ZoneArt
+  decorArt: DecorArt
+}) {
   const root = useRef<HTMLDivElement>(null)
   const bike = useRef<HTMLDivElement>(null)
   const sprite = useRef<HTMLDivElement>(null)
@@ -95,7 +101,7 @@ export function IslandOverlay({ art }: { art: ZoneArt }) {
 
   return (
     <div ref={root} className="island-overlay" aria-hidden="true">
-      {scene && <SceneLayers scene={scene} art={art} />}
+      {scene && <SceneLayers scene={scene} art={art} decorArt={decorArt} />}
       <div ref={smoke} data-smoke>
         {Array.from({ length: SMOKE.pool }, (_, index) => (
           <span key={index} className="puff" />
@@ -117,7 +123,15 @@ export function IslandOverlay({ art }: { art: ZoneArt }) {
   )
 }
 
-function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
+function SceneLayers({
+  scene,
+  art,
+  decorArt,
+}: {
+  scene: Scene
+  art: ZoneArt
+  decorArt: DecorArt
+}) {
   const { width, height, roadWidth, layout, d } = scene
 
   // Later siblings paint on top: the night tint covers only what precedes it.
@@ -158,11 +172,16 @@ function SceneLayers({ scene, art }: { scene: Scene; art: ZoneArt }) {
         <span
           key={index}
           data-decor={item.kind}
+          // Not data-zone: that marks the zones measureIsland reads.
+          data-decor-zone={item.zone}
           className="decor"
           style={{ left: item.x, top: item.y }}
         >
           <DecorShape
             kind={item.kind}
+            zone={item.zone}
+            variant={item.variant}
+            art={decorArt}
             size={item.size}
             sway={item.sway}
             delay={item.delay}

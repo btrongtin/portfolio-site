@@ -267,6 +267,80 @@ test("market vignette is painted", async ({ page }) => {
   await expect(painting).toHaveCSS("display", "none")
 })
 
+test("market decor is painted", async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await setTheme(page, "day")
+  await page.goto("/vi")
+  await page.evaluate(() => document.fonts.ready)
+  // Not data-zone: that would be measured and styled as a zone.
+  const market = page.locator('[data-decor][data-decor-zone="market"]')
+  const others = page.locator('[data-decor]:not([data-decor-zone="market"])')
+  await expect(market).not.toHaveCount(0)
+  await expect(others).not.toHaveCount(0)
+  await expect(page.locator("[data-decor][data-zone]")).toHaveCount(0)
+
+  await expect(market.locator("img")).toHaveCount(await market.count())
+  await expect(others.locator("img")).toHaveCount(0)
+  await expect(others.locator(".decor-ground")).toHaveCount(0)
+
+  const items = await market.evaluateAll((elements) =>
+    elements.map((element) => {
+      const image = element.querySelector("img")!
+      const shape = element.querySelector(".decor-shape")!
+      const ground = element.querySelector<HTMLElement>(".decor-ground")!
+      const box = element.getBoundingClientRect()
+      return {
+        kind: element.getAttribute("data-decor"),
+        src: image.getAttribute("src")!,
+        alt: image.getAttribute("alt"),
+        loading: image.loading,
+        inShape: shape.contains(image),
+        // The shadow stays put while the tree sways.
+        groundInShape: shape.contains(ground),
+        groundAnimation: getComputedStyle(ground).animationName,
+        image: [image.offsetWidth, image.offsetHeight],
+        size: [(element as HTMLElement).offsetWidth],
+        ground: {
+          width: ground.offsetWidth / box.width,
+          height: ground.offsetHeight / box.height,
+          // How far its centre sits right of the foot.
+          lean: (ground.offsetLeft + ground.offsetWidth / 2) / box.width - 0.5,
+        },
+      }
+    })
+  )
+  for (const item of items) {
+    expect(item.alt).toBe("")
+    expect(item.loading).toBe("lazy")
+    expect(item.inShape).toBe(true)
+    expect(item.groundInShape).toBe(false)
+    expect(item.groundAnimation).toBe("none")
+    expect(item.image).toEqual([item.size[0], item.size[0]])
+    // The file itself is sent, not a next/image variant.
+    expect(item.src).not.toContain("/_next/image")
+    // offset* values are whole pixels of a box that can be 28px.
+    expect(item.ground.width).toBeCloseTo(0.7, 1)
+    expect(item.ground.height).toBeCloseTo(0.16, 1)
+    expect(item.ground.lean).toBeCloseTo(0.1, 1)
+  }
+
+  // The two trees take turns; the building has its own painting.
+  const trees = items.filter((item) => item.kind === "tree")
+  expect(trees.length).toBeGreaterThan(1)
+  trees.forEach((tree, index) => {
+    expect(tree.src).toContain(index % 2 === 0 ? "tree-round" : "tree-blossom")
+  })
+  const buildings = items.filter((item) => item.kind === "building")
+  expect(buildings.length).toBeGreaterThan(0)
+  for (const building of buildings) {
+    expect(building.src).toContain("shop-building")
+  }
+
+  // The files arrive once their zone is on screen.
+  await page.locator('[data-zone="market"]').scrollIntoViewIfNeeded()
+  await loaded(market.locator("img").first())
+})
+
 test.describe("night overlay", () => {
   test.use({ viewport: DESKTOP })
 

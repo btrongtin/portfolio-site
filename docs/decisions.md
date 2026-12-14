@@ -270,3 +270,10 @@
 - **Mask của cụm cảnh có tranh:** radial đổi điểm bắt đầu mờ từ 45% sang 58% (vẫn hết ở 72%), thêm mờ dọc ở mép trên. Ở 45% mép các tòa nhà trong suốt, lộ gạch phía sau.
 - **Cỡ file nguồn:** rộng 1024px thay vì 1050 (spec §7.3), để bản gửi cho màn DPR 2 nằm dưới 90KB (84,7KB; ở 1050 là 91,1KB).
 - **Lý do chung:** tiêu chí M3, M4, M6 và ngân sách dung lượng của spec đợt 3.
+
+## D39, 2026-12-14: Hậu kỳ cây và tòa nhà nhỏ
+
+- **Watermark của ảnh tách nền:** không cắt 15% mép (D34) với `tree-round`, `tree-blossom`, `shop-building`, vì cắt mép phải sẽ cụt cây hoa. Dấu nằm trên nền phẳng (khoảng x, y 880 đến 925 trên ảnh 1024), tách khỏi vật, nên BiRefNet xóa cùng với nền; đã kiểm vùng đó có alpha 0 ở cả ba ảnh. Đây là cách giữ mục đích của D34 cho ảnh tách nền.
+- **Màu tòa nhà nhỏ:** nhạt hơn cụm cảnh nên tăng bão hòa 1,3 như D38. Cây giữ nguyên màu.
+- **Chất lượng cây:** WebP q85 thay vì q90 (q90 nặng 10,2 đến 10,5KB, ngưỡng 10KB).
+- **URL ảnh đi từ server:** overlay là client component, nên `decor-art.ts` chỉ được import ở server và truyền URL xuống, để dữ liệu import ảnh không nằm trong bundle JS (cùng lý do với tranh cụm cảnh).

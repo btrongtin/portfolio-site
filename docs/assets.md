@@ -10,7 +10,8 @@ Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã c
 | Tranh bản đồ Hành trình | ngày + đêm | chưa làm | | | |
 | Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | 1 cụm: phố mua sắm xong (`src/assets/art/market/`, 1024×1161); hậu kỳ: cắt đáy bỏ watermark (D38), Real-ESRGAN, `sharp` tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S4, S5 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
 | Texture nền lặp | 5 | 1/5: gạch lát khu phố chợ xong (`public/art/textures/market-tiles.webp`, 512×512, 29KB, T4 0,62); hậu kỳ: cắt watermark, cắt đúng chu kỳ hoa văn, WebP q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S3 | Theo điều khoản Gemini Apps; `sharp` Apache-2.0 |
-| Cây tách lẻ | 3–4 loại | chưa làm | | | |
+| Cây tách lẻ | 3–4 loại | 2 loại xong: tán tròn và hoa hồng (`src/assets/art/decor/tree-*.webp`, 128×128, 9 đến 10KB), mới dùng ở khu phố chợ; hậu kỳ: BiRefNet xóa nền (xóa luôn watermark, D39), cắt sát vật, WebP alpha q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S7 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
+| Tòa nhà cửa hàng nhỏ (tách lẻ) | 1 | xong (`src/assets/art/decor/shop-building.webp`, 160×160, 11,4KB); hậu kỳ: như cây, thêm tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S8 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
 | Mây | 3–5 | chưa làm | | | |
 | Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) và cụm cảnh phố chợ (`vignette-a-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
 | Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | chưa làm | | | |
@@ -81,7 +82,7 @@ File đã tải ngày 2026-12-14:
 
 ### Các bước
 
-Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách nền) → export. `local/art/raw/` chỉ đọc, ảnh trung gian nằm ở `local/art/work/`. Các script từ chối ghi vào `local/art/raw/` hoặc ghi đè ảnh đầu vào.
+Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách nền) → export. Vật tạo trên nền phẳng mà watermark nằm trên nền thì không cắt, bước xóa nền loại luôn dấu (mục 7 dưới đây, D39). `local/art/raw/` chỉ đọc, ảnh trung gian nằm ở `local/art/work/`. Các script từ chối ghi vào `local/art/raw/` hoặc ghi đè ảnh đầu vào.
 
 1. Cắt watermark (D34): giữ 85% từ góc trên trái, làm trước mọi bước khác. `style-ref` không cần cắt. Cặp ngày/đêm và các lớp xe cắt giống hệt nhau.
 
@@ -96,14 +97,14 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
      node scripts/art/upscale.mjs local/art/work/hero-day-crop.png local/art/work/hero-day-up.png --target-width 2400
    ```
 
-3. Xóa nền: chỉ cho vật tạo trên nền phẳng (cây, tòa nhà, xe). Khoảng 30 giây mỗi ảnh trên CPU. Lệnh in tên và shape đầu vào/ra của model, đầu vào phải là `[1, 3, 1024, 1024]`.
+3. Xóa nền: chỉ cho vật tạo trên nền phẳng (cây, tòa nhà, xe). Khoảng 30 giây mỗi ảnh trên CPU. Script tắt arena và memory pattern của `onnxruntime`, vì để mặc định thì máy 16GB hết bộ nhớ. Lệnh in tên và shape đầu vào/ra của model, đầu vào phải là `[1, 3, 1024, 1024]`.
 
    ```bash
    BIREFNET_MODEL="D:/models/birefnet/BiRefNet-general-epoch_244.onnx" \
      local/art/.venv/Scripts/python scripts/art/remove_bg.py local/art/work/tree-round-crop.png local/art/work/tree-round-cut.png
    ```
 
-4. Export WebP. Ảnh đã xóa nền phải thêm `--alpha`.
+4. Export WebP. Ảnh đã xóa nền phải thêm `--alpha`. `--trim` (đi cùng `--alpha`) cắt sát vật rồi đặt chân vật ở đáy giữa một khung vuông cạnh `--width`.
 
    ```bash
    node scripts/art/art.mjs export local/art/work/hero-day-up.png <đích>.webp --width 2400
@@ -135,6 +136,23 @@ Thứ tự: cắt watermark → upscale → xóa nền (nếu vật cần tách 
    ```
 
    Dung lượng gửi về (AVIF), DPR 1 / DPR 2: ngày 37 đến 55KB / 85KB; đêm 34 đến 50KB / 76KB; lớp đèn 15 đến 19KB / 27KB.
+
+7. Cây và tòa nhà nhỏ khu phố chợ. Ảnh gốc 1024×1024 dùng thẳng, không `crop-mark` (cắt 15% mép phải sẽ cụt cây hoa) và không upscale. Sau khi xóa nền, kiểm vùng watermark (x, y từ 860 đến 950) phải trong suốt hoàn toàn.
+
+   ```bash
+   for n in tree-round tree-blossom shop-building; do
+     BIREFNET_MODEL="D:/models/birefnet/BiRefNet-general-epoch_244.onnx" \
+       local/art/.venv/Scripts/python scripts/art/remove_bg.py local/art/raw/$n.png local/art/work/$n-cut.png
+   done
+   for n in tree-round tree-blossom; do
+     node scripts/art/art.mjs export local/art/work/$n-cut.png src/assets/art/decor/$n.webp --width 128 --alpha --trim --quality 85
+   done
+   node scripts/art/art.mjs export local/art/work/shop-building-cut.png src/assets/art/decor/shop-building.webp --width 160 --alpha --trim --saturation 1.3
+   node scripts/art/art.mjs sizes src/assets/art/decor/tree-round.webp src/assets/art/decor/tree-blossom.webp --max 10
+   node scripts/art/art.mjs sizes src/assets/art/decor/shop-building.webp --max 12
+   ```
+
+   Ảnh này đi qua `next/image` với `unoptimized`, nên file nguồn chính là file trình duyệt nhận.
 
 Các việc khác (lớp ánh đèn đêm, kiểm mép và dung lượng): xem `node scripts/art/art.mjs --help`. Lớp ánh đèn tách từ bản đêm đã upscale.
 

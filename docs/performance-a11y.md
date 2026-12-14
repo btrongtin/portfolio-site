@@ -174,6 +174,47 @@ Cùng máy và cách đo như trên, cắm sạc (`Win32_Battery.BatteryStatus` 
 - Ảnh tải ban đầu (ngày; đêm gồm cả lớp đèn): 390×844 DPR 3: 52,6KB; 63,5KB. 1440×900 DPR 1: 52,6KB; 63,5KB. 1440×900 DPR 2: 150,2KB; 170,3KB. Đạt ≤ 400KB; chưa có texture và sprite xe.
 - FPS chưa đo lại ở bước này.
 
+### Sau cây và tòa nhà nhỏ khu phố chợ (2026-12-14, 21:15 đến 21:40)
+
+Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2 trước và sau mỗi phần đo, pin 100%), power plan "HP Recommended", không có `npm run dev`. Có Chrome đang mở trên máy trong lúc đo. Server production ở cổng 3100.
+
+Lúc đo là buổi tối nên trang tự chọn **theme đêm**, còn mốc đo ban ngày. Với FPS, đổi múi giờ của trình duyệt đo sang UTC (khoảng 14:00, `timezoneId`) để trang dùng theme ngày. Lighthouse CLI không đổi được múi giờ (đã thử biến `TZ` và `--time-zone-for-testing`), nên **LCP dưới đây là theme đêm**.
+
+#### FPS khi cuộn, CPU chậm 4×, theme ngày (trung vị 3 lượt)
+
+| Màn hình | Có blur | So mốc | Không blur | So mốc | Khung > 50ms (có / không blur) |
+|---|---|---|---|---|---|
+| 390×844 | 86,4 (81,1; 86,4; 98,8) | **-15%** | 93,0 (93,0; 82,5; 96,1) | **-23%** | 0 / 0–1 |
+| 1440×900 | 44,9 (45,5; 44,9; 43,6) | +3% | 53,7 (53,7; 56,3; 51,2) | -9% | 3–6 / 0 |
+
+Hai chế độ 390×844 thấp hơn mốc quá 10%. Đo đối chứng và thử theo spec §8, cùng phiên, theme ngày:
+
+| Lần thử | 390 có blur | 390 không blur | 1440 có blur | 1440 không blur |
+|---|---|---|---|---|
+| Đối chứng `4ea1190` (chưa có cây ảnh) | 73,3 (72,3; 80,7; 73,3) | 78,6 (90,6; 77,7; 78,6) | 37,1 (33,1; 37,1; 37,8) | 47,5 (50,2; 47,5; 42,5) |
+| `SWAY_EVERY` 8 (đang dùng) | 86,4 | 93,0 | 44,9 | 53,7 |
+| `SWAY_EVERY` 12 | 79,7 (80,4; 79,7; 74,9) | 92,4 (84,8; 92,4; 93,6) | 39,3 (39,3; 42,5; 37,1) | 52,9 (52,9; 53,3; 51,2) |
+| `SWAY_EVERY` 16 | 90,7 (89,3; 90,7; 95,1) | 100,3 (100,3; 86,5; 104,8) | 45,9 (45,9; 48,3; 45,5) | 53,4 (53,4; 53,0; 56,8) |
+
+- Bản chưa có cây ảnh không nhanh hơn bản này, nên phần tụt so với mốc **không đến từ cây và tòa nhà nhỏ**. Nguyên nhân chưa tách: FPS chưa đo lại từ sau phần A (tranh Hero, texture, cụm cảnh, lớp phủ đêm đến sau đó), và điều kiện máy có thể khác phiên đo mốc.
+- `SWAY_EVERY` lớn hơn không đưa 390×844 về trong ngưỡng (16 còn -11% và -17%), chênh lệch giữa các lần thử nằm trong dao động giữa các lượt. Giữ 8, chờ chủ dự án quyết.
+- Theme đêm ở cùng build (đèn đường nhấp nháy, quầng sáng), trung vị 3 lượt: 390×844 được 70,3 (có blur) và 70,7 (không blur); 1440×900 được 41,1 và 46,0. Chưa có mốc đêm để so.
+
+#### Lighthouse 13.8.0 (mobile, theme đêm)
+
+| Chỉ số | Trung vị | 3 lượt | So mốc (đo ban ngày) | Đạt |
+|---|---|---|---|---|
+| Điểm performance | 94 | 94; 94; 94 | | |
+| LCP | 2,50s (2.498ms) | 2,60; 2,37; 2,50s | +0,20s | Đạt, **đúng ngưỡng** (< 2,5s và ≤ mốc + 0,2s) |
+| CLS | 0 | 0; 0; 0 | | Đạt |
+| TBT | 113ms | 118; 113; 105ms | | |
+| JS tải về | 186,6KB | giống nhau | +0,1KB so bước trước (186,5KB) | Đạt (≤ ~190KB) |
+| Ảnh tải ban đầu | 80,3KB | giống nhau | | Đạt (≤ 400KB) |
+| Tổng tải về | 399,7KB | giống nhau | | |
+
+- Sáu lượt đêm chạy thêm cùng cách: 2,47; 2,44; 2,44; 2,51; 2,60; 2,36s. Trung vị cả chín lượt là 2,47s, ba lượt vượt 2,5s. LCP nằm sát ngưỡng, cần đo lại ban ngày và trên bản deploy.
+- Cây tán tròn (9,4KB) và tòa nhà nhỏ (11,7KB) được tải ngay lần đầu dù `loading="lazy"`: Chrome tải trước ảnh lazy ở khá xa màn hình khi mạng chậm.
+
 ## Checklist accessibility
 
 | Mục | Kết quả |

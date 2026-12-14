@@ -1,5 +1,6 @@
 import { ART_ZONES } from "@/lib/route/config"
 
+import { DECOR_ART } from "./decor-art"
 import { IslandOverlay } from "./island-overlay"
 import { VignetteArt } from "./vignette-art"
 
@@ -9,6 +10,7 @@ export function Island({ children }: { children: React.ReactNode }) {
     <main id="main" data-island className="island">
       {children}
       <IslandOverlay
+        decorArt={DECOR_ART}
         art={Object.fromEntries(
           ART_ZONES.map((zone) => [
             zone,

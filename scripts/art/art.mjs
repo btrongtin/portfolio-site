@@ -7,6 +7,7 @@ import { parseArgs } from "node:util"
 import sharp from "sharp"
 
 import { deltaEOk, meanRgb, srgbToOklab } from "./lib/color.mjs"
+import { footFrame, opaqueBounds } from "./lib/frame.mjs"
 import { lightAlpha } from "./lib/lights.mjs"
 import { assertSafeOutput } from "./lib/paths.mjs"
 import {
@@ -20,6 +21,8 @@ import {
 const MAX_SEAM_RATIO = 1.5
 const MAX_EDGE_DELTA_E = 0.08
 const EDGE_BAND = 0.15
+// Alpha at or below this is mask noise, not part of the object.
+const TRIM_ALPHA = 8
 
 /** Number option within [min, max]; `fallback` when the option is absent. */
 function numberOption(values, name, { fallback, min, max, integer }) {
@@ -81,6 +84,27 @@ async function cropMark([input, output], values) {
   )
 }
 
+/**
+ * `export --trim`: cuts a cutout to its object, then stands it at the bottom
+ * centre of a transparent `size` square.
+ */
+async function trimmedSquare(input, size) {
+  const { data, width, height } = await readPixels(input, { alpha: true })
+  const alpha = new Uint8Array(width * height)
+  for (let i = 0; i < alpha.length; i++) alpha[i] = data[i * 4 + 3]
+  const box = opaqueBounds(alpha, width, height, TRIM_ALPHA)
+  const { top, left, right, ...object } = footFrame(box, size)
+  return sharp(input)
+    .extract(box)
+    .resize(object.width, object.height, { fit: "fill" })
+    .extend({
+      top,
+      left,
+      right,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+}
+
 async function exportWebp([input, output], values) {
   const width = numberOption(values, "width", {
     min: 1,
@@ -93,6 +117,7 @@ async function exportWebp([input, output], values) {
     max: 100,
     integer: true,
   })
+  if (values.trim && !values.alpha) throw new Error("--trim needs --alpha")
   const source = await sharp(input).metadata()
   if (width > source.width)
     console.warn(
@@ -103,7 +128,9 @@ async function exportWebp([input, output], values) {
     min: 0,
     max: 3,
   })
-  const image = sharp(input).resize({ width })
+  const image = values.trim
+    ? await trimmedSquare(input, width)
+    : sharp(input).resize({ width })
   if (saturation !== 1) image.modulate({ saturation })
   if (!values.alpha) image.removeAlpha()
   await save(image.webp({ quality }), output)
@@ -314,14 +341,20 @@ const COMMANDS = {
     run: cropMark,
   },
   export: {
-    usage: "<in> <out> --width <px> [--quality 90] [--saturation 1] [--alpha]",
-    help: "resize by width, write WebP; --saturation lifts pale paintings",
+    usage:
+      "<in> <out> --width <px> [--quality 90] [--saturation 1] " +
+      "[--alpha [--trim]]",
+    help:
+      "resize by width, write WebP; --saturation lifts pale paintings; " +
+      "--trim cuts a cutout to its object and stands it at the bottom centre " +
+      "of a square",
     files: 2,
     options: {
       width: { type: "string" },
       quality: { type: "string" },
       saturation: { type: "string" },
       alpha: { type: "boolean" },
+      trim: { type: "boolean" },
     },
     writes: true,
     run: exportWebp,

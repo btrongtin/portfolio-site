@@ -1148,6 +1148,24 @@
   transform-origin: 50% 100%;
 }
 
+/* Above the ground shadow, which is positioned. */
+.decor-painted {
+  position: relative;
+}
+
+/*
+ * Ellipse at the foot of a painted tree or shop. Light comes from the top left,
+ * so it leans right by a tenth of the box.
+ */
+.decor-ground {
+  position: absolute;
+  bottom: -8%;
+  left: 25%;
+  width: 70%;
+  height: 16%;
+  background: radial-gradient(closest-side, var(--ground-shadow), transparent);
+}
+
 .decor-sway {
   animation: sway 4s ease-in-out infinite alternate;
 }

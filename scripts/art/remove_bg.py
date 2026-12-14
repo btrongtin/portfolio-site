@@ -33,7 +33,14 @@ def output_problem(source, target):
 
 
 def load_session(model_path):
-    session = ort.InferenceSession(model_path, providers=["CPUExecutionProvider"])
+    # The arena keeps every freed buffer and ran out of memory on a 16 GB
+    # machine. Without it the run is a little slower, with the same result.
+    options = ort.SessionOptions()
+    options.enable_cpu_mem_arena = False
+    options.enable_mem_pattern = False
+    session = ort.InferenceSession(
+        model_path, options, providers=["CPUExecutionProvider"]
+    )
     for kind, nodes in (("input", session.get_inputs()), ("output", session.get_outputs())):
         for node in nodes:
             print(f"{kind} {node.name}: {node.shape}")

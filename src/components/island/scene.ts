@@ -28,8 +28,16 @@ export type Scene = {
   roadWidth: number
   d: string
   lamps: Point[]
-  /** delay (s) puts every swaying tree at its own point of the sway. */
-  decor: (DecorItem & { sway: boolean; delay: number })[]
+  /**
+   * delay (s) puts every swaying tree at its own point of the sway; zone and
+   * variant pick the painting, the trees of a zone taking turns.
+   */
+  decor: (DecorItem & {
+    zone: ZoneName
+    variant: 0 | 1
+    sway: boolean
+    delay: number
+  })[]
   /** zone = the one the slot starts in; it picks the painting. */
   vignettes: (Rect & { zone: ZoneName | null })[]
   /** The zones that have art, for the night overlay. */
@@ -72,6 +80,7 @@ export function buildScene({
   const decor = zones.flatMap(({ name, rect }, index) => {
     const seed = index + 1
     const random = mulberry32(seed)
+    let zoneTrees = 0
     return placeDecor({
       bounds: rect,
       obstacles: solid,
@@ -85,6 +94,11 @@ export function buildScene({
       seed,
     }).map((item) => ({
       ...item,
+      zone: name,
+      variant:
+        item.kind === "tree" && zoneTrees++ % 2 === 1
+          ? (1 as const)
+          : (0 as const),
       sway: item.kind === "tree" && trees++ % SWAY_EVERY === 0,
       delay: -random() * 4,
     }))
