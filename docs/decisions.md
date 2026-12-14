@@ -304,3 +304,8 @@
 - **Góc đảo:** cột Hero desktop đổi padding từ 2rem trên, 2rem dưới sang 3rem trên, 1rem dưới, để dòng chào không nằm trên viền cát ở góc bo. Chiều cao khu không đổi.
 - **Kiểm:** `e2e/hero-contrast.spec.ts` ẩn chữ, chụp màn hình và so từng điểm ảnh sau mỗi dòng với màu chữ.
 - **Lý do:** tranh vẫn thấy rõ và mép vẫn mềm (M11), không phải thêm tấm che sau chữ hay đổi màu chữ.
+
+## D43, 2026-12-14: Thêm cây, bớt tiệm ở khu phố chợ
+
+- **Quyết định:** `ZONE_TREE_RATIO.market` đổi từ 0,35 lên 0,65.
+- **Lý do:** chủ dự án chọn. Khu chợ chỉ có một tranh tiệm nên tiệm lặp lại nhiều; bớt tiệm cho đỡ lặp.
