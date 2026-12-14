@@ -171,7 +171,7 @@ Các khối đường cần biết mang `data-route` (`card` + `data-side`, `her
 - **Chip stack:** shadcn `Badge`, cho phép xuống dòng.
 - **Nút:** shadcn `Button`. Link trông như nút dùng `<a className={buttonVariants(...)}>`.
 - **Link ngoài:** `ExternalLink` (`target="_blank"`, có chữ ẩn "(mở tab mới)"). Đừng đặt `aria-label` lên nó, vì sẽ che mất chữ ẩn; dùng `<span className="sr-only">` bên trong.
-- **Tranh Hero (`.hero-art`):** ba `next/image` cùng khung: ngày, đêm và lớp ánh đèn; CSS `.dark` chọn ảnh nào hiện. `object-fit: cover`, neo dưới; desktop tính vị trí ngang theo cỡ khung để xe đậu trên bãi lát (D37). Mờ mép bằng `mask-image`: mép trên (mobile) hoặc mép trái 26% (desktop), cộng mép dưới 12%. Đổi tranh thì kiểm lại `e2e/art.spec.ts`.
+- **Tranh Hero (`.hero-art`):** ba `next/image` cùng khung: ngày, đêm và lớp ánh đèn; CSS `.dark` chọn ảnh nào hiện. `object-fit: cover`, neo dưới; vị trí ngang tính theo cỡ khung để xe đậu trên bãi lát hoặc gạch lát, `--hero-lift` nâng tranh khỏi đáy khung (1rem trên mobile, 1,5rem khi cửa sổ thấp, 0 trên desktop) (D37). Mờ mép bằng `mask-image`: mép trên (mobile) hoặc mép trái 26% (desktop), cộng mép dưới (8% trên mobile, 12% trên desktop). Đổi tranh thì kiểm lại `e2e/art.spec.ts`.
 
 ## 9. Không làm
 

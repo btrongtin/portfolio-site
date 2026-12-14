@@ -256,7 +256,8 @@
 ## D37, 2026-12-14: Khung tranh Hero khác spec §7.4
 
 - **Desktop:** tranh không neo cứng `left bottom`. `object-position` ngang được tính theo cỡ khung (đơn vị `cqw`, `cqh`) để xe đậu luôn ở khoảng 43,8% chiều ngang tranh, trên bãi lát. Neo trái thì ở 1440px mất biển SURF và ô tô, ở 768px xe đậu lên bụi cây góc dưới trái.
-- **Mobile:** giữ `left bottom`, thêm mờ mép dưới 12% (trước chỉ mờ mép trên) vì mép dưới bị cắt cứng (tiêu chí M11).
+- **Mobile:** tranh được nâng 1rem và trượt ngang theo cỡ khung, để bánh xe đứng trên gạch lát dưới cửa hàng ở mọi độ rộng điện thoại (neo `left bottom` thì xe đậu sát mặt tiền, ở 360px đè lên bồn cây). Khung cao hơn một chút trên máy rộng (tối đa 16rem). Thêm mờ mép dưới (trước chỉ mờ mép trên) vì mép dưới bị cắt cứng (tiêu chí M11). Người lái vẫn che một phần cửa kính: ở cỡ này xe cao gần bằng tầng trệt.
+- **Cửa sổ thấp (≥ 48rem, cao ≤ 32rem, ví dụ điện thoại xoay ngang):** tranh kết thúc ở mép dưới màn hình đầu và nâng 1,5rem. Trước đó xe bị đẩy lên và nổi trên biển.
 - **`--zone-beach` ban đêm:** đổi từ `oklch(0.37 0.035 88)` sang `oklch(0.41 0.035 250)` cho hợp tranh đêm. Ban ngày giữ nguyên.
 - **Tiêu chí ΔE ≤ 0,08 không đạt khi so cả viền tranh** (ngày 0,212, đêm 0,103): viền trên là trời, và giá trị đêm gần hơn nữa thì chữ phụ dưới 4,5:1. Ban ngày, phần cát ở mép trái (chỗ tranh gặp nền) đạt 0,039.
 - **Lý do:** giữ xe đậu đúng chỗ và nhà cửa trong tranh còn thấy được, không đổi hằng số đường.

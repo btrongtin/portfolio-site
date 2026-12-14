@@ -851,18 +851,34 @@
 /* Hero: art above the text on mobile, to its right on desktop. */
 .hero-art {
   position: relative;
-  height: 13.75rem;
+  /* A little taller on wide phones, so the painting can still be slid. */
+  height: max(13.75rem, min(59.6vw - 0.75rem, 16rem));
+  container-type: size;
   pointer-events: none;
+  /* How far the painting is raised from the bottom of the frame. */
+  --hero-lift: 1rem;
   /* Both faded edges: the top (the left on desktop) and the bottom. */
   mask-image:
     linear-gradient(transparent, black 30%),
-    linear-gradient(to top, transparent, black 12%);
+    linear-gradient(
+      to top,
+      transparent var(--hero-lift),
+      black calc(var(--hero-lift) + 8%)
+    );
   mask-composite: intersect;
 }
 
+/*
+ * Phones: the bike parks 62% across and 30px above the bottom of this frame.
+ * Raise the painting and slide it so that spot is on the paving below the
+ * shop: 58.5% of the painted width, or 104cqh (2400 x 1349 at this height).
+ */
 .hero-art img {
   object-fit: cover;
-  object-position: left bottom;
+  object-position: calc(
+      -1 * clamp(0px, 104cqh - 62cqw, max(0px, 177.9cqh - 100cqw))
+    )
+    calc(100% - var(--hero-lift));
 }
 
 /* One painting per theme; the night one carries a layer of lamp light. */
@@ -965,10 +981,14 @@
     inset: 0 0 0 auto;
     width: 58%;
     height: auto;
-    container-type: size;
+    --hero-lift: 0px;
     mask-image:
       linear-gradient(to right, transparent, black 26%),
-      linear-gradient(to top, transparent, black 12%);
+      linear-gradient(
+        to top,
+        transparent var(--hero-lift),
+        black calc(var(--hero-lift) + 12%)
+      );
   }
 
   /*
@@ -981,7 +1001,7 @@
     object-position: calc(
         -1 * clamp(0px, 77.9cqh - 27.6cqw, max(0px, 177.9cqh - 100cqw))
       )
-      bottom;
+      calc(100% - var(--hero-lift));
   }
 
   .hero-column {
@@ -1013,6 +1033,20 @@
   .home-house {
     width: min(21rem, 100%);
     margin-left: 0;
+  }
+}
+
+/*
+ * Short desktop windows (a phone held sideways): the hero is much taller than
+ * the screen and the bike is pushed up to stay in view. End the painting at the
+ * fold, so the bike still parks on the shore and not on the sea, and raise it
+ * a little more to clear the wall under the stairs.
+ */
+@media (min-width: 48rem) and (max-height: 32rem) {
+  .hero-art {
+    bottom: auto;
+    height: calc(100svh - var(--sea-top));
+    --hero-lift: 1.5rem;
   }
 }
 

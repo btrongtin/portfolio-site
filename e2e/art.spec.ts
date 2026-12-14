@@ -104,19 +104,32 @@ test.describe("hero art", () => {
   })
 
   /*
-   * Where the parked bike stands, as a fraction of the painting's width. The
-   * open paving in the painting runs from the plants to the buildings on the
-   * desktop layout, and up to the parked car on the mobile one.
+   * Where the bike's wheels stand, in fractions of the painting. Read off the
+   * art (1142 x 642 after the watermark crop):
+   * - desktop: the concrete lot, clear of the plants and the buildings;
+   * - phones: the tiled paving below the shop, between the planter and the car
+   *   (the facade ends at y 560, 0.87);
+   * - short windows: sand or the lot, below the sea (y 400, 0.62) and, at
+   *   1024x500, clear of the wall under the stairs (its foot is at y 525, 0.82).
    */
-  for (const [width, height, from, to] of [
-    [768, 900, 0.24, 0.47],
-    [1024, 900, 0.24, 0.47],
-    [1280, 900, 0.24, 0.47],
-    [1440, 900, 0.24, 0.47],
-    [1920, 900, 0.24, 0.47],
-    [390, 844, 0.5, 0.6],
-    [360, 640, 0.5, 0.6],
-  ]) {
+  const LOT = { x: [0.24, 0.47], y: [0.83, 0.93] }
+  const PAVING = { x: [0.56, 0.63], y: [0.9, 0.98] }
+  const SHORE = { x: [0.2, 0.47], y: [0.68, 0.93] }
+  const BELOW_STAIRS = { x: [0.38, 0.47], y: [0.84, 0.93] }
+
+  for (const [width, height, ground] of [
+    [768, 900, LOT],
+    [1024, 900, LOT],
+    [1280, 900, LOT],
+    [1440, 900, LOT],
+    [1920, 900, LOT],
+    [320, 640, PAVING],
+    [360, 640, PAVING],
+    [390, 844, PAVING],
+    [430, 932, PAVING],
+    [844, 390, SHORE],
+    [1024, 500, BELOW_STAIRS],
+  ] as const) {
     test(`the bike parks on open ground (${width}x${height})`, async ({
       page,
     }) => {
@@ -127,24 +140,42 @@ test.describe("hero art", () => {
       const bike = page.locator("[data-bike]")
       await expect(bike).toHaveAttribute("data-ready", "true")
       await loaded(day(page))
-      const x = await day(page).evaluate((element: HTMLImageElement) => {
-        const frame = element.getBoundingClientRect()
-        const scale = Math.max(
-          frame.width / element.naturalWidth,
-          frame.height / element.naturalHeight
-        )
-        const painted = element.naturalWidth * scale
-        const position = getComputedStyle(element).objectPosition.split(" ")[0]
-        const offset = position.endsWith("%")
-          ? ((frame.width - painted) * parseFloat(position)) / 100
-          : parseFloat(position)
-        const origin = document
-          .querySelector("[data-bike]")!
-          .getBoundingClientRect()
-        return (origin.left - frame.left - offset) / painted
-      })
-      expect(x).toBeGreaterThanOrEqual(from)
-      expect(x).toBeLessThanOrEqual(to)
+      const spot = () =>
+        day(page).evaluate((element: HTMLImageElement) => {
+          const frame = element.getBoundingClientRect()
+          const scale = Math.max(
+            frame.width / element.naturalWidth,
+            frame.height / element.naturalHeight
+          )
+          const painted = [
+            element.naturalWidth * scale,
+            element.naturalHeight * scale,
+          ]
+          // Each value is px, %, or calc(% - px).
+          const [left, top] = getComputedStyle(element)
+            .objectPosition.match(/calc\([^)]*\)|\S+/g)!
+            .map((value, axis) => {
+              const free = [frame.width, frame.height][axis] - painted[axis]
+              const percent = /(-?[\d.]+)%/.exec(value)
+              const px = /(- |-)?([\d.]+)px/.exec(value)
+              return (
+                (percent ? (Number(percent[1]) / 100) * free : 0) +
+                (px ? (px[1] ? -1 : 1) * Number(px[2]) : 0)
+              )
+            })
+          const origin = document
+            .querySelector("[data-bike]")!
+            .getBoundingClientRect()
+          return {
+            x: (origin.left - frame.left - left) / painted[0],
+            y: (origin.top - frame.top - top) / painted[1],
+          }
+        })
+      const { x, y } = await spot()
+      expect(x).toBeGreaterThanOrEqual(ground.x[0])
+      expect(x).toBeLessThanOrEqual(ground.x[1])
+      expect(y).toBeGreaterThanOrEqual(ground.y[0])
+      expect(y).toBeLessThanOrEqual(ground.y[1])
     })
   }
 })

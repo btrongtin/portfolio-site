@@ -168,6 +168,7 @@ Cùng máy và cách đo như trên, cắm sạc (`Win32_Battery.BatteryStatus` 
 | JS tải về | 186,3KB | giống nhau | +0,3KB so phần A | Đạt (≤ ~190KB) |
 | Tổng tải về | 349,6KB | giống nhau | | |
 
+- Đo lại sau khi chỉnh khung tranh trên mobile và cửa sổ thấp (D37): LCP 2,38; 2,44; 2,42s (trung vị 2,42s, mốc + 0,12s); dung lượng ảnh không đổi.
 - LCP khi đổi cách tải (trung vị): không preload 3,87s; preload từ script chặn 2,50s; module `async` 2,41s (D36).
 - JS tăng khoảng 0,3KB do Turbopack chia chunk khác đi (mã raw còn ít hơn).
 - Ảnh tải ban đầu (ngày; đêm gồm cả lớp đèn): 390×844 DPR 3: 52,6KB; 63,5KB. 1440×900 DPR 1: 52,6KB; 63,5KB. 1440×900 DPR 2: 150,2KB; 170,3KB. Đạt ≤ 400KB; chưa có texture và sprite xe.
