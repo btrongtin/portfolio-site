@@ -236,6 +236,8 @@ Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2, pin 100%), một phi
 
 ### Sau phần B (2026-12-14, 22:30 đến 23:00, commit `b76e258`)
 
+Số FPS dưới đây đo trước D42 và D43 (thêm cây ở khu phố chợ). Chủ dự án quyết không đo lại (2026-12-14).
+
 Cùng máy, cắm sạc (`Win32_Battery.BatteryStatus` = 2 trước và sau mỗi phần đo, pin 100%), power plan "HP Recommended". Cổng 3000 không có server nào, server production ở cổng 3100. Phần mềm nặng đang mở (không tắt): Chrome (khoảng 3,1GB), VS Code, Claude, Microsoft Defender, Zalo, Edge, OmenCommandCenter.
 
 #### FPS khi cuộn, CPU chậm 4×, theme ngày, so lưng kề lưng với mốc
@@ -313,11 +315,11 @@ Cửa sổ thấp (844×390, 1024×500) sau khi sửa: đêm 4,64, ngày thấp 
 | Một `h1`; `main` chứa mọi section kể cả Liên hệ; `footer` chỉ còn copyright | Đạt (e2e) |
 | Điểm dừng bản đồ có tên đầy đủ, Tab theo thứ tự thời gian | Đạt (e2e) |
 | Giảm chuyển động: xe nhảy thẳng, không khói, không rung, không đung đưa, đèn sáng cố định | Đạt (e2e) |
-| Tab ẩn thì dừng rAF và loop CSS | rAF và cờ `data-tab-hidden`: đạt (e2e). Loop CSS tạm dừng theo cờ: reviewer đã kiểm, chưa có test |
+| Tab ẩn thì dừng rAF và loop CSS | Đạt (e2e) |
 | axe (wcag2a, wcag2aa), VI/EN, ngày/đêm | 0 vi phạm (e2e) |
 | Tờ giấy project là nút; bàn phím đi theo thứ tự project, có vòng focus, không lắc | Đạt (e2e) |
 | Giảm chuyển động: tờ giấy không lắc, dialog mở không hiệu ứng | Đạt (e2e) |
-| Dialog: mở bằng chuột và bàn phím, đóng thì focus về tờ giấy của project đang xem | Đạt (e2e) |
+| Dialog: mở bằng chuột và bàn phím, đóng bằng Esc hoặc nút, focus về tờ giấy của project đang xem | Đạt (e2e) |
 | axe khi dialog mở, VI/EN, ngày/đêm | 0 vi phạm (e2e) |
 
 Tương phản tính tay (axe không tính được lớp kính), chồng kính lên màu khu xấu nhất:

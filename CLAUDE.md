@@ -23,7 +23,7 @@ Portfolio cá nhân "Island Journey" của Tín (Frontend Engineer; tên hiển 
 
 - Đợt 1 (nền móng) xong. Concept đã đổi sang **đảo dọc** (D20), giữ code đợt 1 (D21). Lộ trình mới ở D26.
 - Đợt 2 (greybox đảo dọc) xong.
-- **Đợt 3 (thử art) đang làm:** spec `docs/superpowers/specs/2026-12-13-art-trial-design.md`, plan `docs/superpowers/plans/2026-12-13-art-trial.md`.
+- Đợt 3 (thử art) xong. Kế tiếp: đợt 4. Đợt 3: spec `docs/superpowers/specs/2026-12-13-art-trial-design.md`, plan `docs/superpowers/plans/2026-12-13-art-trial.md`.
 
 ## Stack
 
@@ -59,7 +59,7 @@ npm run format     # Prettier
 
 ### Nội dung và i18n
 
-- **Chữ nội dung luôn đi qua `next-intl`**, có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`. Chữ trong ảnh asset chỉ là trang trí cảnh bằng tiếng Anh (D30); ảnh project, bản đồ, texture, cây và xe không có chữ.
+- **Mọi chữ hiển thị đi qua `next-intl`** (trừ chữ trang trí nằm trong ảnh), có đủ VI và EN. Locale mặc định là `vi`, route có tiền tố `/vi` và `/en`. Chữ trong ảnh asset chỉ là trang trí cảnh bằng tiếng Anh, không chứa thông tin nội dung, thương hiệu hay logo (D30); ảnh project, bản đồ, texture, cây và xe không có chữ.
 - Không dùng dấu chấm giữa (U+00B7) để nối các phần chữ; dùng dấu phẩy, dấu hai chấm hoặc tách dòng (D28).
 - Nội dung (công ty, project, link CV, email, mạng xã hội) nằm trong file cấu hình/dữ liệu có kiểu TypeScript, **không hard-code trong component**.
 - Dữ liệu mock gắn cờ `isMock`. Trong giai đoạn dev chưa chặn. Cơ chế chặn khi deploy production sẽ thêm trước khi ra mắt (D9).

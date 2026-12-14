@@ -104,6 +104,8 @@ Quy tắc hành vi:
 
 ### 3.2 Section công ty
 
+> **Cách hiện đã đổi (D29):** mỗi công ty là một bảng thông báo gỗ; project là tờ giấy (ảnh, tên, một dòng impact), chi tiết nằm trong dialog.
+
 - Mỗi section gồm: tên công ty, vai trò, thời gian, stack.
 - Có 2–4 project; hiện tại dùng mock data.
 - Mỗi project gồm: tên, mô tả ngắn, phần mình làm, **impact (ưu tiên có số liệu)**, stack.
@@ -118,7 +120,7 @@ Quy tắc hành vi:
 ### 3.3 Đa ngôn ngữ
 
 - Giai đoạn 1: VI + EN. Sau này thêm KO + JA.
-- Dùng i18n từ đầu (ví dụ `next-intl`). **Không có chữ nằm trong ảnh asset.**
+- Dùng i18n từ đầu (ví dụ `next-intl`). **Chữ trong ảnh asset chỉ là trang trí bằng tiếng Anh (D30).**
 - Font KO/JA rất nặng, cần subset khi tới giai đoạn đó.
 
 ## 4. Kiến trúc kỹ thuật
@@ -194,6 +196,10 @@ Quy tắc hành vi:
 | A13 | Bấm vùng trên bản đồ | Click | Smooth scroll tới section; xe chạy nhanh theo | Nhảy ngay |
 
 ## 7. Pipeline tạo asset bằng AI (ưu tiên miễn phí)
+
+> **Đã chốt sau đợt 3 (D32, D30), thay các chỗ khác trong mục này:** Gemini (Nano Banana) là công cụ chính; ảnh được có chữ trang trí tiếng Anh theo D30; upscale bằng Real-ESRGAN. Quy trình thực tế ở [assets.md](assets.md), mục "Quy trình".
+>
+> **Đợt 4:** chủ dự án sẽ gửi link asset miễn phí trên các store, để dùng lại thay vì tạo mọi thứ.
 
 Máy hiện tại: GTX 1650 4GB, chỉ dùng cho việc nhẹ.
 

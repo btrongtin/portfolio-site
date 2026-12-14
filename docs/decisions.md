@@ -186,7 +186,7 @@
 ## D27 · 2026-12-13 · Chỗ làm khác spec/plan đợt 2
 
 - Xe đậu trước cửa quay về phía cửa: trái trên desktop, **phải trên mobile** (plan ghi trái cho cả hai; chủ dự án đã duyệt sửa).
-- Lớp đường và xe nằm **trên** tranh Hero và nhà (spec §6.4 ghi ngược lại; làm theo spec thì xe bị tranh che). Theo plan.
+- Lớp đường và xe nằm **trên** tranh Hero và nhà (spec đợt 2 §6.4 ghi ngược lại; làm theo spec thì xe bị tranh che). Theo plan.
 - Tên điểm dừng bản đồ ẩn theo độ rộng của bản đồ (< 28rem) thay vì mốc `md`, vì card desktop hẹp làm chữ đè nhau. *Chủ dự án đã duyệt (2026-12-13).*
 - Vòng rAF dùng chiều cao trang đã lưu thay vì đọc `scrollHeight` mỗi frame (spec cấm đọc layout trong rAF).
 - Script đo hiệu năng chạy bằng Chromium có GPU và không dùng lại server đang chạy.
@@ -194,10 +194,10 @@
 
 ## D28 · 2026-12-13 · Chỉnh sau khi xem greybox
 
-- **Không dùng dấu chấm giữa** để nối chữ. Đổi vai trò ở Hero, tiêu đề tab, nhãn khu, chú thích bản đồ (thay các chuỗi ở spec §9, §11).
-- **Xe gần nằm ngang khi đường dốc đứng** (spec §7.2). Công thức cũ làm xe chúc đầu 30° gần suốt đường. Ở cửa nhà, đường vào xiên nên xe vẫn nghiêng theo đường.
-- **Màn hình thấp:** điểm bắt đầu kéo lên cho xe nằm trong màn hình đầu (spec §6.2), và tính lại khi chỉ chiều cao cửa sổ đổi.
-- **Chỉ 1 trong 8 cây đung đưa** (spec §8.2). Cho cả ~160 cây đung đưa làm desktop yếu giật.
+- **Không dùng dấu chấm giữa** để nối chữ. Đổi vai trò ở Hero, tiêu đề tab, nhãn khu, chú thích bản đồ (thay các chuỗi ở spec đợt 2 §9, §11).
+- **Xe gần nằm ngang khi đường dốc đứng** (spec đợt 2 §7.2). Công thức cũ làm xe chúc đầu 30° gần suốt đường. Ở cửa nhà, đường vào xiên nên xe vẫn nghiêng theo đường.
+- **Màn hình thấp:** điểm bắt đầu kéo lên cho xe nằm trong màn hình đầu (spec đợt 2 §6.2), và tính lại khi chỉ chiều cao cửa sổ đổi.
+- **Chỉ 1 trong 8 cây đung đưa** (spec đợt 2 §8.2). Cho cả ~160 cây đung đưa làm desktop yếu giật.
 - **Lý do:** chủ dự án yêu cầu sau khi xem bản greybox.
 
 ## D29, 2026-12-13: Project trên bảng thông báo
@@ -224,11 +224,11 @@
 
 - Gemini (Nano Banana) là công cụ chính, chủ dự án tạo ảnh.
 - Hậu kỳ bằng script trên máy (`sharp`, BiRefNet ONNX).
-- Upscale bằng Real-ESRGAN khi ảnh Gemini nhỏ hơn kích thước nguồn (spec §7.2).
+- Upscale bằng Real-ESRGAN khi ảnh Gemini nhỏ hơn kích thước nguồn (spec đợt 3 §7.2).
 - Mờ mép bằng CSS mask.
 - Góc nhìn chéo ~45°, sáng từ trên-trái.
 - Chibi tạo từ mô tả, không dùng ảnh thật.
-- Ban đêm ở đợt 3 làm ở mức vừa đủ (spec §7.7).
+- Ban đêm ở đợt 3 làm ở mức vừa đủ (spec đợt 3 §7.7).
 - **Lý do:** Gemini kèm script cần ít setup và giữ được phong cách đồng bộ hơn mua asset hay thuê vẽ; tạo chibi từ mô tả để không gửi ảnh cá nhân ra ngoài.
 
 ## D33, 2026-12-14: Phong cách thành phố biển
@@ -253,7 +253,7 @@
 - Code chạy trước hydrate chuyển từ `src/lib/theme.ts` sang `src/lib/theme-init.ts`, để mã nguồn của nó không nằm trong bundle JS.
 - **Lý do:** LCP trung vị (mobile) là 3,87s khi chưa preload, 2,50s khi preload từ script chặn, 2,41s với module `async`. Mốc trước đợt 3 là 2,30s.
 
-## D37, 2026-12-14: Khung tranh Hero khác spec §7.4
+## D37, 2026-12-14: Khung tranh Hero khác spec đợt 3 §7.4
 
 - **Desktop:** tranh không neo cứng `left bottom`. `object-position` ngang được tính theo cỡ khung (đơn vị `cqw`, `cqh`) để xe đậu luôn ở khoảng 43,8% chiều ngang tranh, trên bãi lát. Neo trái thì ở 1440px mất biển SURF và ô tô, ở 768px xe đậu lên bụi cây góc dưới trái.
 - **Mobile:** tranh được nâng 1rem và trượt ngang theo cỡ khung, để bánh xe đứng trên gạch lát dưới cửa hàng ở mọi độ rộng điện thoại (neo `left bottom` thì xe đậu sát mặt tiền, ở 360px đè lên bồn cây). Khung cao hơn một chút trên máy rộng (tối đa 16rem). Thêm mờ mép dưới (trước chỉ mờ mép trên) vì mép dưới bị cắt cứng (tiêu chí M11). Người lái vẫn che một phần cửa kính: ở cỡ này xe cao gần bằng tầng trệt.
@@ -265,10 +265,10 @@
 ## D38, 2026-12-14: Hậu kỳ cụm cảnh và texture khu phố chợ
 
 - **Cắt watermark của cụm cảnh:** hai tranh `market-vignette-a-*` chỉ cắt mép dưới (`crop-mark --keep-width 1`, từ 864×1152 còn 864×979), ngày và đêm giống hệt nhau, khác mức cắt cả phải và dưới ở D34. Dấu nằm ở khoảng x 715–765, y 1005–1055 nên cắt đáy là đủ, còn cắt 15% mép phải sẽ mất quán cà phê và xe tay ga. Mục đích của D34 không đổi.
-- **Texture gạch:** tạo bằng cách cắt đúng số nguyên chu kỳ hoa văn (`art.mjs tile --cut`, commit f7f1602) thay cho dịch nửa ô rồi trộn mép ở spec §7.2, vì dịch nửa ô làm mạch vữa nhòe thành hai đường.
+- **Texture gạch:** tạo bằng cách cắt đúng số nguyên chu kỳ hoa văn (`art.mjs tile --cut`, commit f7f1602) thay cho dịch nửa ô rồi trộn mép ở spec đợt 3 §7.2, vì dịch nửa ô làm mạch vữa nhòe thành hai đường.
 - **Màu cụm cảnh:** tranh ngày nhạt hơn Hero nên script tăng bão hòa 1,3 (`export --saturation 1.3`), áp dụng cho cả bản ngày và đêm. ΔE mép sau khi chỉnh: 0,013.
 - **Mask của cụm cảnh có tranh:** radial đổi điểm bắt đầu mờ từ 45% sang 58% (vẫn hết ở 72%), thêm mờ dọc ở mép trên. Ở 45% mép các tòa nhà trong suốt, lộ gạch phía sau.
-- **Cỡ file nguồn:** rộng 1024px thay vì 1050 (spec §7.3), để bản gửi cho màn DPR 2 nằm dưới 90KB (84,7KB; ở 1050 là 91,1KB).
+- **Cỡ file nguồn:** rộng 1024px thay vì 1050 (spec đợt 3 §7.3), để bản gửi cho màn DPR 2 nằm dưới 90KB (84,7KB; ở 1050 là 91,1KB).
 - **Lý do chung:** tiêu chí M3, M4, M6 và ngân sách dung lượng của spec đợt 3.
 
 ## D39, 2026-12-14: Hậu kỳ cây và tòa nhà nhỏ
@@ -280,13 +280,13 @@
 
 ## D40, 2026-12-14: Sprite xe dùng lớp tạo trong Google Flow
 
-- **Nguồn lớp:** thay bộ S10 (`bike-no-rider`, `bike-rider`, `bike-no-wheels`, `bike-rider-no-hair`) và cách tách ở spec §7.8 bằng 4 ảnh chủ dự án tạo trong chat Google Flow: thân xe, người không có tóc sau, tóc sau, một bánh. Bộ cũ lệch góc nhìn và tỉ lệ (`bike-no-rider`) hoặc thêm chữ lên xe (`bike-rider-no-hair`). Không cần lệnh `hair` lấy phần khác nhau giữa hai ảnh.
+- **Nguồn lớp:** thay bộ S10 (`bike-no-rider`, `bike-rider`, `bike-no-wheels`, `bike-rider-no-hair`) và cách tách ở spec đợt 3 §7.8 bằng 4 ảnh chủ dự án tạo trong chat Google Flow: thân xe, người không có tóc sau, tóc sau, một bánh. Bộ cũ lệch góc nhìn và tỉ lệ (`bike-no-rider`) hoặc thêm chữ lên xe (`bike-rider-no-hair`). Không cần lệnh `hair` lấy phần khác nhau giữa hai ảnh.
 - **Một bánh dùng hai lần:** `art.mjs wheels` đặt cùng một ảnh bánh vào tâm bánh trước và bánh sau (thu về bán kính lốp sau). Bánh sau vì thế có đĩa phanh của bánh trước, bị ống xả che phần lớn và không thấy ở cỡ 72px.
 - **Watermark trên lốp:** dấu đè lên lốp bánh xe nên không cắt được (D34). `wheels --mark` thay vùng dấu bằng điểm ảnh cùng bán kính ở góc khác (lốp và vành đối xứng quay).
 - **Lớp tóc:** diện tích khoảng 0,43% khung, dưới mức 0,5% của plan. Mức đó viết cho ảnh hiệu; tóc ở đây là ảnh sạch nên giữ.
 - **Dung lượng:** WebP q75 để 5 lớp nặng 32,7KB (ngưỡng 35KB; q90 là khoảng 43KB).
 - **Tải:** `loading="eager"` kèm `fetchPriority="low"`, để React không thêm preload cho 5 lớp và chúng không tranh băng thông với tranh Hero. `BikeSprite` render ở server và truyền xuống overlay, không thêm JS.
-- **Ban đêm (spec §7.7):** sprite sáng rõ hơn cảnh nên thêm token `--bike-night-dim` (ngày 1, đêm 0,8) qua `filter: brightness()` tĩnh trên `.bike-frame`.
+- **Ban đêm (spec đợt 3 §7.7):** sprite sáng rõ hơn cảnh nên thêm token `--bike-night-dim` (ngày 1, đêm 0,8) qua `filter: brightness()` tĩnh trên `.bike-frame`.
 - **Lý do:** có các lớp sạch, thẳng hàng với `bike-full` (T5 0,98) mà không phải sửa tay.
 
 

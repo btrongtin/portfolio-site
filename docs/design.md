@@ -37,6 +37,7 @@ Token của đảo (giá trị ở `globals.css`, đều là `oklch`):
 | `--lamp`, `--lamp-glow`, `--window-light` | Đèn đường, quầng sáng ban đêm, cửa sổ |
 | `--decor-tree`, `--decor-building`, `--vignette-placeholder` | Trang trí placeholder |
 | `--smoke` | Khói pô (sprite xe là ảnh tách lớp) |
+| `--night-overlay` | Lớp phủ đêm trên khu đã có art (hiện chỉ phố chợ): ngày `transparent`, đêm `oklch(0.2 0.1 270 / 0.6)` (D24) |
 | `--bike-night-dim` | Độ sáng sprite xe: ngày 1, đêm 0,8 (`filter: brightness()` tĩnh) |
 | `--hero-fade-from`, `--hero-fade-to` | Mép trái tranh Hero desktop: điểm bắt đầu hiện và điểm hiện đủ (ngày 0% và 26%, đêm 12% và 36%) |
 | `--card-shadow` | Bóng của card, điểm dừng bản đồ, bảng, giấy và đinh |
@@ -154,8 +155,10 @@ Các token shadcn còn lại (`--popover`, `--accent`, `--input`, …) đi theo 
 | Lớp trong đảo, từ dưới lên | z |
 |---|---|
 | Nền khu, tranh Hero, nhà | không đặt (khu `relative`, không `z-index`) |
-| `.island-overlay`: cụm cảnh → đường → đèn, cây, nhà nhỏ → khói → xe | 1 |
+| `.island-overlay`, theo thứ tự: đường → cây và nhà nhỏ (decor) → lớp phủ đêm → cụm cảnh (vignette) → đèn → khói → xe | 1 |
 | `.island-card`, `.notice-board`, khối chữ Hero | 2 |
+
+Trong `.island-overlay` các lớp chồng theo thứ tự DOM: lớp phủ đêm chỉ tối phần nằm trước nó (nền, đường, decor), còn tranh, đèn, khói và xe nằm trên (xe tự giảm sáng bằng `--bike-night-dim`). Tranh có bản đêm (Hero, cụm cảnh) đổi file theo `.dark` bằng CSS, component không rẽ nhánh theo theme.
 
 Header `fixed` z 40 (ngoài đảo), skip link và dialog z 50. `html` có `scroll-padding-top` bằng inset + header + `1rem`.
 
@@ -178,7 +181,7 @@ Các khối đường cần biết mang `data-route` (`card` + `data-side`, `her
 ## 9. Không làm
 
 - Không màu hex, không giá trị tùy ý (`p-[13px]`) trong component.
-- Không chữ nằm trong ảnh.
+- Không đặt thông tin nội dung vào ảnh. Ảnh chỉ được có chữ trang trí tiếng Anh; ảnh project, bản đồ, texture, cây và xe không có chữ (D30).
 - Không thêm thư viện UI ngoài shadcn/Base UI, không Radix.
 - `backdrop-filter` chỉ dùng cho header và card kính (D25), luôn có fallback.
 - Không animate thuộc tính ngoài `transform`/`opacity`.

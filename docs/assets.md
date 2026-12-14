@@ -1,20 +1,20 @@
 # Asset
 
-Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 đang làm: đã có tranh chuẩn phong cách, Hero, art khu phố chợ và sprite xe (số đo và bảng chấm ở mục "Kết quả thử art đợt 3"); phần còn lại vẫn là placeholder vẽ bằng code.
+Danh sách theo [brief mục 5](portfolio-brief.md). Đợt 3 xong: đã có tranh chuẩn phong cách, Hero, art khu phố chợ và sprite xe (số đo và bảng chấm ở mục "Kết quả thử art đợt 3"); phần còn lại vẫn là placeholder vẽ bằng code.
 
 | Asset | Biến thể | Trạng thái | Nguồn | Prompt | Giấy phép |
 |---|---|---|---|---|---|
-| Tranh "chuẩn phong cách" | 1 | xong, không lên trang | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S0 | Theo điều khoản Gemini Apps |
-| Tranh Hero bãi biển | ngày + đêm | xong (`src/assets/art/hero/`); hậu kỳ: cắt watermark, Real-ESRGAN lên 2400px, `sharp` xuất WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S1, S2 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
+| Tranh "chuẩn phong cách" | 1 | xong (đợt 3), không lên trang | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S0 | Theo điều khoản Gemini Apps |
+| Tranh Hero bãi biển | ngày + đêm | xong (đợt 3) (`src/assets/art/hero/`); hậu kỳ: cắt watermark, Real-ESRGAN lên 2400px, `sharp` xuất WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S1, S2 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
 | Ngôi nhà sáng đèn | ngày + đêm | chưa làm | | | |
 | Tranh bản đồ Hành trình | ngày + đêm | chưa làm | | | |
-| Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | 1 cụm: phố mua sắm xong (`src/assets/art/market/`, 1024×1161); hậu kỳ: cắt đáy bỏ watermark (D38), Real-ESRGAN, `sharp` tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S4, S5 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
-| Texture nền lặp | 5 | 1/5: gạch lát khu phố chợ xong (`public/art/textures/market-tiles.webp`, 512×512, 29KB, T4 0,62); hậu kỳ: cắt watermark, cắt đúng chu kỳ hoa văn, WebP q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S3 | Theo điều khoản Gemini Apps; `sharp` Apache-2.0 |
-| Cây tách lẻ | 3–4 loại | 2 loại xong: tán tròn và hoa hồng (`src/assets/art/decor/tree-*.webp`, 128×128, 9 đến 10KB), mới dùng ở khu phố chợ; hậu kỳ: BiRefNet xóa nền (xóa luôn watermark, D39), cắt sát vật, WebP alpha q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S7 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
-| Tòa nhà cửa hàng nhỏ (tách lẻ) | 1 | xong (`src/assets/art/decor/shop-building.webp`, 160×160, 11,4KB); hậu kỳ: như cây, thêm tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S8 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
+| Cụm cảnh theo khu | ~2 cụm/khu × 6 khu, ngày + đêm | 1 cụm: phố mua sắm xong (đợt 3) (`src/assets/art/market/`, 1024×1161); hậu kỳ: cắt đáy bỏ watermark (D38), Real-ESRGAN, `sharp` tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S4, S5 | Theo điều khoản Gemini Apps; Real-ESRGAN BSD-3-Clause, `sharp` Apache-2.0 |
+| Texture nền lặp | 5 | 1/5: gạch lát khu phố chợ xong (đợt 3) (`public/art/textures/market-tiles.webp`, 512×512, 29KB, T4 0,62); hậu kỳ: cắt watermark, cắt đúng chu kỳ hoa văn, WebP q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S3 | Theo điều khoản Gemini Apps; `sharp` Apache-2.0 |
+| Cây tách lẻ | 3–4 loại | 2 loại xong (đợt 3): tán tròn và hoa hồng (`src/assets/art/decor/tree-*.webp`, 128×128, 9 đến 10KB), mới dùng ở khu phố chợ; hậu kỳ: BiRefNet xóa nền (xóa luôn watermark, D39), cắt sát vật, WebP alpha q85 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S7 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
+| Tòa nhà cửa hàng nhỏ (tách lẻ) | 1 | xong (đợt 3) (`src/assets/art/decor/shop-building.webp`, 160×160, 11,4KB); hậu kỳ: như cây, thêm tăng bão hòa 1,3, WebP q90 | Gemini (Nano Banana), chủ dự án tạo ngày 2026-12-14, điều khoản Gemini Apps; có SynthID | spec đợt 3 §6.6 S8 | Theo điều khoản Gemini Apps; BiRefNet MIT, `sharp` Apache-2.0 |
 | Mây | 3–5 | chưa làm | | | |
-| Lớp ánh đèn đêm | theo tranh lớn | xong cho Hero (`hero-night-lights.webp`) và cụm cảnh phố chợ (`vignette-a-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
-| Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | xong (`src/assets/art/bike/`: 5 lớp WebP trong khung 288×248, tổng 32,7KB, và `bike.json`; T5 0,98); hậu kỳ: BiRefNet xóa nền, một bánh dùng cho cả hai, vá watermark trên lốp, `sharp` WebP q75 (D40) | `bike-full`: Gemini (Nano Banana); 4 lớp: chat Google Flow; chủ dự án tạo ngày 2026-12-14, điều khoản tương ứng của Google; có SynthID | spec đợt 3 §6.6 S9 (các lớp tạo lại trong Flow, không theo prompt S10) | Theo điều khoản Gemini Apps và Google Flow; BiRefNet MIT, `sharp` Apache-2.0 |
+| Lớp ánh đèn đêm | theo tranh lớn | xong (đợt 3) cho Hero (`hero-night-lights.webp`) và cụm cảnh phố chợ (`vignette-a-night-lights.webp`) | tách từ tranh đêm bằng `art.mjs lights` | spec đợt 3 §7.2 | theo tranh đêm |
+| Chibi Tín trên Z2 đỏ, nhìn ngang (tách lớp) | 1 | xong (đợt 3) (`src/assets/art/bike/`: 5 lớp WebP trong khung 288×248, tổng 32,7KB, và `bike.json`; T5 0,98); hậu kỳ: BiRefNet xóa nền, một bánh dùng cho cả hai, vá watermark trên lốp, `sharp` WebP q75 (D40) | `bike-full`: Gemini (Nano Banana); 4 lớp: chat Google Flow; chủ dự án tạo ngày 2026-12-14, điều khoản tương ứng của Google; có SynthID | spec đợt 3 §6.6 S9 (các lớp tạo lại trong Flow, không theo prompt S10) | Theo điều khoản Gemini Apps và Google Flow; BiRefNet MIT, `sharp` Apache-2.0 |
 | Khói pô | 2–3 dạng, hoặc CSS | chưa làm (đang là CSS) | | | |
 | Tư thế đậu xe | dùng chung ảnh | chưa làm | | | |
 | Logo 3 công ty | | chưa làm | | | |
@@ -50,7 +50,7 @@ SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.
 
 | # | Tiêu chí | Số đo | Kết quả |
 |---|---|---|---|
-| T1 | Ngân sách spec §8 | LCP ngày 1,81s, đêm 2,12s; CLS 0; ảnh ban đầu nhiều nhất 369,4KB; JS 186,3KB; FPS 390×844 -7% (blur) và -4% (không blur), 1440×900 +17% và -3% so mốc. Mốc cuộn quãng dài hơn 1,5 đến 2,3 lần trong cùng 5 giây, nên số FPS không cho thấy chi phí cuộn trên mỗi điểm ảnh không tăng | Đạt theo cách đo của spec §8, riêng FPS cần chủ dự án cân |
+| T1 | Ngân sách spec đợt 3 §8 | LCP ngày 1,81s, đêm 2,12s; CLS 0; ảnh ban đầu nhiều nhất 369,4KB; JS 186,3KB; FPS 390×844 -7% (blur) và -4% (không blur), 1440×900 +17% và -3% so mốc. Mốc cuộn quãng dài hơn 1,5 đến 2,3 lần trong cùng 5 giây, nên số FPS không cho thấy chi phí cuộn trên mỗi điểm ảnh không tăng | Đạt. FPS chỉ đạt theo cách đo của spec đợt 3 §8; chủ dự án quyết không đo lại (2026-12-14) |
 | T2 | Dung lượng từng ảnh (gửi về, kể cả header) | Hero ngày 150,6KB desktop DPR 2, 53,0KB mobile; Hero đêm 154,5 / 55,3KB (≤ 180 / 70); đèn Hero 16,7KB (≤ 40); texture 29,3KB (≤ 50); cụm cảnh ngày 85,2KB, đêm 76,8KB (≤ 90), đèn 27,1KB (≤ 30); cây 9,4 và 9,8KB (≤ 10); tòa nhà 11,7KB (≤ 12); 5 lớp xe 34,2KB (≤ 35). Ảnh project: không áp dụng (D41) | Đạt |
 | T3 | ΔE mép cụm cảnh và nền (≤ 0,08) | Ngày 0,013. Đêm (nền đã chồng `--night-overlay`) 0,044. Mép tranh Hero không thuộc T3: ngày 0,212, đêm 0,103, chủ dự án đã chấp nhận | Đạt |
 | T4 | Texture liền mạch (tỉ lệ ≤ 1,5) | Cột 0,62, hàng 0,31 | Đạt |
@@ -61,25 +61,27 @@ SHOTS_DIR=local/art/shots PERF_PORT=3100 npx playwright test -c playwright.perf.
 
 ### Soát bằng mắt
 
+Chủ dự án chấm bộ ảnh ngày 2026-12-14, nguyên văn: "tạm được hết". "Tạm đạt" là chấp nhận ở thời điểm này; không cần vòng sửa nào.
+
 | # | Tiêu chí (đạt khi) | Ảnh để xem | Chủ dự án chấm |
 |---|---|---|---|
-| M1 | Mọi ảnh và bóng CSS sáng từ trên-trái, bóng đổ về phải-dưới | `*-hero.png`, `*-market-full.png` | |
-| M2 | Cảnh chéo ~45°, texture từ trên xuống, xe nhìn ngang | `*-market-full.png`, `tiles-3x3.png` | |
-| M3 | Cùng tông với `style-ref`, không ảnh nào xỉn hoặc rực hơn rõ rệt | `*-hero.png`, `*-market.png` | |
-| M4 | Không lòng đường, làn xe, vạch kẻ, đường ray hay xe đang chạy trong ảnh | `*-hero.png`, `*-market-full.png`, `*-overlay.png` | |
-| M5 | Chỉ tiếng Anh, đọc được, đúng chính tả, không thương hiệu; không chữ ở ảnh project, texture, cây, xe | `*-hero.png`, `*-market-full.png` | |
-| M6 | Không có watermark | tất cả | |
-| M7 | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà trong cụm cảnh cùng thước đo (cửa nhà cao hơn xe tay ga, ô tô không to hơn mặt tiền một cửa hàng, cây không nhỏ hơn bảng) | `*-market-full.png` | |
-| M8 | Xe đọc được ở 72px và 45px | `1440-*-hero.png`, `390-*-hero.png` | |
-| M9 | Z2 đúng: bình giọt nước, đèn tròn, yên phẳng, pô crôm; không chi tiết sai | `bike-composite-vs-full.png` | |
-| M10 | Ảnh project (không áp dụng trong đợt 3: giữ placeholder, D41) | | |
-| M11 | Không thấy đường cắt cứng ở mép trái và mép dưới tranh Hero | `*-hero.png` | |
+| M1 | Mọi ảnh và bóng CSS sáng từ trên-trái, bóng đổ về phải-dưới | `*-hero.png`, `*-market-full.png` | tạm đạt (2026-12-14) |
+| M2 | Cảnh chéo ~45°, texture từ trên xuống, xe nhìn ngang | `*-market-full.png`, `tiles-3x3.png` | tạm đạt (2026-12-14) |
+| M3 | Cùng tông với `style-ref`, không ảnh nào xỉn hoặc rực hơn rõ rệt | `*-hero.png`, `*-market.png` | tạm đạt (2026-12-14) |
+| M4 | Không lòng đường, làn xe, vạch kẻ, đường ray hay xe đang chạy trong ảnh | `*-hero.png`, `*-market-full.png`, `*-overlay.png` | tạm đạt (2026-12-14) |
+| M5 | Chỉ tiếng Anh, đọc được, đúng chính tả, không thương hiệu; không chữ ở ảnh project, texture, cây, xe | `*-hero.png`, `*-market-full.png` | tạm đạt (2026-12-14) |
+| M6 | Không có watermark | tất cả | tạm đạt (2026-12-14) |
+| M7 | Cây, tòa nhà nhỏ, bảng, xe đỗ, cửa nhà trong cụm cảnh cùng thước đo (cửa nhà cao hơn xe tay ga, ô tô không to hơn mặt tiền một cửa hàng, cây không nhỏ hơn bảng) | `*-market-full.png` | tạm đạt (2026-12-14) |
+| M8 | Xe đọc được ở 72px và 45px | `1440-*-hero.png`, `390-*-hero.png` | tạm đạt (2026-12-14) |
+| M9 | Z2 đúng: bình giọt nước, đèn tròn, yên phẳng, pô crôm; không chi tiết sai | `bike-composite-vs-full.png` | tạm đạt (2026-12-14) |
+| M10 | Ảnh project (không áp dụng trong đợt 3: giữ placeholder, D41) | | không áp dụng (D41) |
+| M11 | Không thấy đường cắt cứng ở mép trái và mép dưới tranh Hero | `*-hero.png` | tạm đạt (2026-12-14) |
 
-S-test (spec §9.3): xem `1440-day-market-full.png`, `1440-night-market-full.png`, `390-day-market-full.png`.
+S-test (spec đợt 3 §9.3), trên `1440-day-market-full.png`, `1440-night-market-full.png`, `390-day-market-full.png`: tạm được (2026-12-14).
 
-Điều người làm thấy khi soát ảnh, để chủ dự án cân khi chấm:
+Điểm người làm thấy khi soát ảnh, còn mở cho đợt 4:
 
-- Tòa nhà nhỏ giống hệt nhau lặp nhiều và đè lên nhau, rõ nhất ở mép phải khu phố chợ trên desktop (S-test, M7).
+- Tòa nhà nhỏ giống hệt nhau lặp nhiều và đè lên nhau, rõ nhất ở mép phải khu phố chợ trên desktop (S-test, M7). D43 tăng tỉ lệ cây nhưng vẫn chỉ có một tranh tiệm nên còn lặp, và trên mobile khu chợ vẫn chủ yếu là tiệm.
 - Biển "BAKERY" bị mask cắt còn "KERY" ở 1440 (M5). Tranh Hero có một biển dọc nhỏ với ký hiệu không đọc được (M5).
 - Ảnh nguồn Hero và cụm cảnh còn một dải lòng đường ở đáy; trên các ảnh chụp 1440 và 390 đã bị mask hoặc khung cắt che (M4).
 
